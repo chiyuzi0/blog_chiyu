@@ -162,6 +162,23 @@ time { color: var(--soft-ink); font: .83rem/1.4 "IBM Plex Mono", "Courier New", 
 .prose pre { padding: 14px 18px; border-radius: 6px; overflow-x: auto; }
 .prose :not(pre) > code { background: #8c63361b; font-size: .94em; padding: 1px 4px; }
 .prose img { height: auto; }
+
+.technical-type {
+  --technical-heading: "Poppins", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  --technical-prose: "Lora Variable", "Noto Serif SC", "Songti SC", SimSun, Georgia, serif;
+}
+.category-hero.technical-type h1 { font: 600 clamp(29px, 5.5vw, 61px)/1.18 var(--technical-heading); }
+.category-posts.technical-type h2 { font: 600 1.6rem/1.3 var(--technical-heading); }
+.technical-type .post-summary h3 { font: 600 1.13rem/1.5 var(--technical-heading); }
+.reading.technical-type h1 { font: 600 clamp(1.65rem, 4.5vw, 2.75rem)/1.28 var(--technical-heading); text-wrap: balance; }
+.technical-type .return-link { font: 600 .95rem/1.4 var(--technical-heading); }
+.technical-type .prose { font: 1.125rem/1.9 var(--technical-prose); }
+.technical-type .prose h2, .technical-type .prose h3,
+.technical-type .comments h2 { font-family: var(--technical-heading); font-weight: 600; }
+.technical-type .prose h2, .technical-type .comments h2 { font-size: 1.3rem; }
+.technical-type .prose h3 { font-size: 1.15rem; }
+.technical-type .prose :is(pre, code) { font-family: "IBM Plex Mono", Consolas, monospace; }
+
 .site-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--rule); margin-top: clamp(52px, 8vw, 95px); padding: 24px 0 30px; color: var(--soft-ink); font-size: .92rem; }
 .site-footer a { text-underline-offset: .24em; }
 .journey {

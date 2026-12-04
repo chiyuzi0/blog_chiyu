@@ -12,14 +12,14 @@ const category = categories[section];
 const posts = await getPosts(section);
 ---
 <SiteLayout title={category.title} description={category.description} current={section}>
-  <section class:list={["category-hero", section]}>
+  <section class:list={["category-hero", section, section === "tech" && "technical-type"]}>
     <div>
       <h1>{category.title}</h1>
       <p>{category.description}</p>
     </div>
     <CatScene mode={section === "tech" ? "work" : "rock"} />
   </section>
-  <section class="category-posts" aria-labelledby="category-posts-title">
+  <section class:list={["category-posts", section === "tech" && "technical-type"]} aria-labelledby="category-posts-title">
     <h2 id="category-posts-title">文章</h2>
     <PostList posts={posts} />
   </section>
