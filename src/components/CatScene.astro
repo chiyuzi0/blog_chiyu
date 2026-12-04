@@ -1,0 +1,41 @@
+---
+interface Props {
+  mode: 'rock' | 'work' | 'journey';
+}
+
+const { mode } = Astro.props;
+const assets = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}cat/`;
+---
+
+<div class="cat-scene" data-cat-mode={mode}>
+  {mode === 'rock' && (
+    <img class="rocker" src={assets + 'rock.webp'} width="434" height="441" alt="一只橘猫戴着墨镜，端着茶杯窝在木摇椅里。" />
+  )}
+  {mode === 'work' && (
+    <picture>
+      <source media="(scripting: enabled) and (prefers-reduced-motion: no-preference)" srcset={assets + 'work-loop.webp'} />
+      <img src={assets + 'work.webp'} width="554" height="482" alt="橘猫坐在书桌前，两只前爪搭在笔记本电脑的键盘上。" />
+    </picture>
+  )}
+  {mode === 'journey' && (
+    <canvas data-cat-assets={assets} width="960" height="400" role="img" aria-label="橘猫离开摇椅，慢慢走到电脑前，拉开椅子坐下打字。"></canvas>
+  )}
+</div>
+
+<style>
+  .cat-scene :is(picture, img, canvas) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    .rocker {
+      transform-origin: 50% 90%;
+      animation: rocking 3.8s ease-in-out infinite;
+    }
+    @keyframes rocking {
+      0%, 100% { transform: rotate(-1.45deg); }
+      50% { transform: rotate(1.45deg); }
+    }
+  }
+</style>

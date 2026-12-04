@@ -1,0 +1,38 @@
+---
+import type { CollectionEntry } from "astro:content";
+import { categories } from "../lib/posts";
+import { urlFor } from "../lib/urls";
+
+interface Props {
+  posts: CollectionEntry<"blog">[];
+  showCategory?: boolean;
+}
+const { posts, showCategory = false } = Astro.props;
+---
+{
+  posts.length ? (
+    <ul class="post-list">
+      {posts.map(({ id, data }) => {
+        const category = categories[data.category];
+        const date = data.date.toISOString().slice(0, 10);
+        return (
+          <li class="post-row">
+            <a href={urlFor(`${category.route}${id}/`)} data-tech-transition={showCategory && data.category === "tech" ? "" : undefined}>
+              <time datetime={date}>{date.replaceAll("-", ".")}</time>
+              <div class="post-summary">
+                <h3>{data.title}</h3>
+                <p>{data.description}</p>
+              </div>
+              <span class="post-tail">
+                {showCategory && <span class:list={["category-name", data.category]}>{category.title}</span>}
+                {data.example && <span class="sample-label">样文</span>}
+              </span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  ) : (
+    <p class="empty-note">这一页还留着空白，等下一篇手记。</p>
+  )
+}

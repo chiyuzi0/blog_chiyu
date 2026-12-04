@@ -1,0 +1,26 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import CatScene from "../../components/CatScene.astro";
+import PostList from "../../components/PostList.astro";
+import { categories, getPosts, type Category } from "../../lib/posts";
+
+export function getStaticPaths() {
+  return (Object.keys(categories) as Category[]).map((section) => ({ params: { section }, props: { section } }));
+}
+const { section } = Astro.props;
+const category = categories[section];
+const posts = await getPosts(section);
+---
+<SiteLayout title={category.title} description={category.description} current={section}>
+  <section class:list={["category-hero", section]}>
+    <div>
+      <h1>{category.title}</h1>
+      <p>{category.description}</p>
+    </div>
+    <CatScene mode={section === "tech" ? "work" : "rock"} />
+  </section>
+  <section class="category-posts" aria-labelledby="category-posts-title">
+    <h2 id="category-posts-title">文章</h2>
+    <PostList posts={posts} />
+  </section>
+</SiteLayout>

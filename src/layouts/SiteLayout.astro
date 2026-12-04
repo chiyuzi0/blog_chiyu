@@ -1,0 +1,54 @@
+---
+import CatScene from "../components/CatScene.astro";
+import "../styles/site.css";
+import { urlFor } from "../lib/urls";
+
+interface Props {
+  title?: string;
+  description?: string;
+  current?: "home" | "tech" | "notes" | "about";
+}
+
+const { title, description = "Chiyu 的技术手记和生活碎碎念。", current } = Astro.props;
+const siteTitle = title ? `${title} · Chiyu 手记` : "Chiyu 手记";
+---
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#efdbb3" />
+    <title>{siteTitle}</title>
+    <link rel="icon" href={urlFor("/art/star.webp")} type="image/webp" />
+  </head>
+  <body>
+    <a class="skip-content" href="#main">跳到正文</a>
+    <header class="site-header wrap">
+      <a class="wordmark" href={urlFor("/")}>
+        <img src={urlFor("/art/star.webp")} width="34" height="34" alt="" />
+        <span>Chiyu 手记</span>
+      </a>
+      <nav class="main-nav" aria-label="主导航">
+        <a href={urlFor("/")} aria-current={current === "home" ? "page" : undefined}>首页</a>
+        <a href={urlFor("/tech/")} aria-current={current === "tech" ? "page" : undefined} data-tech-transition={current === "tech" ? undefined : ""}>技术手记</a>
+        <a href={urlFor("/notes/")} aria-current={current === "notes" ? "page" : undefined}>碎碎念</a>
+      </nav>
+    </header>
+    <main id="main" class="wrap"><slot /></main>
+    <footer class="site-footer wrap">
+      <span>Chiyu 手记</span>
+      <a href={urlFor("/about/")}>关于这里</a>
+    </footer>
+    <dialog class="journey" data-cat-journey aria-labelledby="journey-title">
+      <div class="journey-bar">
+        <h2 id="journey-title">橘猫去开工</h2>
+        <button class="plain-button" type="button" data-cat-skip>直接去技术手记</button>
+      </div>
+      <CatScene mode="journey" />
+    </dialog>
+    <script>
+      import "../scripts/cat-navigation";
+    </script>
+  </body>
+</html>

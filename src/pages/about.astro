@@ -1,0 +1,14 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import CatScene from "../components/CatScene.astro";
+---
+<SiteLayout title="关于这里" current="about">
+  <section class="category-hero notes about-hero">
+    <h1>正经人<wbr />谁写博客啊？</h1>
+    <CatScene mode="rock" />
+  </section>
+  <div class="about-copy prose">
+    <p>这是 chiyu 的个人博客。「技术手记」分享一点自己的经验和浅见，「碎碎念」记录杂七杂八的日常故事。</p>
+    <p>既然来了，请坐，满饮此杯～</p>
+  </div>
+</SiteLayout>

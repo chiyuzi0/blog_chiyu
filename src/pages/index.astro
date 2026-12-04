@@ -1,0 +1,37 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+import CatScene from "../components/CatScene.astro";
+import PostList from "../components/PostList.astro";
+import { getPosts } from "../lib/posts";
+import { urlFor } from "../lib/urls";
+
+const recent = (await getPosts()).slice(0, 4);
+---
+<SiteLayout current="home">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="hero-heading">
+      <h1 id="home-title">正经人<wbr /><span>谁写日记啊？</span></h1>
+      <p>这里记做过的小项目，也收留日常里转瞬即逝的小念头。</p>
+    </div>
+    <div class="home-map">
+      <a class="entry entry-tech" href={urlFor("/tech/")} data-tech-transition>
+        <div class="entry-art"><img src={urlFor("/art/laptop.webp")} alt="" width="440" height="340" fetchpriority="high" /></div>
+        <span class="entry-title">技术手记</span>
+      </a>
+      <a class="entry entry-notes" href={urlFor("/notes/")}>
+        <div class="entry-art"><img src={urlFor("/art/notebook.webp")} alt="" width="440" height="340" /></div>
+        <span class="entry-title">碎碎念</span>
+      </a>
+      <div class="home-about">
+        <CatScene mode="rock" />
+        <a class="about-hit" href={urlFor("/about/")} aria-label="我来也，关于我">
+          <span>我来也</span>
+        </a>
+      </div>
+    </div>
+  </section>
+  <section class="latest" aria-labelledby="latest-title">
+    <h2 id="latest-title">最近写的</h2>
+    <PostList posts={recent} showCategory />
+  </section>
+</SiteLayout>

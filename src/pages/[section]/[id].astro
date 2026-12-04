@@ -1,0 +1,35 @@
+---
+import { render } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import CatScene from "../../components/CatScene.astro";
+import Comments from "../../components/Comments.astro";
+import { categories, getPosts } from "../../lib/posts";
+import { urlFor } from "../../lib/urls";
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({ params: { section: post.data.category, id: post.id }, props: { post } }));
+}
+const { post } = Astro.props;
+const { Content } = await render(post);
+const { title, date, description, category, tags, example } = post.data;
+const dateText = date.toISOString().slice(0, 10);
+---
+<SiteLayout title={title} description={description} current={category}>
+  <article class="reading">
+    <header class="reading-heading">
+      <div>
+        <a class:list={["return-link", category]} href={urlFor(categories[category].route)}>{categories[category].title}</a>
+        <h1>{title}</h1>
+      </div>
+      <CatScene mode={category === "tech" ? "work" : "rock"} />
+    </header>
+    <div class="reading-meta">
+      <time datetime={dateText}>{dateText.replaceAll("-", ".")}</time>
+      {example && <span class="sample-label">样文</span>}
+      {tags.length > 0 && <ul aria-label="标签">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+    </div>
+    <div class="prose"><Content /></div>
+    <Comments term={`${category}/${post.id}`} />
+  </article>
+</SiteLayout>
