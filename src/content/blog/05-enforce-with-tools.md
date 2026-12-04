@@ -1,5 +1,5 @@
 ---
-title: "能用工具强制的，就别靠模型自觉"
+title: "[5]能用工具强制的，就别靠模型自觉"
 description: "把可验证的工程规则交给 Schema、类型检查、自动化测试和 CI 执行。"
 date: "2026-12-04"
 category: tech
