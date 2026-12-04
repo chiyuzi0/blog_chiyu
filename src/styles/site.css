@@ -162,6 +162,11 @@ time { color: var(--soft-ink); font: .83rem/1.4 "IBM Plex Mono", "Courier New", 
 .prose pre { padding: 14px 18px; border-radius: 6px; overflow-x: auto; }
 .prose :not(pre) > code { background: #8c63361b; font-size: .94em; padding: 1px 4px; }
 .prose img { height: auto; }
+/* 杂记：一行一条的清单稿，宽松一点、每条之间留白 */
+.reading.essay-type .prose { font: 1.05rem/2.05 var(--technical-prose); letter-spacing: .01em; }
+.essay-type .prose p { margin: 0 0 1.1em; text-indent: 0; }
+.essay-type .prose p + p:not(:first-child) { padding-top: .15em; border-top: 1px dashed #b4956f4d; }
+.essay-type .prose h2 { font: 600 1.15rem/1.4 "Poppins", "PingFang SC", "Microsoft YaHei", sans-serif; margin: 2.2em 0 .6em; color: var(--soft-ink); letter-spacing: .06em; }
 
 .technical-type {
   --technical-heading: "Poppins", "PingFang SC", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;

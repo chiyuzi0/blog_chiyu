@@ -16,7 +16,7 @@ const { title, date, description, category, tags, example } = post.data;
 const dateText = date.toISOString().slice(0, 10);
 ---
 <SiteLayout title={title} description={description} current={category}>
-  <article class:list={["reading", category === "tech" && "technical-type"]}>
+  <article class:list={["reading", category === "tech" && "technical-type", category === "notes" && "essay-type"]}>
     <header class="reading-heading">
       <div>
         <a class:list={["return-link", category]} href={urlFor(categories[category].route)}>{categories[category].title}</a>
