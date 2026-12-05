@@ -1,5 +1,5 @@
 ---
-title: "[7]十年非梦"
+title: "十年非梦"
 description: "1964 到 1976"
 date: "2026-12-04"
 category: notes

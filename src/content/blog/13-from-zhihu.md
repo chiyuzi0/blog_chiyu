@@ -1,5 +1,5 @@
 ---
-title: "[8]转载自知乎"
+title: "转载自知乎"
 description: "学生作为脱产群体，天生带有小资属性……"
 date: "2026-12-04"
 category: notes
