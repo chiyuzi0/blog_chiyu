@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 400" width="440" height="400" fill="none">
+  <defs>
+    <!-- 蜡笔颗粒边缘滤镜，呼应全站手绘油画棒笔触 -->
+    <filter id="crayon" x="-8%" y="-8%" width="116%" height="116%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="7" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="4.2" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <linearGradient id="porcelain" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbf7ec" />
+      <stop offset="58%" stop-color="#e5eef2" />
+      <stop offset="100%" stop-color="#c9dce6" />
+    </linearGradient>
+    <linearGradient id="rimShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#c3d8e4" />
+      <stop offset="100%" stop-color="#eef5f7" />
+    </linearGradient>
+  </defs>
+
+  <g filter="url(#crayon)">
+    <!-- 右上角三道青花蜡笔高光小短线（与 laptop / notebook / pot 呼应） -->
+    <path d="M294 74 L309 36" stroke="#3b678c" stroke-width="14" stroke-linecap="round" />
+    <path d="M326 96 L354 66" stroke="#4d7ea4" stroke-width="14" stroke-linecap="round" />
+    <path d="M342 128 L377 113" stroke="#3b678c" stroke-width="13" stroke-linecap="round" />
+
+    <!-- 青花五彩花神杯（微微左倾，撇口深腹圈足） -->
+    <g transform="rotate(-6 196 220)">
+      <!-- 圈足 -->
+      <path d="M138 300 L146 330 C162 342 232 342 248 330 L256 300 Z" fill="#e6eff2" stroke="#582c14" stroke-width="11" stroke-linejoin="round" />
+      <path d="M150 321 C172 330 222 330 244 321" stroke="#2d4e6b" stroke-width="6" stroke-linecap="round" />
+
+      <!-- 杯身主体 -->
+      <path d="M84 128 C74 120 78 106 94 102 C142 90 250 90 298 102 C314 106 318 120 308 128 C292 152 288 260 254 306 C228 322 164 322 138 306 C104 260 100 152 84 128 Z" fill="url(#porcelain)" stroke="#582c14" stroke-width="12" stroke-linejoin="round" />
+
+      <!-- 杯口内壁椭圆 -->
+      <ellipse cx="196" cy="116" rx="108" ry="26" fill="url(#rimShade)" stroke="#582c14" stroke-width="10" />
+      <!-- 口沿青花双弦纹 -->
+      <path d="M98 135 C144 153 248 153 294 135" stroke="#2d4e6b" stroke-width="7" stroke-linecap="round" />
+      <!-- 胫部青花弦纹 -->
+      <path d="M135 289 C166 303 226 303 257 289" stroke="#2d4e6b" stroke-width="7" stroke-linecap="round" />
+
+      <!-- 杯腹青花五彩折枝花卉（水仙/兰竹/杏花意象） -->
+      <path d="M132 268 C142 234 156 206 184 186" stroke="#2d4e6b" stroke-width="8" stroke-linecap="round" />
+      <path d="M168 202 C192 192 216 196 244 182" stroke="#3c6749" stroke-width="7" stroke-linecap="round" />
+      <path d="M148 258 C166 246 184 236 204 244" stroke="#3c6749" stroke-width="7" stroke-linecap="round" />
+      <path d="M214 264 C224 238 238 220 258 210" stroke="#2d4e6b" stroke-width="7" stroke-linecap="round" />
+
+      <!-- 五彩花卉点染（樊红、明黄、钴蓝、翠绿） -->
+      <circle cx="186" cy="184" r="14" fill="#c7523a" stroke="#582c14" stroke-width="5" />
+      <circle cx="186" cy="184" r="5" fill="#f3c552" />
+      <circle cx="244" cy="180" r="12" fill="#e5a93c" stroke="#582c14" stroke-width="5" />
+      <circle cx="244" cy="180" r="4" fill="#fff4d2" />
+      <circle cx="152" cy="212" r="10" fill="#46759c" stroke="#582c14" stroke-width="4.5" />
+      <circle cx="208" cy="242" r="11" fill="#c7523a" stroke="#582c14" stroke-width="4.5" />
+      <circle cx="208" cy="242" r="4" fill="#f7d574" />
+      <ellipse cx="228" cy="216" rx="10" ry="5" transform="rotate(-28 228 216)" fill="#4d7c54" />
+      <ellipse cx="164" cy="242" rx="11" ry="5" transform="rotate(-18 164 242)" fill="#4d7c54" />
+
+      <!-- 杯身釉面高光笔触 -->
+      <path d="M114 166 C116 198 122 232 132 256" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".75" />
+    </g>
+
+    <!-- 右下角小铜框放大镜（象征鉴赏端详） -->
+    <g transform="rotate(28 334 276)">
+      <rect x="323" y="294" width="22" height="72" rx="11" fill="#b87b3b" stroke="#582c14" stroke-width="10" />
+      <circle cx="334" cy="252" r="46" fill="#d9edf4" stroke="#582c14" stroke-width="11" />
+      <circle cx="334" cy="252" r="35" stroke="#d49b44" stroke-width="7" />
+      <path d="M312 236 C318 226 328 222 338 222" stroke="#ffffff" stroke-width="7" stroke-linecap="round" opacity=".88" />
+    </g>
+  </g>
+</svg>

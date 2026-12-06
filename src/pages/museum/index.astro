@@ -1,0 +1,110 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import CatScene from "../../components/CatScene.astro";
+import { getMuseumItems, getMuseumCategories, getMuseumTags, museumSection } from "../../lib/museum";
+import { urlFor } from "../../lib/urls";
+
+const items = await getMuseumItems();
+const museumCategories = getMuseumCategories(items);
+const museumTags = getMuseumTags(items);
+---
+<SiteLayout title={museumSection.title} description={museumSection.description} current="museum">
+  <section class="category-hero museum">
+    <div>
+      <h1>{museumSection.title}</h1>
+      <p>{museumSection.description}</p>
+    </div>
+    <CatScene mode="curator" />
+  </section>
+
+  <section class="museum-board" data-museum-filter-root aria-labelledby="museum-list-title">
+    <div class="recipe-board-head">
+      <h2 id="museum-list-title">器物图录</h2>
+      <span class="recipe-count" data-filter-count>共 {items.length} 件图录</span>
+    </div>
+
+    {items.length > 0 && (
+      <div class="museum-filters" role="region" aria-label="筛选博物志">
+        <div class="filter-row" role="group" aria-label="按品类筛选">
+          <span class="filter-label">品类</span>
+          <button class="filter-pill is-category" type="button" data-filter-category="all" aria-pressed="true">全部</button>
+          {museumCategories.map((cat) => (
+            <button class="filter-pill is-category" type="button" data-filter-category={cat} aria-pressed="false">{cat}</button>
+          ))}
+        </div>
+        {museumTags.length > 0 && (
+          <div class="filter-row" role="group" aria-label="按关键词筛选">
+            <span class="filter-label">索引</span>
+            {museumTags.map((tag) => (
+              <button class="filter-pill is-tag" type="button" data-filter-tag={tag} aria-pressed="false">#{tag}</button>
+            ))}
+          </div>
+        )}
+      </div>
+    )}
+
+    {items.length > 0 ? (
+      <>
+        <ul class="museum-grid">
+          {items.map(({ id, data }) => {
+            const date = data.date.toISOString().slice(0, 10);
+            const coverSrc = data.cover ?? data.gallery[0]?.src;
+            const photoCount = data.gallery.length;
+            return (
+              <li
+                class="museum-card"
+                data-museum-card
+                data-category={data.category}
+                data-tags={data.tags.join("|")}
+              >
+                <a href={urlFor(`/museum/${id}/`)}>
+                  <div class="museum-photo-frame">
+                    {coverSrc ? (
+                      <img src={urlFor(coverSrc)} alt={data.coverAlt ?? `${data.title}图录照片`} loading="lazy" />
+                    ) : (
+                      <div class="museum-photo-fallback" aria-hidden="true">
+                        <img src={urlFor("/art/cup.svg")} alt="" width="112" height="102" />
+                        <span>{data.category}</span>
+                      </div>
+                    )}
+                    {data.era && <span class="museum-era-badge">{data.era}</span>}
+                    {photoCount > 1 && <span class="museum-photo-count">{photoCount} 图</span>}
+                  </div>
+
+                  <div class="museum-card-body">
+                    <div class="museum-card-top">
+                      <span class="museum-chip">{data.category}</span>
+                      <time datetime={date}>{date.replaceAll("-", ".")}</time>
+                    </div>
+                    <h3>{data.title}</h3>
+                    {data.origin && <p class="museum-origin">{data.origin}</p>}
+                    <p class="museum-desc">{data.description}</p>
+                    {data.tags.length > 0 && (
+                      <ul class="museum-tags" aria-label="标签">
+                        {data.tags.map((tag) => <li>#{tag}</li>)}
+                      </ul>
+                    )}
+                  </div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+
+        <div class="recipe-empty" data-filter-empty hidden>
+          <p>这一组筛选下还没有入柜的藏品，换个品类看看吧～</p>
+          <button class="plain-button" type="button" data-filter-reset>查看全部图录</button>
+        </div>
+      </>
+    ) : (
+      <div class="museum-empty-cabinet">
+        <img src={urlFor("/art/cup.svg")} alt="" width="96" height="87" />
+        <p>展柜刚拭净，第一件馆藏图录即将入柜。</p>
+      </div>
+    )}
+  </section>
+
+  <script>
+    import "../../scripts/museum-tools";
+  </script>
+</SiteLayout>

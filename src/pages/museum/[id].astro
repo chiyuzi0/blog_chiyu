@@ -1,0 +1,178 @@
+---
+import { render } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import CatScene from "../../components/CatScene.astro";
+import Comments from "../../components/Comments.astro";
+import { getMuseumItems, museumSection } from "../../lib/museum";
+import { urlFor } from "../../lib/urls";
+
+export async function getStaticPaths() {
+  const items = await getMuseumItems();
+  return items.map((item, idx) => ({
+    params: { id: item.id },
+    props: {
+      item,
+      prevItem: idx > 0 ? items[idx - 1] : null,
+      nextItem: idx < items.length - 1 ? items[idx + 1] : null,
+    },
+  }));
+}
+
+const { item, prevItem, nextItem } = Astro.props;
+const { Content } = await render(item);
+const {
+  title,
+  subtitle,
+  description,
+  date,
+  category,
+  tags,
+  era,
+  origin,
+  cover,
+  coverAlt,
+  specs,
+  gallery,
+} = item.data;
+const dateText = date.toISOString().slice(0, 10);
+
+// 若未单独在 specs 里写年代/出处，则自动补入展签档案卡
+const existingLabels = new Set(specs.map((s) => s.label));
+const placardSpecs = [
+  ...(era && !existingLabels.has("年代") && !existingLabels.has("年份") ? [{ label: "年代 / 年份", value: era }] : []),
+  ...(origin && !existingLabels.has("馆藏") && !existingLabels.has("出处") && !existingLabels.has("产区") && !existingLabels.has("窑口")
+    ? [{ label: "出处 / 馆藏", value: origin }]
+    : []),
+  ...specs,
+];
+---
+<SiteLayout title={title} description={description} current="museum" readingProgress>
+  <article class="reading museum-reading" data-museum-article>
+    <header class="reading-heading">
+      <div>
+        <a class="return-link museum" href={urlFor(museumSection.route)}>← {museumSection.title}</a>
+        <h1>{title}</h1>
+        {subtitle && <p class="museum-subtitle">{subtitle}</p>}
+      </div>
+      <CatScene mode="curator" />
+    </header>
+
+    <div class="reading-meta">
+      <span class="museum-chip">{category}</span>
+      <time datetime={dateText}>{dateText.replaceAll("-", ".")}</time>
+      {tags.length > 0 && <ul aria-label="标签">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+    </div>
+
+    <p class="museum-lead">{description}</p>
+
+    {cover && (
+      <figure class="museum-hero-plate">
+        <button
+          class="lightbox-trigger"
+          type="button"
+          data-lightbox-trigger
+          data-src={urlFor(cover)}
+          data-alt={coverAlt ?? `${title}主图`}
+          data-caption={coverAlt ?? title}
+          aria-label={`放大查看：${coverAlt ?? title}`}
+        >
+          <img src={urlFor(cover)} alt={coverAlt ?? `${title}主图`} />
+          <span class="zoom-hint" aria-hidden="true">点击放大细赏</span>
+        </button>
+        {coverAlt && <figcaption>{coverAlt}</figcaption>}
+      </figure>
+    )}
+
+    {placardSpecs.length > 0 && (
+      <section class="museum-placard" aria-label="器物展签档案">
+        <div class="placard-head">
+          <span>展签档案</span>
+          {era && <em>{era}</em>}
+        </div>
+        <dl class="placard-grid">
+          {placardSpecs.map((spec) => (
+            <div>
+              <dt>{spec.label}</dt>
+              <dd>{spec.value}</dd>
+            </div>
+          ))}
+        </dl>
+      </section>
+    )}
+
+    {gallery.length > 0 && (
+      <section class="museum-gallery-section" aria-labelledby="gallery-title">
+        <div class="gallery-head">
+          <h2 id="gallery-title">细节图集</h2>
+          <span>点击任意照片可全屏放大 · 共 {gallery.length} 幅</span>
+        </div>
+        <ul class="museum-gallery-grid">
+          {gallery.map((photo, idx) => {
+            const fullSrc = urlFor(photo.src);
+            const label = photo.caption ?? photo.alt ?? `${title} 图 ${idx + 1}`;
+            return (
+              <li>
+                <figure class="gallery-plate">
+                  <button
+                    class="lightbox-trigger"
+                    type="button"
+                    data-lightbox-trigger
+                    data-src={fullSrc}
+                    data-alt={photo.alt ?? label}
+                    data-caption={photo.caption ?? ""}
+                    aria-label={`放大查看：${label}`}
+                  >
+                    <img src={fullSrc} alt={photo.alt ?? label} loading="lazy" />
+                  </button>
+                  {photo.caption && <figcaption>{photo.caption}</figcaption>}
+                </figure>
+              </li>
+            );
+          })}
+        </ul>
+      </section>
+    )}
+
+    <div class="prose museum-prose">
+      <Content />
+    </div>
+
+    {(prevItem || nextItem) && (
+      <nav class="adjacent-nav museum-adjacent" aria-label="相邻图录">
+        {prevItem ? (
+          <a class="adjacent-card is-prev" href={urlFor(`/museum/${prevItem.id}/`)}>
+            <span class="adjacent-label">← 上一件</span>
+            <strong>{prevItem.data.title}</strong>
+          </a>
+        ) : <div></div>}
+        {nextItem && (
+          <a class="adjacent-card is-next" href={urlFor(`/museum/${nextItem.id}/`)}>
+            <span class="adjacent-label">下一件 →</span>
+            <strong>{nextItem.data.title}</strong>
+          </a>
+        )}
+      </nav>
+    )}
+
+    <Comments term={`museum/${item.id}`} />
+  </article>
+
+  <dialog class="museum-lightbox" data-museum-lightbox aria-label="图录细节放大预览">
+    <div class="lightbox-bar">
+      <span class="lightbox-counter" data-lb-counter>1 / 1</span>
+      <button class="lightbox-close" type="button" data-lb-close aria-label="关闭放大视图">关闭 ✕</button>
+    </div>
+    <div class="lightbox-stage">
+      <button class="lightbox-nav is-prev" type="button" data-lb-prev aria-label="上一张">‹</button>
+      <figure class="lightbox-figure">
+        <img src="" alt="" data-lb-img />
+        <figcaption data-lb-caption></figcaption>
+      </figure>
+      <button class="lightbox-nav is-next" type="button" data-lb-next aria-label="下一张">›</button>
+    </div>
+  </dialog>
+
+  <script>
+    import "../../scripts/museum-tools";
+  </script>
+</SiteLayout>

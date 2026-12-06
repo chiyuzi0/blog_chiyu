@@ -3,16 +3,29 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import CatScene from "../components/CatScene.astro";
 import PostList from "../components/PostList.astro";
 import { getPosts } from "../lib/posts";
+import { getRecipes } from "../lib/recipes";
+import { getMuseumItems } from "../lib/museum";
 import { urlFor } from "../lib/urls";
 
 const recent = (await getPosts()).slice(0, 4);
+const recentRecipes = (await getRecipes()).slice(0, 3);
+const recentMuseum = (await getMuseumItems()).slice(0, 3);
 ---
 <SiteLayout current="home">
   <section class="home-hero" aria-labelledby="home-title">
-    <div class="hero-heading">
-      <h1 id="home-title">正经人<wbr /><span>谁写日记啊？</span></h1>
-      <p>这里记做过的小项目，也收留日常里转瞬即逝的小念头。</p>
+    <div class="hero-top">
+      <div class="hero-heading">
+        <h1 id="home-title">正经人<wbr /><span>谁写日记啊？</span></h1>
+        <p>这里记做过的小项目，收留日常里转瞬即逝的小念头，也攒些馋人的菜谱和看过的老物件。</p>
+      </div>
+      <div class="home-about">
+        <CatScene mode="rock" />
+        <a class="about-hit" href={urlFor("/about/")} aria-label="我来也，关于我">
+          <span>我来也</span>
+        </a>
+      </div>
     </div>
+
     <div class="home-map">
       <a class="entry entry-tech" href={urlFor("/tech/")} data-tech-transition>
         <div class="entry-art"><img src={urlFor("/art/laptop.webp")} alt="" width="440" height="340" fetchpriority="high" /></div>
@@ -22,16 +35,71 @@ const recent = (await getPosts()).slice(0, 4);
         <div class="entry-art"><img src={urlFor("/art/notebook.webp")} alt="" width="440" height="340" /></div>
         <span class="entry-title">碎碎念</span>
       </a>
-      <div class="home-about">
-        <CatScene mode="rock" />
-        <a class="about-hit" href={urlFor("/about/")} aria-label="我来也，关于我">
-          <span>我来也</span>
-        </a>
-      </div>
+      <a class="entry entry-recipes" href={urlFor("/recipes/")}>
+        <div class="entry-art"><img src={urlFor("/art/pot.webp")} alt="" width="480" height="451" /></div>
+        <span class="entry-title">chiyu私厨</span>
+      </a>
+      <a class="entry entry-museum" href={urlFor("/museum/")}>
+        <div class="entry-art"><img src={urlFor("/art/cup.svg")} alt="" width="440" height="400" /></div>
+        <span class="entry-title">博物志</span>
+      </a>
     </div>
   </section>
+
   <section class="latest" aria-labelledby="latest-title">
     <h2 id="latest-title">最近写的</h2>
     <PostList posts={recent} showCategory />
   </section>
+
+  {recentMuseum.length > 0 && (
+    <section class="latest home-museum" aria-labelledby="museum-title">
+      <div class="section-bar">
+        <h2 id="museum-title">博物新录</h2>
+        <a class="section-more is-museum" href={urlFor("/museum/")}>逛逛全部图录 →</a>
+      </div>
+      <ul class="museum-strip">
+        {recentMuseum.map(({ id, data }) => (
+          <li class="museum-mini">
+            <a href={urlFor(`/museum/${id}/`)}>
+              <div class="museum-mini-top">
+                <span class="museum-chip">{data.category}</span>
+                {data.era && <span class="museum-era-tag">{data.era}</span>}
+              </div>
+              <h3>{data.title}</h3>
+              <p>{data.description}</p>
+              {data.origin && <div class="museum-mini-origin">{data.origin}</div>}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
+
+  {recentRecipes.length > 0 && (
+    <section class="latest home-kitchen" aria-labelledby="kitchen-title">
+      <div class="section-bar">
+        <h2 id="kitchen-title">最近收的菜谱</h2>
+        <a class="section-more" href={urlFor("/recipes/")}>翻翻全部菜谱 →</a>
+      </div>
+      <ul class="kitchen-strip">
+        {recentRecipes.map(({ id, data }) => (
+          <li class="kitchen-mini">
+            <a href={urlFor(`/recipes/${id}/`)}>
+              <div class="kitchen-mini-top">
+                <span class="recipe-chip">{data.category}</span>
+                {data.example && <span class="sample-label">示例</span>}
+              </div>
+              <h3>{data.title}</h3>
+              <p>{data.description}</p>
+              <div class="kitchen-mini-meta">
+                <span>备菜 {data.prepTime}</span>
+                <span>下锅 {data.cookTime}</span>
+                <span>{data.difficulty}</span>
+              </div>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </SiteLayout>

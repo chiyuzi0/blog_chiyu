@@ -1,6 +1,6 @@
 ---
 interface Props {
-  mode: 'rock' | 'work' | 'journey';
+  mode: 'rock' | 'work' | 'journey' | 'chef' | 'curator';
 }
 
 const { mode } = Astro.props;
@@ -16,6 +16,12 @@ const assets = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}cat/`;
       <source media="(scripting: enabled) and (prefers-reduced-motion: no-preference)" srcset={assets + 'work-loop.webp'} />
       <img src={assets + 'work.webp'} width="554" height="482" alt="橘猫坐在书桌前，两只前爪搭在笔记本电脑的键盘上。" />
     </picture>
+  )}
+  {mode === 'chef' && (
+    <img class="chef" src={assets + 'chef.webp'} width="526" height="540" alt="一只戴着墨镜、戴小厨师帽系围裙的大橘猫，一手端铁锅一手举木铲。" />
+  )}
+  {mode === 'curator' && (
+    <img class="rocker" src={assets + 'rock.webp'} width="434" height="441" alt="一只戴着墨镜端着茶杯的大橘猫，悠闲品鉴器物与好茶。" />
   )}
   {mode === 'journey' && (
     <canvas data-cat-assets={assets} width="960" height="400" role="img" aria-label="橘猫离开摇椅，慢慢走到电脑前，拉开椅子坐下打字。"></canvas>
@@ -36,6 +42,14 @@ const assets = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}cat/`;
     @keyframes rocking {
       0%, 100% { transform: rotate(-1.45deg); }
       50% { transform: rotate(1.45deg); }
+    }
+    .chef {
+      transform-origin: 50% 92%;
+      animation: simmering 4.2s ease-in-out infinite;
+    }
+    @keyframes simmering {
+      0%, 100% { transform: rotate(-1.1deg) translateY(0); }
+      50% { transform: rotate(1.1deg) translateY(-2px); }
     }
   }
 </style>

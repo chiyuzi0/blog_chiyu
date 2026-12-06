@@ -3,33 +3,134 @@ import { render } from "astro:content";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import CatScene from "../../components/CatScene.astro";
 import Comments from "../../components/Comments.astro";
-import { categories, getPosts } from "../../lib/posts";
+import { categories, estimateReadingMinutes, getPosts } from "../../lib/posts";
 import { urlFor } from "../../lib/urls";
 
 export async function getStaticPaths() {
   const posts = await getPosts();
-  return posts.map((post) => ({ params: { section: post.data.category, id: post.id }, props: { post } }));
+  return posts.map((post) => {
+    const sameCategory = posts.filter((p) => p.data.category === post.data.category);
+    const idx = sameCategory.findIndex((p) => p.id === post.id);
+    return {
+      params: { section: post.data.category, id: post.id },
+      props: {
+        post,
+        prevPost: idx > 0 ? sameCategory[idx - 1] : null,
+        nextPost: idx >= 0 && idx < sameCategory.length - 1 ? sameCategory[idx + 1] : null,
+      },
+    };
+  });
 }
-const { post } = Astro.props;
-const { Content } = await render(post);
+
+const { post, prevPost, nextPost } = Astro.props;
+const { Content, headings } = await render(post);
 const { title, date, description, category, tags, example } = post.data;
 const dateText = date.toISOString().slice(0, 10);
+const isTech = category === "tech";
+const isNotes = category === "notes";
+const tocHeadings = isTech ? headings.filter((h) => h.depth === 2 || h.depth === 3) : [];
+const readingMins = isTech ? estimateReadingMinutes(post.body) : 0;
 ---
-<SiteLayout title={title} description={description} current={category}>
-  <article class:list={["reading", category === "tech" && "technical-type", category === "notes" && "essay-type"]}>
-    <header class="reading-heading">
-      <div>
-        <a class:list={["return-link", category]} href={urlFor(categories[category].route)}>{categories[category].title}</a>
-        <h1>{title}</h1>
+<SiteLayout title={title} description={description} current={category} readingProgress>
+  <div class:list={["article-stage", isTech && tocHeadings.length >= 2 && "has-toc"]}>
+    <article
+      class:list={["reading", isTech && "technical-type", isNotes && "essay-type"]}
+      data-tech-article={isTech ? "" : undefined}
+    >
+      <header class="reading-heading">
+        <div>
+          <a class:list={["return-link", category]} href={urlFor(categories[category].route)}>
+            ← {categories[category].title}
+          </a>
+          <h1>{title}</h1>
+        </div>
+        <CatScene mode={isTech ? "work" : "rock"} />
+      </header>
+
+      <div class="reading-meta">
+        <time datetime={dateText}>{dateText.replaceAll("-", ".")}</time>
+        {isTech && <span class="reading-mins">约 {readingMins} 分钟</span>}
+        {example && <span class="sample-label">样文</span>}
+        {tags.length > 0 && <ul aria-label="标签">{tags.map((tag) => <li>{tag}</li>)}</ul>}
       </div>
-      <CatScene mode={category === "tech" ? "work" : "rock"} />
-    </header>
-    <div class="reading-meta">
-      <time datetime={dateText}>{dateText.replaceAll("-", ".")}</time>
-      {example && <span class="sample-label">样文</span>}
-      {tags.length > 0 && <ul aria-label="标签">{tags.map((tag) => <li>{tag}</li>)}</ul>}
-    </div>
-    <div class="prose"><Content /></div>
-    <Comments term={`${category}/${post.id}`} />
-  </article>
+
+      {isTech && tocHeadings.length >= 2 && (
+        <details class="tech-toc-inline">
+          <summary>目录（{tocHeadings.length} 节）</summary>
+          <ol>
+            {tocHeadings.map((h) => (
+              <li class:list={[h.depth === 3 && "is-sub"]}>
+                <a href={`#${h.slug}`}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </details>
+      )}
+
+      {isNotes ? (
+        <div class="note-letter-sheet">
+          <span class="washi-tape note-tape" aria-hidden="true"></span>
+          <div class="prose"><Content /></div>
+          <div class="note-signoff" aria-hidden="true">
+            <img src={urlFor("/art/star.webp")} width="18" height="18" alt="" />
+          </div>
+        </div>
+      ) : (
+        <div class="prose"><Content /></div>
+      )}
+
+      {(prevPost || nextPost) && (
+        <nav class="adjacent-links" aria-label="相邻文章">
+          {prevPost ? (
+            <a class="adjacent-link is-prev" href={urlFor(`${categories[category].route}${prevPost.id}/`)}>
+              <span>← 上一篇</span>
+              <strong>{prevPost.data.title}</strong>
+            </a>
+          ) : <span></span>}
+          {nextPost && (
+            <a class="adjacent-link is-next" href={urlFor(`${categories[category].route}${nextPost.id}/`)}>
+              <span>下一篇 →</span>
+              <strong>{nextPost.data.title}</strong>
+            </a>
+          )}
+        </nav>
+      )}
+
+      <Comments term={`${category}/${post.id}`} />
+    </article>
+
+    {isTech && tocHeadings.length >= 2 && (
+      <aside class="tech-toc-rail" aria-label="文章目录">
+        <div class="tech-toc-sticky">
+          <span class="tech-toc-label">目录</span>
+          <ol data-tech-toc>
+            {tocHeadings.map((h) => (
+              <li class:list={[h.depth === 3 && "is-sub"]}>
+                <a href={`#${h.slug}`} data-toc-link={h.slug}>{h.text}</a>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </aside>
+    )}
+  </div>
+
+  {isTech && (
+    <dialog class="museum-lightbox tech-lightbox" data-tech-lightbox aria-label="示意图放大预览">
+      <div class="lightbox-bar">
+        <span class="lightbox-counter">示意图预览</span>
+        <button class="lightbox-close" type="button" data-tech-lb-close aria-label="关闭放大视图">关闭 ✕</button>
+      </div>
+      <div class="lightbox-stage is-single">
+        <figure class="lightbox-figure">
+          <img src="" alt="" data-tech-lb-img />
+          <figcaption data-tech-lb-caption></figcaption>
+        </figure>
+      </div>
+    </dialog>
+  )}
+
+  <script>
+    import "../../scripts/blog-tools";
+  </script>
 </SiteLayout>

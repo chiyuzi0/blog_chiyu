@@ -1,0 +1,180 @@
+---
+import { render } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import CatScene from "../../components/CatScene.astro";
+import Comments from "../../components/Comments.astro";
+import { getRecipes, recipeSection } from "../../lib/recipes";
+import { urlFor } from "../../lib/urls";
+
+export async function getStaticPaths() {
+  const recipes = await getRecipes();
+  return recipes.map((recipe, idx) => ({
+    params: { id: recipe.id },
+    props: {
+      recipe,
+      prevRecipe: idx > 0 ? recipes[idx - 1] : null,
+      nextRecipe: idx < recipes.length - 1 ? recipes[idx + 1] : null,
+    },
+  }));
+}
+
+const { recipe, prevRecipe, nextRecipe } = Astro.props;
+const { Content } = await render(recipe);
+const {
+  title,
+  description,
+  date,
+  category,
+  tags,
+  prepTime,
+  cookTime,
+  servings,
+  difficulty,
+  cookware,
+  cover,
+  coverAlt,
+  ingredients,
+  tips,
+  example,
+} = recipe.data;
+const dateText = date.toISOString().slice(0, 10);
+const totalIngredients = ingredients.reduce((sum, group) => sum + group.items.length, 0);
+---
+<SiteLayout title={title} description={description} current="recipes" readingProgress>
+  <article class="reading recipe-reading">
+    <header class="reading-heading">
+      <div>
+        <a class="return-link recipes" href={urlFor(recipeSection.route)}>← {recipeSection.title}</a>
+        <h1>{title}</h1>
+      </div>
+      <CatScene mode="chef" />
+    </header>
+
+    <div class="reading-meta">
+      <span class="recipe-chip">{category}</span>
+      <time datetime={dateText}>{dateText.replaceAll("-", ".")}</time>
+      {example && <span class="sample-label">示例</span>}
+      {tags.length > 0 && <ul aria-label="标签">{tags.map((tag) => <li>{tag}</li>)}</ul>}
+    </div>
+
+    <p class="recipe-lead">{description}</p>
+
+    {cover && (
+      <figure class="recipe-hero-photo">
+        <span class="washi-tape" aria-hidden="true"></span>
+        <img src={urlFor(cover)} alt={coverAlt ?? `${title}成品图`} />
+      </figure>
+    )}
+
+    <dl class="recipe-dossier" aria-label="菜谱档案">
+      <div>
+        <dt>准备时间</dt>
+        <dd>{prepTime}</dd>
+      </div>
+      <div>
+        <dt>烹饪时间</dt>
+        <dd>{cookTime}</dd>
+      </div>
+      <div>
+        <dt>上手难度</dt>
+        <dd>{difficulty}</dd>
+      </div>
+      <div>
+        <dt>参考份量</dt>
+        <dd>{servings}</dd>
+      </div>
+      {cookware.length > 0 && (
+        <div>
+          <dt>主要厨具</dt>
+          <dd>{cookware.join(" / ")}</dd>
+        </div>
+      )}
+    </dl>
+
+    {ingredients.length > 0 && (
+      <section
+        class="ingredient-slip"
+        data-ingredient-checklist
+        data-recipe-key={recipe.id}
+        aria-labelledby="ingredients-title"
+      >
+        <span class="washi-tape slip-tape" aria-hidden="true"></span>
+        <div class="ingredient-slip-head">
+          <div>
+            <h2 id="ingredients-title">备料便签</h2>
+            <span class="checklist-progress" data-checklist-progress>已备好 0 / {totalIngredients}</span>
+          </div>
+          <button class="slip-clear-btn" type="button" data-checklist-clear hidden>清空勾选</button>
+        </div>
+
+        <div class="ingredient-groups">
+          {ingredients.map((group, groupIndex) => (
+            <div class="ingredient-group">
+              <h3>{group.group}</h3>
+              <ul>
+                {group.items.map((item, itemIndex) => {
+                  const key = `${groupIndex}-${itemIndex}`;
+                  const inputId = `ing-${recipe.id}-${key}`;
+                  return (
+                    <li>
+                      <label class="ingredient-item" for={inputId}>
+                        <input id={inputId} type="checkbox" data-item-key={key} />
+                        <span class="ingredient-box" aria-hidden="true"></span>
+                        <span class="ingredient-text">{item}</span>
+                      </label>
+                    </li>
+                  );
+                })}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </section>
+    )}
+
+    <section class="recipe-steps-wrap" aria-labelledby="steps-title">
+      <div class="steps-toolbar">
+        <h2 id="steps-title">下锅步骤</h2>
+        <button class="wake-lock-btn" type="button" data-wake-lock aria-pressed="false" hidden>
+          <span class="wake-dot" aria-hidden="true"></span>
+          <span data-wake-lock-label>做饭防息屏</span>
+        </button>
+      </div>
+      <div class="prose recipe-steps">
+        <Content />
+      </div>
+    </section>
+
+    {tips.length > 0 && (
+      <aside class="chef-tips" aria-labelledby="tips-title">
+        <h2 id="tips-title">防翻车小贴士</h2>
+        <ul>
+          {tips.map((tip) => <li>{tip}</li>)}
+        </ul>
+      </aside>
+    )}
+
+    {(prevRecipe || nextRecipe) && (
+      <nav class="adjacent-nav" aria-label="相邻菜谱">
+        {prevRecipe ? (
+          <a class="adjacent-card is-prev" href={urlFor(`/recipes/${prevRecipe.id}/`)}>
+            <span class="adjacent-label">← 上一道菜</span>
+            <strong>{prevRecipe.data.title}</strong>
+          </a>
+        ) : <div></div>}
+        {nextRecipe && (
+          <a class="adjacent-card is-next" href={urlFor(`/recipes/${nextRecipe.id}/`)}>
+            <span class="adjacent-label">下一道菜 →</span>
+            <strong>{nextRecipe.data.title}</strong>
+          </a>
+        )}
+      </nav>
+    )}
+
+    <Comments term={`recipes/${recipe.id}`} />
+  </article>
+
+  <script>
+    import "../../scripts/recipe-tools";
+  </script>
+</SiteLayout>

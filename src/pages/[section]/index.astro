@@ -1,8 +1,15 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import CatScene from "../../components/CatScene.astro";
-import PostList from "../../components/PostList.astro";
-import { categories, getPosts, type Category } from "../../lib/posts";
+import {
+  categories,
+  estimateReadingMinutes,
+  getNotePreview,
+  getPosts,
+  getPostTags,
+  type Category,
+} from "../../lib/posts";
+import { urlFor } from "../../lib/urls";
 
 export function getStaticPaths() {
   return (Object.keys(categories) as Category[]).map((section) => ({ params: { section }, props: { section } }));
@@ -10,6 +17,20 @@ export function getStaticPaths() {
 const { section } = Astro.props;
 const category = categories[section];
 const posts = await getPosts(section);
+const techTags = section === "tech" ? getPostTags(posts) : [];
+
+const noteCards =
+  section === "notes"
+    ? posts.map((post) => {
+        const preview = getNotePreview(post.body, post.data.description);
+        return {
+          post,
+          preview,
+          date: post.data.date.toISOString().slice(0, 10),
+          href: urlFor(`/notes/${post.id}/`),
+        };
+      })
+    : [];
 ---
 <SiteLayout title={category.title} description={category.description} current={section}>
   <section class:list={["category-hero", section, section === "tech" && "technical-type"]}>
@@ -19,8 +40,122 @@ const posts = await getPosts(section);
     </div>
     <CatScene mode={section === "tech" ? "work" : "rock"} />
   </section>
-  <section class:list={["category-posts", section === "tech" && "technical-type"]} aria-labelledby="category-posts-title">
-    <h2 id="category-posts-title">文章</h2>
-    <PostList posts={posts} />
-  </section>
+
+  {section === "tech" ? (
+    <section class="category-posts tech technical-type" data-tech-filter-root aria-labelledby="category-posts-title">
+      <div class="tech-index-head">
+        <h2 id="category-posts-title">目录</h2>
+        {techTags.length > 0 && (
+          <div class="tech-tag-index" role="group" aria-label="按主题筛选技术手记">
+            <button type="button" data-tech-tag="all" aria-pressed="true">全部</button>
+            {techTags.map((tag) => (
+              <button type="button" data-tech-tag={tag} aria-pressed="false">#{tag}</button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {posts.length ? (
+        <ol class="tech-list">
+          {posts.map(({ id, data, body }) => {
+            const date = data.date.toISOString().slice(0, 10);
+            const mins = estimateReadingMinutes(body);
+            return (
+              <li class="tech-row" data-tech-row data-tags={data.tags.join("|")}>
+                <a href={urlFor(`/tech/${id}/`)}>
+                  <time datetime={date}>{date.replaceAll("-", ".")}</time>
+                  <div class="tech-row-main">
+                    <h3>{data.title}</h3>
+                    <p>{data.description}</p>
+                  </div>
+                  <span class="tech-row-meta">
+                    <span class="tech-mins">{mins} min</span>
+                    {data.example && <span class="sample-label">样文</span>}
+                  </span>
+                </a>
+              </li>
+            );
+          })}
+        </ol>
+      ) : (
+        <p class="empty-note">这一页还留着空白，等下一篇手记。</p>
+      )}
+    </section>
+  ) : (
+    <section class="category-posts notes" data-notes-wall aria-labelledby="category-posts-title">
+      <div class="notes-wall-head">
+        <h2 id="category-posts-title">茶余便笺</h2>
+        {noteCards.length > 1 && (
+          <button class="tea-draw-btn" type="button" data-tea-draw>
+            ✦ 随手抽一张
+          </button>
+        )}
+      </div>
+
+      <aside class="tea-fortune" data-tea-fortune hidden aria-live="polite">
+        <div class="tea-fortune-bar">
+          <span>今日茶签</span>
+          <div class="tea-fortune-actions">
+            <button type="button" data-tea-draw>再抽一张</button>
+            <button type="button" data-tea-close aria-label="收起茶签">收起</button>
+          </div>
+        </div>
+        <a class="tea-fortune-link" href="#" data-tea-link>
+          <strong data-tea-title></strong>
+          <p data-tea-excerpt></p>
+          <span class="tea-fortune-go">翻开这一页 →</span>
+        </a>
+      </aside>
+
+      {noteCards.length ? (
+        <ul class="notes-grid">
+          {noteCards.map(({ post, preview, date, href }, index) => {
+            const tilt = index % 3 === 0 ? "is-tilt-a" : index % 3 === 1 ? "is-tilt-b" : "is-tilt-c";
+            return (
+              <li
+                class:list={["note-slip", tilt, preview.isShort && "is-short"]}
+                data-note-item
+                data-note-title={post.data.title}
+                data-note-excerpt={preview.paragraphs.join(" ")}
+                data-note-href={href}
+              >
+                <a href={href}>
+                  <div class="note-slip-head">
+                    <time datetime={date}>{date.replaceAll("-", ".")}</time>
+                    {preview.isShort ? (
+                      <span class="note-kind">短记</span>
+                    ) : (
+                      <span class="note-kind">随笔</span>
+                    )}
+                  </div>
+                  <h3>{post.data.title}</h3>
+                  <div class="note-slip-body">
+                    {preview.paragraphs.map((line) => (
+                      <p>{line}</p>
+                    ))}
+                  </div>
+                  <div class="note-slip-foot">
+                    {post.data.tags.length > 0 ? (
+                      <span class="note-slip-tags">
+                        {post.data.tags.map((t) => `#${t}`).join(" ")}
+                      </span>
+                    ) : (
+                      <span></span>
+                    )}
+                    <span class="note-slip-more">{preview.truncated ? "展开细读 →" : "去留句话 →"}</span>
+                  </div>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ) : (
+        <p class="empty-note">茶刚沏好，等第一句碎碎念落笔。</p>
+      )}
+    </section>
+  )}
+
+  <script>
+    import "../../scripts/blog-tools";
+  </script>
 </SiteLayout>
