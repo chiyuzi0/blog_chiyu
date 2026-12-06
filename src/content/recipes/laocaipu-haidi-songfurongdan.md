@@ -35,9 +35,9 @@ tips:
 
 > 出自《中国名菜谱》第八辑（江苏），商业部饮食服务局编，轻工业出版社 1960 年 3 月第一版，第二十八至二十九页。原文作「一九、海底松芙蓉蛋」，按原书繁体录出。原书这一道配了两张成品照，标题是「圖1 海底松芙蓉蛋」，标为甲、乙，下方附上。
 
-![海底松芙蓉蛋 · 甲（汤碗盛出）](/recipes/laocaipu-haidi-songfurongdan/photo-jia.webp)
+![海底松芙蓉蛋 · 甲（汤碗盛出）](./figures/laocaipu-haidi-songfurongdan/photo-jia.webp)
 
-![海底松芙蓉蛋 · 乙（另一种盛法）](/recipes/laocaipu-haidi-songfurongdan/photo-yi.webp)
+![海底松芙蓉蛋 · 乙（另一种盛法）](./figures/laocaipu-haidi-songfurongdan/photo-yi.webp)
 
 ## 01 烫海蜇
 

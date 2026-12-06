@@ -61,31 +61,31 @@ tips:
 
 三蛇一副约三斤半。原书专门写了一节宰蛇的方法：左手抓蛇头、右手抓蛇尾，顺着蛇身摸到有凸出处，用小刀割开取出蛇胆；再顺着蛇腹一直割到蛇脖子，脖子下和尾部各割一圈，揪去蛇头，掀起蛇皮撕到蛇颈，撕去肠脏，放冷水洗净。
 
-![原书圖 6，左手掐住蛇头，右手抓住蛇尾](/recipes/laocaipu-datong-sanshe-longhufeng/fig-6.webp)
+![原书圖 6，左手掐住蛇头，右手抓住蛇尾](./figures/laocaipu-datong-sanshe-longhufeng/fig-6.webp)
 
 蛇胆取出后可冲酒饮，原书说能祛风去湿，一般蛇宴上都饮蛇胆酒。
 
-![原书圖 7，揪住蛇尾捋住蛇脖，取利刀开腹](/recipes/laocaipu-datong-sanshe-longhufeng/fig-7.webp)
+![原书圖 7，揪住蛇尾捋住蛇脖，取利刀开腹](./figures/laocaipu-datong-sanshe-longhufeng/fig-7.webp)
 
-![原书圖 8，从蛇腹一直割到蛇脖子](/recipes/laocaipu-datong-sanshe-longhufeng/fig-8.webp)
+![原书圖 8，从蛇腹一直割到蛇脖子](./figures/laocaipu-datong-sanshe-longhufeng/fig-8.webp)
 
-![原书圖 9，脖子下和尾部各割一圈，揪去蛇头](/recipes/laocaipu-datong-sanshe-longhufeng/fig-9.webp)
+![原书圖 9，脖子下和尾部各割一圈，揪去蛇头](./figures/laocaipu-datong-sanshe-longhufeng/fig-9.webp)
 
-![原书圖 10，掀起蛇皮一直撕至蛇颈](/recipes/laocaipu-datong-sanshe-longhufeng/fig-10.webp)
+![原书圖 10，掀起蛇皮一直撕至蛇颈](./figures/laocaipu-datong-sanshe-longhufeng/fig-10.webp)
 
 ## 02 褪蛇肉与熬蛇汤
 
 把蛇肉切成一寸五分的小节，再顺肉纹撕成细丝。蛇骨装进纱布袋，放回原砂锅的蛇汤里，慢火再煮一个半小时，倒出用白洁毛巾滤过，约得蛇汤四斤，留着煲鸡和蒸蛇用。桂圆肉、竹蔗取出不要，陈皮、姜取出切细丝留待烩蛇。
 
-![原书圖 5，褪蛇肉，顺着肉纹把蛇肉撕成细丝](/recipes/laocaipu-datong-sanshe-longhufeng/fig-5.webp)
+![原书圖 5，褪蛇肉，顺着肉纹把蛇肉撕成细丝](./figures/laocaipu-datong-sanshe-longhufeng/fig-5.webp)
 
 ## 03 处理豹狸
 
 洗净的豹狸切成四件，放开水锅煮十五分钟，取起晾干。烧红铁锅，放猪油五钱、料酒二钱、生姜二片、生葱二条，把豹狸肉放下炒约三分钟取出。
 
-![原书圖 11，宰杀后的豹狸](/recipes/laocaipu-datong-sanshe-longhufeng/fig-11.webp)
+![原书圖 11，宰杀后的豹狸](./figures/laocaipu-datong-sanshe-longhufeng/fig-11.webp)
 
-![原书圖 12，原书附的猫科野物图，豹狸一类](/recipes/laocaipu-datong-sanshe-longhufeng/fig-12.webp)
+![原书圖 12，原书附的猫科野物图，豹狸一类](./figures/laocaipu-datong-sanshe-longhufeng/fig-12.webp)
 
 ## 04 煲老鸡与豹狸
 
