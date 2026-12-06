@@ -21,7 +21,8 @@ const ingredientGroup = z.object({
 });
 
 const recipes = defineCollection({
-  loader: glob({ base: './src/content/recipes', pattern: '**/*.md' }),
+  // 目录.md 是给人和其它 Agent 看的状态表，不是菜谱条目，排除掉
+  loader: glob({ base: './src/content/recipes', pattern: ['**/*.md', '!目录.md'] }),
   schema: z.object({
     title: z.string().min(1),
     description: z.string().min(1),
