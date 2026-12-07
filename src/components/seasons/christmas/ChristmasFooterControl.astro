@@ -1,0 +1,29 @@
+---
+import type { SeasonMeta } from "../../../lib/season";
+
+interface Props {
+  season: SeasonMeta;
+}
+
+const { season } = Astro.props;
+---
+<button
+  type="button"
+  class="season-toggle-btn"
+  data-season-toggle
+  data-storage-key={season.storageKey}
+  data-label-on={season.toggleOffLabel}
+  data-label-off={season.toggleOnLabel}
+  aria-pressed="true"
+>
+  <svg class="season-toggle-icon" viewBox="0 0 24 24" width="15" height="15" fill="none" aria-hidden="true">
+    <path
+      d="M12 3V21M4.2 7.5L19.8 16.5M19.8 7.5L4.2 16.5M9.5 5.2L12 7.5L14.5 5.2M9.5 18.8L12 16.5L14.5 18.8"
+      stroke="currentColor"
+      stroke-width="1.9"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+    />
+  </svg>
+  <span data-season-toggle-text>圣诞氛围 · 开</span>
+</button>

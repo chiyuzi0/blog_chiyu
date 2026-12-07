@@ -1,0 +1,25 @@
+---
+// 共享蜡笔颗粒滤镜与暖灯柔光滤镜（复用 cup.svg 的油画棒手感）
+---
+<svg class="season-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <filter id="xmas-crayon" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.16" numOctaves="3" seed="11" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <filter id="xmas-crayon-soft" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.2" numOctaves="2" seed="19" result="noise" />
+      <feDisplacementMap in="SourceGraphic" in2="noise" scale="1.8" xChannelSelector="R" yChannelSelector="G" />
+    </filter>
+    <radialGradient id="xmas-bulb-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4b8" stop-opacity="0.95" />
+      <stop offset="45%" stop-color="#f2b84b" stop-opacity="0.45" />
+      <stop offset="100%" stop-color="#f2b84b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="xmas-star-halo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff6c7" stop-opacity="0.9" />
+      <stop offset="55%" stop-color="#ebb446" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#ebb446" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+</svg>

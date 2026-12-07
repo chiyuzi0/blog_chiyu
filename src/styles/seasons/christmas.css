@@ -1,0 +1,502 @@
+/* ==========================================================================
+   暖冬牛皮纸手账 · 圣诞节日装饰样式
+   全部作用域限定在 html[data-season="christmas"] 下，零污染原有样式。
+   当用户点击收起开关（data-season-muted="true"）或关闭总开关时干净退场。
+   ========================================================================== */
+
+.season-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 用户手动收起节日氛围时，隐藏所有装饰挂件但保留页脚的重新开启按钮 */
+html[data-season-muted="true"] .season-only {
+  display: none !important;
+}
+
+/* --------------------------------------------------------------------------
+   1. 轻量奶油飘雪画布
+   -------------------------------------------------------------------------- */
+html[data-season="christmas"]:not([data-season-muted="true"]) .xmas-snow-canvas {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 18;
+}
+
+/* --------------------------------------------------------------------------
+   2. 顶栏 Wordmark 冬青小红果 & 吸顶栏下沿圣诞拉花
+   -------------------------------------------------------------------------- */
+html[data-season="christmas"]:not([data-season-muted="true"]) .wordmark {
+  position: relative;
+}
+
+html[data-season="christmas"]:not([data-season-muted="true"]) .xmas-wordmark-holly {
+  position: absolute;
+  left: 16px;
+  top: -3px;
+  width: 21px;
+  height: auto;
+  pointer-events: none;
+  transform: rotate(10deg);
+  transition: transform 240ms ease;
+}
+
+html[data-season="christmas"]:not([data-season-muted="true"]) .wordmark:hover .xmas-wordmark-holly {
+  transform: rotate(22deg) scale(1.08);
+}
+
+html[data-season="christmas"]:not([data-season-muted="true"]) .xmas-garland {
+  position: absolute;
+  top: calc(100% - 2px);
+  left: 0;
+  right: 0;
+  height: 44px;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 29;
+  transition: opacity 240ms ease, transform 240ms ease;
+}
+
+html[data-season="christmas"]:not([data-season-muted="true"]) .xmas-garland-svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* 长文阅读页自动淡化并收窄拉花，不打扰专注阅读 */
+html[data-season="christmas"][data-reading="true"]:not([data-season-muted="true"]) .xmas-garland {
+  height: 30px;
+  opacity: 0.42;
+}
+
+/* 暖光小串灯柔缓呼吸闪烁 */
+@media (prefers-reduced-motion: no-preference) {
+  html[data-season="christmas"]:not([data-season-muted="true"]) .xmas-garland-bulb {
+    animation: xmas-bulb-breathe 3.6s ease-in-out var(--delay, 0s) infinite;
+  }
+}
+
+@keyframes xmas-bulb-breathe {
+  0%, 100% { opacity: 0.96; }
+  50% { opacity: 0.48; }
+}
+
+/* --------------------------------------------------------------------------
+   3. 首页 Hero 手绘蜡笔圣诞树（位于大标题与摇椅橘猫之间）
+   -------------------------------------------------------------------------- */
+html[data-season="christmas"]:not([data-season-muted="true"]) .home-hero {
+  padding-top: clamp(46px, 6.2vw, 76px);
+}
+
+html[data-season="christmas"]:not([data-season-muted="true"]) .hero-top {
+  grid-template-columns: minmax(0, 1fr) minmax(138px, 168px) minmax(154px, 204px);
+  gap: clamp(14px, 2.2vw, 28px);
+}
+
+html[data-season="christmas"]:not([data-season-muted="true"]) .xmas-hero-tree-wrap {
+  align-self: end;
+  justify-self: center;
+  width: 100%;
+  padding-bottom: 12px;
+}
+
+.xmas-hero-tree {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+  padding: 20px 2px 0;
+  margin: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  color: inherit;
+  font: inherit;
+  transition: transform 200ms ease;
+}
+
+.xmas-hero-tree:hover {
+  transform: translateY(-3px);
+}
+
+.xmas-hero-tree:active {
+  transform: translateY(0) scale(0.985);
+}
+
+.xmas-tree-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+  overflow: visible;
+}
+
+/* 树顶标志性蜡笔小黄星 */
+.xmas-tree-topper {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%) rotate(-8deg);
+  width: 30px;
+  height: 30px;
+  display: grid;
+  place-items: center;
+  z-index: 2;
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), filter 280ms ease;
+}
+
+.xmas-tree-topper img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  position: relative;
+  z-index: 1;
+}
+
+.xmas-topper-glow {
+  position: absolute;
+  inset: -12px;
+  border-radius: 50%;
+  background: radial-gradient(circle, #fff4becc 0%, #f0b6424d 52%, transparent 74%);
+  opacity: 0.95;
+  transition: opacity 280ms ease, transform 280ms ease;
+}
+
+.xmas-hero-tree:hover .xmas-tree-topper {
+  transform: translateX(-50%) rotate(8deg) scale(1.08);
+}
+
+.xmas-hero-tree[data-lit="false"] .xmas-topper-glow {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+.xmas-hero-tree[data-lit="false"] .xmas-tree-topper img {
+  filter: saturate(0.7) brightness(0.92);
+}
+
+/* 树上暖光小灯泡：亮灯 vs 关灯状态 */
+.xmas-tree-bulb-halo,
+.xmas-tree-bulb-core {
+  transition: opacity 260ms ease, fill 260ms ease;
+}
+
+.xmas-hero-tree[data-lit="false"] .xmas-tree-bulb-halo {
+  opacity: 0 !important;
+}
+
+.xmas-hero-tree[data-lit="false"] .xmas-tree-bulb-core {
+  fill: #b9975a;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .xmas-hero-tree[data-lit="true"] .xmas-tree-bulb {
+    animation: xmas-tree-twinkle 2.8s ease-in-out var(--delay, 0s) infinite;
+  }
+}
+
+@keyframes xmas-tree-twinkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.56; }
+}
+
+/* 点亮时树顶冒出的小星芒 */
+.xmas-tree-sparkles {
+  position: absolute;
+  top: -4px;
+  left: 50%;
+  width: 84px;
+  height: 36px;
+  transform: translateX(-50%);
+  pointer-events: none;
+  z-index: 3;
+}
+
+.xmas-tree-sparkles span {
+  position: absolute;
+  color: #cf8a1d;
+  font-size: 13px;
+  opacity: 0;
+}
+
+.xmas-tree-sparkles span:nth-child(1) { left: 8px; top: 12px; }
+.xmas-tree-sparkles span:nth-child(2) { left: 37px; top: 0; font-size: 15px; }
+.xmas-tree-sparkles span:nth-child(3) { right: 8px; top: 12px; }
+
+.xmas-hero-tree[data-sparkle="true"] .xmas-tree-sparkles span {
+  animation: xmas-sparkle-pop 680ms ease-out forwards;
+}
+
+@keyframes xmas-sparkle-pop {
+  0% { opacity: 0; transform: translateY(8px) scale(0.5); }
+  35% { opacity: 1; transform: translateY(-4px) scale(1.15); }
+  100% { opacity: 0; transform: translateY(-14px) scale(0.75); }
+}
+
+.xmas-tree-hint {
+  margin-top: 2px;
+  font: 14px/1.25 var(--wenkai);
+  color: var(--soft-ink);
+  opacity: 0.8;
+  letter-spacing: 0.02em;
+  border-bottom: 1px dashed #8f422a5c;
+  padding-bottom: 1px;
+  transition: color 160ms ease, opacity 160ms ease;
+}
+
+.xmas-hero-tree:hover .xmas-tree-hint {
+  color: var(--rust);
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   4. 橘猫圣诞限定装扮（随 CatScene 摇椅/煮锅动画同步移动）
+   -------------------------------------------------------------------------- */
+.cat-stage {
+  position: relative;
+  width: 100%;
+}
+
+.xmas-cat-prop {
+  position: absolute;
+  pointer-events: none;
+  z-index: 2;
+  height: auto;
+}
+
+/* 摇椅猫 & 博物志猫：歪戴蜡笔小红圣诞帽 */
+.xmas-cat-hat-rock {
+  left: 16%;
+  top: -1%;
+  width: 41%;
+  transform: rotate(-16deg);
+  transform-origin: 45% 80%;
+}
+
+/* 技术手记打字猫：侧身适配的圣诞帽 */
+.xmas-cat-hat-work {
+  left: 22%;
+  top: -4%;
+  width: 31%;
+  transform: rotate(9deg);
+  transform-origin: 60% 80%;
+}
+
+/* 私厨大橘猫：围裙角冬青红果胸针（不挡厨师帽） */
+.xmas-cat-holly-chef {
+  left: 38.5%;
+  top: 66.5%;
+  width: 15.5%;
+  transform: rotate(-7deg);
+}
+
+/* 博物志站立鉴赏猫：两耳间歪戴小红圣诞帽，帽尾朝左避开放大镜 */
+.xmas-cat-hat-curator {
+  left: 25%;
+  top: -6.5%;
+  width: 41%;
+  transform: rotate(-6deg);
+  transform-origin: 58% 82%;
+}
+
+/* --------------------------------------------------------------------------
+   5. 首页 2×2 四栏目卡片：圣诞手账和纸胶带
+   -------------------------------------------------------------------------- */
+html[data-season="christmas"]:not([data-season-muted="true"]) .home-map .entry {
+  position: relative;
+}
+
+html[data-season="christmas"]:not([data-season-muted="true"]) .home-map .entry::before {
+  content: "";
+  position: absolute;
+  top: -9px;
+  left: 50%;
+  width: 78px;
+  height: 17px;
+  border-radius: 2px;
+  border-inline: 1px dashed #582c1442;
+  box-shadow: 0 1px 2px #35281e1a;
+  pointer-events: none;
+  opacity: 0.92;
+}
+
+html[data-season="christmas"]:not([data-season-muted="true"]) .home-map .entry-tech::before {
+  transform: translateX(-50%) rotate(-2.5deg);
+  background: repeating-linear-gradient(
+    -45deg,
+    #3f653fc4 0 7px,
+    #f7ebd0c9 7px 14px
+  );
+}
+
+html[data-season="christmas"]:not([data-season-muted="true"]) .home-map .entry-notes::before {
+  transform: translateX(-50%) rotate(2.2deg);
+  background: repeating-linear-gradient(
+    -45deg,
+    #bd402fc2 0 7px,
+    #fbf2dccf 7px 14px
+  );
+}
+
+html[data-season="christmas"]:not([data-season-muted="true"]) .home-map .entry-recipes::before {
+  transform: translateX(-50%) rotate(-1.8deg);
+  background: repeating-linear-gradient(
+    -45deg,
+    #d6942ec2 0 7px,
+    #fbf1d7cf 7px 14px
+  );
+}
+
+html[data-season="christmas"]:not([data-season-muted="true"]) .home-map .entry-museum::before {
+  transform: translateX(-50%) rotate(2.6deg);
+  background: repeating-linear-gradient(
+    -45deg,
+    #3a613dc2 0 6px,
+    #bf4332ba 6px 10px,
+    #faf0d8cf 10px 16px
+  );
+}
+
+/* 栏目页顶部给吸顶拉花留一点舒适呼吸空隙 */
+html[data-season="christmas"]:not([data-season-muted="true"]) .category-hero {
+  margin-top: 52px;
+}
+
+/* --------------------------------------------------------------------------
+   6. 页脚迷你圣诞树 & 一键开关按钮
+   -------------------------------------------------------------------------- */
+.footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.xmas-footer-tree {
+  display: inline-flex;
+  align-items: flex-end;
+  line-height: 0;
+  transform: translateY(-1px);
+}
+
+.footer-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.season-toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px dashed var(--rule-strong);
+  background: #faf0daa8;
+  color: var(--soft-ink);
+  font: 500 0.8rem/1.3 var(--wenkai);
+  cursor: pointer;
+  transition: background-color 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease;
+}
+
+.season-toggle-btn:hover {
+  background: #fdf4e2;
+  color: var(--rust);
+  border-color: #8f422a85;
+  transform: translateY(-1px);
+}
+
+.season-toggle-btn[aria-pressed="true"] {
+  color: #355736;
+  border-color: #3a5f3c75;
+  background: #edf0d8ad;
+}
+
+.season-toggle-btn[aria-pressed="true"]:hover {
+  background: #f5f5e0;
+  color: #29462b;
+}
+
+.season-toggle-icon {
+  flex-shrink: 0;
+}
+
+/* --------------------------------------------------------------------------
+   7. 响应式适配
+   -------------------------------------------------------------------------- */
+@media (max-width: 860px) {
+  html[data-season="christmas"]:not([data-season-muted="true"]) .hero-top {
+    grid-template-columns: minmax(112px, 146px) minmax(132px, 184px);
+    justify-content: end;
+    gap: 14px 16px;
+  }
+
+  html[data-season="christmas"]:not([data-season-muted="true"]) .hero-heading {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 720px) {
+  html[data-season="christmas"]:not([data-season-muted="true"]) .xmas-garland {
+    height: 34px;
+  }
+
+  html[data-season="christmas"]:not([data-season-muted="true"]) .xmas-wordmark-holly {
+    left: 12px;
+    top: -4px;
+    width: 17px;
+  }
+
+  html[data-season="christmas"]:not([data-season-muted="true"]) .home-map .entry::before {
+    width: 60px;
+    height: 14px;
+    top: -7px;
+  }
+
+  .xmas-tree-topper {
+    width: 24px;
+    height: 24px;
+  }
+
+  .xmas-tree-hint {
+    font-size: 12.5px;
+  }
+
+  .site-footer {
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+}
+
+@media (max-width: 460px) {
+  html[data-season="christmas"]:not([data-season-muted="true"]) .hero-top {
+    grid-template-columns: minmax(98px, 128px) minmax(118px, 152px);
+    justify-content: end;
+    gap: 10px 12px;
+  }
+
+  html[data-season="christmas"]:not([data-season-muted="true"]) .home-about {
+    width: 100%;
+    margin-top: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-garland-bulb,
+  .xmas-tree-bulb,
+  .xmas-tree-sparkles span {
+    animation: none !important;
+  }
+  .xmas-hero-tree,
+  .xmas-tree-topper,
+  .xmas-wordmark-holly,
+  .season-toggle-btn {
+    transition: none;
+  }
+}

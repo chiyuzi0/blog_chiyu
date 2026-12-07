@@ -1,4 +1,6 @@
 ---
+import SeasonSlot from "./SeasonSlot.astro";
+
 interface Props {
   mode: 'rock' | 'work' | 'journey' | 'chef' | 'curator';
 }
@@ -9,19 +11,31 @@ const assets = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}cat/`;
 
 <div class="cat-scene" data-cat-mode={mode}>
   {mode === 'rock' && (
-    <img class="rocker" src={assets + 'rock.webp'} width="434" height="441" alt="一只橘猫戴着墨镜，端着茶杯窝在木摇椅里。" />
+    <div class="cat-stage rocker">
+      <img src={assets + 'rock.webp'} width="434" height="441" alt="一只橘猫戴着墨镜，端着茶杯窝在木摇椅里。" />
+      <SeasonSlot place="cat-rock" />
+    </div>
   )}
   {mode === 'work' && (
-    <picture>
-      <source media="(scripting: enabled) and (prefers-reduced-motion: no-preference)" srcset={assets + 'work-loop.webp'} />
-      <img src={assets + 'work.webp'} width="554" height="482" alt="橘猫坐在书桌前，两只前爪搭在笔记本电脑的键盘上。" />
-    </picture>
+    <div class="cat-stage">
+      <picture>
+        <source media="(scripting: enabled) and (prefers-reduced-motion: no-preference)" srcset={assets + 'work-loop.webp'} />
+        <img src={assets + 'work.webp'} width="554" height="482" alt="橘猫坐在书桌前，两只前爪搭在笔记本电脑的键盘上。" />
+      </picture>
+      <SeasonSlot place="cat-work" />
+    </div>
   )}
   {mode === 'chef' && (
-    <img class="chef" src={assets + 'chef.webp'} width="526" height="540" alt="一只戴着墨镜、戴小厨师帽系围裙的大橘猫，一手端铁锅一手举木铲。" />
+    <div class="cat-stage chef">
+      <img src={assets + 'chef.webp'} width="526" height="540" alt="一只戴着墨镜、戴小厨师帽系围裙的大橘猫，一手端铁锅一手举木铲。" />
+      <SeasonSlot place="cat-chef" />
+    </div>
   )}
   {mode === 'curator' && (
-    <img class="rocker" src={assets + 'rock.webp'} width="434" height="441" alt="一只戴着墨镜端着茶杯的大橘猫，悠闲品鉴器物与好茶。" />
+    <div class="cat-stage curator">
+      <img src={assets + 'curator.webp'} width="560" height="540" alt="一只戴着墨镜、站立端着竹纹茶杯、一手举着放大镜的大橘猫。" />
+      <SeasonSlot place="cat-curator" />
+    </div>
   )}
   {mode === 'journey' && (
     <canvas data-cat-assets={assets} width="960" height="400" role="img" aria-label="橘猫离开摇椅，慢慢走到电脑前，拉开椅子坐下打字。"></canvas>
@@ -43,7 +57,8 @@ const assets = `${import.meta.env.BASE_URL.replace(/\/?$/, '/')}cat/`;
       0%, 100% { transform: rotate(-1.45deg); }
       50% { transform: rotate(1.45deg); }
     }
-    .chef {
+    .chef,
+    .curator {
       transform-origin: 50% 92%;
       animation: simmering 4.2s ease-in-out infinite;
     }

@@ -1,0 +1,115 @@
+---
+// 顶栏下沿手绘蜡笔圣诞拉花与暖光串灯
+const swags = [0, 240, 480, 720, 960];
+const flagColors = [
+  ["#b83c2c", "#3a5f3c", "#da9c36"],
+  ["#3a5f3c", "#fbf0d8", "#b83c2c"],
+  ["#da9c36", "#b83c2c", "#3a5f3c"],
+  ["#b83c2c", "#da9c36", "#3a5f3c"],
+  ["#3a5f3c", "#b83c2c", "#fbf0d8"],
+];
+---
+<div class="xmas-garland season-only" aria-hidden="true">
+  <svg
+    class="xmas-garland-svg"
+    viewBox="0 0 1200 54"
+    preserveAspectRatio="xMidYMin slice"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+  >
+    <g filter="url(#xmas-crayon-soft)">
+      {swags.map((x0, idx) => {
+        const xm = x0 + 120;
+        const x1 = x0 + 240;
+        const colors = flagColors[idx % flagColors.length];
+        return (
+          <g>
+            {/* 松枝底衬细叶 */}
+            <path
+              d={`M${x0 + 22} 9 L${x0 + 14} 17 M${x0 + 38} 13 L${x0 + 30} 22 M${x0 + 92} 21 L${x0 + 84} 30 M${x0 + 148} 21 L${x0 + 156} 30 M${x0 + 202} 13 L${x0 + 210} 22 M${x0 + 218} 9 L${x0 + 226} 17`}
+              stroke="#3b5e3b"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+            {/* 自然下垂的麻绳 */}
+            <path
+              d={`M${x0} 3 Q${xm} 30 ${x1} 3`}
+              stroke="#683d20"
+              stroke-width="2.8"
+              stroke-linecap="round"
+            />
+
+            {/* 左侧三角小彩旗 */}
+            <path
+              d={`M${x0 + 42} 13 L${x0 + 76} 19 L${x0 + 54} 40 Z`}
+              fill={colors[0]}
+              stroke="#582c14"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <circle cx={x0 + 57} cy="25" r="2.2" fill="#fbf2dc" opacity="0.85" />
+
+            {/* 中间三角小彩旗 */}
+            <path
+              d={`M${x0 + 102} 19 L${x0 + 138} 19 L${xm} 45 Z`}
+              fill={colors[1]}
+              stroke="#582c14"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <path
+              d={`M${x0 + 112} 24 L${x0 + 128} 24`}
+              stroke={colors[1] === "#fbf0d8" ? "#b83c2c" : "#fbf2dc"}
+              stroke-width="2"
+              stroke-linecap="round"
+              stroke-dasharray="3 4"
+            />
+
+            {/* 右侧三角小彩旗 */}
+            <path
+              d={`M${x0 + 164} 19 L${x0 + 198} 13 L${x0 + 186} 40 Z`}
+              fill={colors[2]}
+              stroke="#582c14"
+              stroke-width="2.2"
+              stroke-linejoin="round"
+            />
+            <circle cx={x0 + 183} cy="25" r="2.2" fill={colors[2] === "#fbf0d8" ? "#3a5f3c" : "#fbf2dc"} opacity="0.85" />
+
+            {/* 衔接点：交替放冬青叶红果 & 金色小铃铛 */}
+            {idx > 0 && idx % 2 === 1 && (
+              <g transform={`translate(${x0}, 4)`}>
+                <path d="M0 2 C-10 -2 -18 3 -20 11 C-11 12 -4 9 0 4 Z" fill="#3a5f3c" stroke="#582c14" stroke-width="2" stroke-linejoin="round" />
+                <path d="M0 2 C10 -2 18 3 20 11 C11 12 4 9 0 4 Z" fill="#497046" stroke="#582c14" stroke-width="2" stroke-linejoin="round" />
+                <circle cx="-4" cy="7" r="3.4" fill="#c23c2b" stroke="#582c14" stroke-width="1.5" />
+                <circle cx="4" cy="7" r="3.4" fill="#c23c2b" stroke="#582c14" stroke-width="1.5" />
+                <circle cx="0" cy="11" r="3.5" fill="#d44532" stroke="#582c14" stroke-width="1.5" />
+              </g>
+            )}
+            {idx > 0 && idx % 2 === 0 && (
+              <g transform={`translate(${x0}, 4)`}>
+                <path d="M-8 14 C-7 5 -4 2 0 2 C4 2 7 5 8 14 Z" fill="#e0a539" stroke="#582c14" stroke-width="2" stroke-linejoin="round" />
+                <path d="M-10 15 L10 15" stroke="#582c14" stroke-width="2.4" stroke-linecap="round" />
+                <circle cx="0" cy="18" r="2.6" fill="#b83c2c" stroke="#582c14" stroke-width="1.4" />
+                <path d="M-7 3 C-12 0 -13 6 -6 6 M7 3 C12 0 13 6 6 6" stroke="#b83c2c" stroke-width="2.4" stroke-linecap="round" />
+              </g>
+            )}
+          </g>
+        );
+      })}
+    </g>
+
+    {/* 暖光小串灯（不加位移滤镜，保持柔光通透） */}
+    {swags.map((x0, idx) => (
+      <g>
+        <g class="xmas-garland-bulb" style={`--delay:${(idx * 0.65).toFixed(2)}s`}>
+          <circle cx={x0 + 88} cy="21" r="11" fill="url(#xmas-bulb-halo)" />
+          <ellipse cx={x0 + 88} cy="21" rx="3.4" ry="4.4" fill="#ffe68a" stroke="#7a4a1a" stroke-width="1.2" />
+        </g>
+        <g class="xmas-garland-bulb" style={`--delay:${(idx * 0.65 + 1.35).toFixed(2)}s`}>
+          <circle cx={x0 + 152} cy="21" r="11" fill="url(#xmas-bulb-halo)" />
+          <ellipse cx={x0 + 152} cy="21" rx="3.4" ry="4.4" fill="#ffd973" stroke="#7a4a1a" stroke-width="1.2" />
+        </g>
+      </g>
+    ))}
+  </svg>
+</div>

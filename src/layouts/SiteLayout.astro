@@ -1,5 +1,6 @@
 ---
 import CatScene from "../components/CatScene.astro";
+import SeasonSlot from "../components/SeasonSlot.astro";
 import "@fontsource/ma-shan-zheng/400.css";
 import "lxgw-wenkai-screen-webfont/lxgwwenkaiscreen.css";
 import "@fontsource/poppins/latin-600.css";
@@ -11,6 +12,8 @@ import "@fontsource/noto-serif-sc/chinese-simplified-700.css";
 import "@fontsource/ibm-plex-mono/400.css";
 import "@fontsource/ibm-plex-mono/500.css";
 import "../styles/site.css";
+import "../styles/seasons/christmas.css";
+import { getActiveSeason } from "../lib/season";
 import { urlFor } from "../lib/urls";
 
 interface Props {
@@ -27,9 +30,15 @@ const {
   readingProgress = false,
 } = Astro.props;
 const siteTitle = title ? `${title} · Chiyu 手记` : "Chiyu 手记";
+const season = getActiveSeason();
 ---
 <!doctype html>
-<html lang="zh-CN" data-section={current ?? "home"}>
+<html
+  lang="zh-CN"
+  data-section={current ?? "home"}
+  data-season={season?.id}
+  data-reading={readingProgress ? "true" : undefined}
+>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -37,14 +46,26 @@ const siteTitle = title ? `${title} · Chiyu 手记` : "Chiyu 手记";
     <meta name="theme-color" content="#efdbb3" />
     <title>{siteTitle}</title>
     <link rel="icon" href={urlFor("/art/star.webp")} type="image/webp" />
+    {season && (
+      <script is:inline define:vars={{ storageKey: season.storageKey }}>
+        try {
+          if (localStorage.getItem(storageKey) === "1") {
+            document.documentElement.dataset.seasonMuted = "true";
+          }
+        } catch {}
+      </script>
+    )}
   </head>
   <body>
+    <SeasonSlot place="defs" />
+    <SeasonSlot place="backdrop" />
     <a class="skip-content" href="#main">跳到正文</a>
     {readingProgress && <div class="reading-progress" data-reading-progress aria-hidden="true"></div>}
     <div class="header-shell">
       <header class="site-header wrap">
         <a class="wordmark" href={urlFor("/")}>
           <img src={urlFor("/art/star.webp")} width="34" height="34" alt="" />
+          <SeasonSlot place="wordmark" />
           <span>Chiyu 手记</span>
         </a>
         <nav class="main-nav" aria-label="主导航">
@@ -55,11 +76,18 @@ const siteTitle = title ? `${title} · Chiyu 手记` : "Chiyu 手记";
           <a href={urlFor("/museum/")} aria-current={current === "museum" ? "page" : undefined}>博物志</a>
         </nav>
       </header>
+      <SeasonSlot place="header" />
     </div>
     <main id="main" class="wrap"><slot /></main>
     <footer class="site-footer wrap">
-      <span>Chiyu 手记</span>
-      <a href={urlFor("/about/")}>关于这里</a>
+      <span class="footer-brand">
+        <SeasonSlot place="footer-mark" />
+        <span>Chiyu 手记</span>
+      </span>
+      <div class="footer-actions">
+        <SeasonSlot place="footer-control" />
+        <a href={urlFor("/about/")}>关于这里</a>
+      </div>
     </footer>
     <dialog class="journey" data-cat-journey aria-labelledby="journey-title">
       <div class="journey-bar">
@@ -71,6 +99,7 @@ const siteTitle = title ? `${title} · Chiyu 手记` : "Chiyu 手记";
     <script>
       import "../scripts/cat-navigation";
       import "../scripts/site-ui";
+      import "../scripts/seasons/christmas";
     </script>
   </body>
 </html>

@@ -1,0 +1,159 @@
+---
+import { urlFor } from "../../../lib/urls";
+
+interface Props {
+  variant: "hero" | "footer";
+}
+
+const { variant } = Astro.props;
+---
+{variant === "hero" ? (
+  <div class="xmas-hero-tree-wrap season-only">
+    <button
+      type="button"
+      class="xmas-hero-tree"
+      data-xmas-tree
+      data-lit="true"
+      aria-pressed="true"
+      aria-label="手绘圣诞树，点击切换树上暖灯"
+      title="点一下试试：切换圣诞树暖灯"
+    >
+      <span class="xmas-tree-sparkles" aria-hidden="true">
+        <span>✦</span><span>✧</span><span>✦</span>
+      </span>
+
+      {/* 树顶星星直接复用站点标志性的蜡笔小黄星 star.webp */}
+      <span class="xmas-tree-topper" aria-hidden="true">
+        <span class="xmas-topper-glow"></span>
+        <img src={urlFor("/art/star.webp")} width="36" height="36" alt="" />
+      </span>
+
+      <svg
+        class="xmas-tree-svg"
+        viewBox="0 0 210 246"
+        fill="none"
+        xmlns="http://www.w3.org/2000/svg"
+        aria-hidden="true"
+      >
+        <g filter="url(#xmas-crayon)">
+          {/* 地面轻暖影 */}
+          <ellipse cx="105" cy="233" rx="68" ry="8" fill="#7a53302b" />
+
+          {/* 树干与红陶花盆 */}
+          <rect x="93" y="188" width="24" height="24" rx="4" fill="#6f4124" stroke="#582c14" stroke-width="4.5" />
+          <path d="M77 204 L133 204 L126 232 C114 236 96 236 84 232 Z" fill="#a85535" stroke="#582c14" stroke-width="4.8" stroke-linejoin="round" />
+          <rect x="73" y="198" width="64" height="10" rx="4" fill="#be6540" stroke="#582c14" stroke-width="4.5" />
+
+          {/* 第四层（最底松针） */}
+          <path
+            d="M105 112 C74 134 45 162 28 190 C54 198 80 198 105 196 C130 198 156 198 182 190 C165 162 136 134 105 112 Z"
+            fill="#2f4f32"
+            stroke="#582c14"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+          {/* 第三层松针 */}
+          <path
+            d="M105 78 C79 100 54 126 39 152 C63 160 85 160 105 158 C125 160 147 160 171 152 C156 126 131 100 105 78 Z"
+            fill="#3a603c"
+            stroke="#582c14"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+          {/* 第二层松针 */}
+          <path
+            d="M105 46 C84 66 65 89 53 114 C72 121 89 121 105 119 C121 121 138 121 157 114 C145 89 126 66 105 46 Z"
+            fill="#446d44"
+            stroke="#582c14"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+          {/* 第一层树尖 */}
+          <path
+            d="M105 18 C90 36 77 56 68 78 C82 83 94 84 105 83 C116 84 128 83 142 78 C133 56 120 36 105 18 Z"
+            fill="#4d794c"
+            stroke="#582c14"
+            stroke-width="5"
+            stroke-linejoin="round"
+          />
+
+          {/* 枝梢奶油薄雪笔触 */}
+          <path d="M73 75 C83 79 92 79 99 78" stroke="#faf1dc" stroke-width="4.2" stroke-linecap="round" opacity="0.88" />
+          <path d="M126 112 C136 115 145 114 152 110" stroke="#faf1dc" stroke-width="4.5" stroke-linecap="round" opacity="0.85" />
+          <path d="M46 148 C56 153 67 154 76 153" stroke="#faf1dc" stroke-width="4.8" stroke-linecap="round" opacity="0.85" />
+          <path d="M148 187 C159 189 169 188 176 185" stroke="#faf1dc" stroke-width="4.8" stroke-linecap="round" opacity="0.82" />
+
+          {/* 金色丝带珠串绕树 */}
+          <path d="M77 67 Q105 82 134 66" stroke="#e4b049" stroke-width="3.6" stroke-linecap="round" stroke-dasharray="6 5" />
+          <path d="M60 105 Q105 126 150 104" stroke="#e4b049" stroke-width="3.8" stroke-linecap="round" stroke-dasharray="7 5" />
+          <path d="M47 144 Q105 170 163 143" stroke="#e4b049" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 5" />
+          <path d="M36 181 Q105 204 174 180" stroke="#e4b049" stroke-width="4" stroke-linecap="round" stroke-dasharray="7 6" />
+
+          {/* 树上装饰球与拐杖糖 */}
+          <circle cx="95" cy="61" r="6.5" fill="#c23c2b" stroke="#582c14" stroke-width="2.8" />
+          <circle cx="121" cy="95" r="7" fill="#e3a638" stroke="#582c14" stroke-width="2.8" />
+          <circle cx="78" cy="100" r="6.5" fill="#3c6b8e" stroke="#582c14" stroke-width="2.8" />
+          <circle cx="138" cy="136" r="7.5" fill="#c23c2b" stroke="#582c14" stroke-width="2.8" />
+          <circle cx="72" cy="142" r="7" fill="#e3a638" stroke="#582c14" stroke-width="2.8" />
+          <circle cx="105" cy="134" r="6.5" fill="#faf0d8" stroke="#582c14" stroke-width="2.8" />
+          <circle cx="62" cy="179" r="7.5" fill="#c23c2b" stroke="#582c14" stroke-width="2.8" />
+          <circle cx="147" cy="177" r="7.5" fill="#3c6b8e" stroke="#582c14" stroke-width="2.8" />
+          <circle cx="109" cy="174" r="7" fill="#e3a638" stroke="#582c14" stroke-width="2.8" />
+
+          {/* 迷你拐杖糖 */}
+          <path d="M90 154 L90 138 C90 132 98 132 98 138" stroke="#fbf2dc" stroke-width="5.5" stroke-linecap="round" />
+          <path d="M90 154 L90 138 C90 132 98 132 98 138" stroke="#c23c2b" stroke-width="3.2" stroke-linecap="round" stroke-dasharray="3 4" />
+
+          {/* 树下两个手绘牛皮纸小礼盒 */}
+          <g transform="translate(36, 203) rotate(-4)">
+            <rect x="0" y="6" width="32" height="24" rx="4" fill="#c04231" stroke="#582c14" stroke-width="3.6" />
+            <path d="M16 6 L16 30 M0 17 L32 17" stroke="#f0be58" stroke-width="4" />
+            <path d="M16 6 C11 0 6 3 10 7 M16 6 C21 0 26 3 22 7" stroke="#f0be58" stroke-width="3" stroke-linecap="round" />
+          </g>
+          <g transform="translate(140, 206) rotate(4)">
+            <rect x="0" y="5" width="30" height="22" rx="4" fill="#f2deb3" stroke="#582c14" stroke-width="3.6" />
+            <path d="M15 5 L15 27 M0 16 L30 16" stroke="#3a603c" stroke-width="3.8" />
+            <path d="M15 5 C10 0 6 2 10 6 M15 5 C20 0 24 2 20 6" stroke="#c04231" stroke-width="3" stroke-linecap="round" />
+          </g>
+        </g>
+
+        {/* 树身暖光小灯珠（点亮时散出暖黄光晕） */}
+        <g class="xmas-tree-lights">
+          {[
+            [113, 55, 0],
+            [86, 77, 0.5],
+            [133, 108, 1.1],
+            [97, 114, 1.7],
+            [62, 134, 0.3],
+            [122, 152, 0.9],
+            [85, 174, 1.4],
+            [132, 184, 2.0],
+          ].map(([cx, cy, delay]) => (
+            <g class="xmas-tree-bulb" style={`--delay:${delay}s`}>
+              <circle class="xmas-tree-bulb-halo" cx={cx} cy={cy} r="13" fill="url(#xmas-bulb-halo)" />
+              <circle class="xmas-tree-bulb-core" cx={cx} cy={cy} r="4" fill="#ffe78c" stroke="#6c3f18" stroke-width="1.4" />
+            </g>
+          ))}
+        </g>
+      </svg>
+
+      <span class="xmas-tree-hint" data-xmas-tree-hint>点树切换暖灯</span>
+    </button>
+  </div>
+) : (
+  <span class="xmas-footer-tree season-only" aria-hidden="true">
+    <svg viewBox="0 0 58 62" width="32" height="34" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <g filter="url(#xmas-crayon-soft)">
+        <rect x="24" y="45" width="10" height="10" rx="2" fill="#7a4626" stroke="#582c14" stroke-width="2.4" />
+        <path d="M29 22 L10 47 L48 47 Z" fill="#355836" stroke="#582c14" stroke-width="2.8" stroke-linejoin="round" />
+        <path d="M29 12 L14 34 L44 34 Z" fill="#446d44" stroke="#582c14" stroke-width="2.8" stroke-linejoin="round" />
+        <path d="M29 6 L31.2 10.6 L36.2 11.2 L32.5 14.6 L33.4 19.5 L29 17.1 L24.6 19.5 L25.5 14.6 L21.8 11.2 L26.8 10.6 Z" fill="#f0b63e" stroke="#582c14" stroke-width="2" stroke-linejoin="round" />
+        <circle cx="23" cy="29" r="2.6" fill="#c23c2b" />
+        <circle cx="35" cy="39" r="2.6" fill="#e8b042" />
+        <circle cx="21" cy="41" r="2.4" fill="#faf0d6" />
+        <rect x="42" y="46" width="11" height="9" rx="2" fill="#c04231" stroke="#582c14" stroke-width="2" />
+        <path d="M47.5 46 L47.5 55 M42 50.5 L53 50.5" stroke="#f0be58" stroke-width="1.8" />
+      </g>
+    </svg>
+  </span>
+)}

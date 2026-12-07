@@ -1,0 +1,45 @@
+---
+import { getActiveSeason } from "../lib/season";
+import ChristmasDefs from "./seasons/christmas/ChristmasDefs.astro";
+import ChristmasSnow from "./seasons/christmas/ChristmasSnow.astro";
+import ChristmasWordmark from "./seasons/christmas/ChristmasWordmark.astro";
+import ChristmasGarland from "./seasons/christmas/ChristmasGarland.astro";
+import ChristmasTree from "./seasons/christmas/ChristmasTree.astro";
+import ChristmasCatProps from "./seasons/christmas/ChristmasCatProps.astro";
+import ChristmasFooterControl from "./seasons/christmas/ChristmasFooterControl.astro";
+
+export type SeasonPlace =
+  | "defs"
+  | "backdrop"
+  | "wordmark"
+  | "header"
+  | "home-hero"
+  | "footer-mark"
+  | "footer-control"
+  | "cat-rock"
+  | "cat-work"
+  | "cat-chef"
+  | "cat-curator";
+
+interface Props {
+  place: SeasonPlace;
+}
+
+const { place } = Astro.props;
+const season = getActiveSeason();
+---
+{season?.id === "christmas" && (
+  <>
+    {place === "defs" && <ChristmasDefs />}
+    {place === "backdrop" && <ChristmasSnow />}
+    {place === "wordmark" && <ChristmasWordmark />}
+    {place === "header" && <ChristmasGarland />}
+    {place === "home-hero" && <ChristmasTree variant="hero" />}
+    {place === "footer-mark" && <ChristmasTree variant="footer" />}
+    {place === "footer-control" && <ChristmasFooterControl season={season} />}
+    {place === "cat-rock" && <ChristmasCatProps kind="rock" />}
+    {place === "cat-work" && <ChristmasCatProps kind="work" />}
+    {place === "cat-chef" && <ChristmasCatProps kind="chef" />}
+    {place === "cat-curator" && <ChristmasCatProps kind="curator" />}
+  </>
+)}
