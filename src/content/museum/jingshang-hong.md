@@ -6,6 +6,8 @@ date: "2026-12-07"
 category: "茶叶品鉴"
 tags: ["喝茶", "泾上红", "骏眉中国", "皖南"]
 origin: "安徽宣城泾县"
+cover: "/museum/jingshang-hong/cover.webp"
+coverAlt: "正山堂·骏眉中国「泾上红」50克罐装与金黄透亮的红茶茶汤"
 specs:
   - label: "品牌 / 系列"
     value: "正山堂 · 骏眉中国"
