@@ -25,7 +25,7 @@ interface Props {
 
 const {
   title,
-  description = "Chiyu 的技术手记、生活碎碎念、菜谱收集与博物志。",
+  description = "Chiyu 的技术手记、闲记、私厨与博物志。",
   current,
   readingProgress = false,
 } = Astro.props;
@@ -71,8 +71,8 @@ const season = getActiveSeason();
         <nav class="main-nav" aria-label="主导航">
           <a href={urlFor("/")} aria-current={current === "home" ? "page" : undefined}>首页</a>
           <a href={urlFor("/tech/")} aria-current={current === "tech" ? "page" : undefined} data-tech-transition={current === "tech" ? undefined : ""}>技术手记</a>
-          <a href={urlFor("/notes/")} aria-current={current === "notes" ? "page" : undefined}>碎碎念</a>
-          <a href={urlFor("/recipes/")} aria-current={current === "recipes" ? "page" : undefined}>chiyu私厨</a>
+          <a href={urlFor("/notes/")} aria-current={current === "notes" ? "page" : undefined}>闲记</a>
+          <a href={urlFor("/recipes/")} aria-current={current === "recipes" ? "page" : undefined}>私厨</a>
           <a href={urlFor("/museum/")} aria-current={current === "museum" ? "page" : undefined}>博物志</a>
         </nav>
       </header>

@@ -1,8 +1,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
 export const recipeSection = {
-  title: 'chiyu私厨',
-  description: '收集整理平时刷到、值得留底的好菜谱，想做的时候随时翻开。',
+  title: '私厨',
+  description: '人生在世，吃喝二字~',
   route: '/recipes/',
 } as const;
 

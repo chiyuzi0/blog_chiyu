@@ -4,13 +4,13 @@ export const categories = {
   tech: {
     title: '技术手记',
     badge: '01 · TECH',
-    description: '代码、工具和做项目时值得记下的细节。',
+    description: '技术类的笔记归档整理，一点浅薄见解。',
     route: '/tech/',
   },
   notes: {
-    title: '碎碎念',
+    title: '闲记',
     badge: '02 · NOTES',
-    description: '随手写几句，留给慢慢喝茶的时候。',
+    description: '日日深杯酒满，朝朝小圃花开~自歌自舞自徘徊，且喜无拘无碍~',
     route: '/notes/',
   },
 } as const;

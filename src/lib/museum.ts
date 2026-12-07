@@ -2,7 +2,7 @@ import { getCollection, type CollectionEntry } from 'astro:content';
 
 export const museumSection = {
   title: '博物志',
-  description: '看过的博物馆馆藏、收来的文玩瓷玉，还有偶遇的好茶，慢慢端详，留一页图录。',
+  description: '无宝不识，有物皆春。',
   route: '/museum/',
 } as const;
 
