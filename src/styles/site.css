@@ -2165,6 +2165,94 @@ time {
   opacity: .72;
 }
 
+/* 友情链接（关于页） */
+.friends-section {
+  max-width: 740px;
+  margin: 44px auto 0;
+  padding-top: 26px;
+  border-top: 1px dashed var(--rule-strong);
+}
+.friends-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+.friends-head h2 {
+  margin: 0;
+  font: clamp(26px, 3.2vw, 34px)/1.2 var(--brush);
+  color: #462b1c;
+}
+.friends-head span {
+  font: .88rem/1.4 var(--wenkai);
+  color: var(--muted-ink);
+}
+.friends-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
+  gap: 16px;
+}
+.friend-card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 16px 18px 14px;
+  text-decoration: none;
+  background: var(--paper-card);
+  border: 1.5px solid #8f422a54;
+  border-radius: 12px 15px 13px 10px;
+  box-shadow: 3px 4px 0 #8f422a1c;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+.friend-card a:hover,
+.friend-card a:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 5px 6px 0 #8f422a26;
+  background: #fff6e6;
+}
+.friend-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.friend-card strong {
+  font: 700 1.08rem/1.35 var(--wenkai);
+  color: #462b1c;
+  transition: color 140ms ease;
+}
+.friend-card a:hover strong {
+  color: var(--rust);
+}
+.friend-arrow {
+  font: 500 .95rem/1 var(--mono);
+  color: var(--rust);
+  opacity: .72;
+  transition: transform 160ms ease, opacity 160ms ease;
+}
+.friend-card a:hover .friend-arrow {
+  transform: translate(2px, -2px);
+  opacity: 1;
+}
+.friend-card p {
+  margin: 8px 0 12px;
+  font: .93rem/1.65 var(--wenkai);
+  color: var(--soft-ink);
+  flex: 1;
+}
+.friend-host {
+  font: 400 .76rem/1.35 var(--mono);
+  color: var(--muted-ink);
+  padding-top: 9px;
+  border-top: 1px dashed #8f422a2e;
+  overflow-wrap: anywhere;
+}
+
 /* 页脚与橘猫过场弹窗 */
 .site-footer {
   display: flex;

@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import CatScene from "../components/CatScene.astro";
+import { FRIENDS } from "../lib/friends";
 ---
 <SiteLayout title="关于这里" current="about">
   <section class="category-hero notes about-hero">
@@ -11,4 +12,27 @@ import CatScene from "../components/CatScene.astro";
     <p>这是 chiyu 的个人博客。「技术手记」分享一点自己的经验和浅见，「碎碎念」记录杂七杂八的日常故事，「chiyu私厨」收集平时刷到的好菜谱，「博物志」则留给看过的馆藏、器物与好茶。</p>
     <p>既然来了，请坐，满饮此杯～</p>
   </div>
+
+  {FRIENDS.length > 0 && (
+    <section class="friends-section" id="friends" aria-labelledby="friends-title">
+      <div class="friends-head">
+        <h2 id="friends-title">友情链接</h2>
+        <span>去朋友们那儿串串门</span>
+      </div>
+      <ul class="friends-grid">
+        {FRIENDS.map((friend) => (
+          <li class="friend-card">
+            <a href={friend.url} target="_blank" rel="noopener noreferrer">
+              <div class="friend-card-top">
+                <strong>{friend.name}</strong>
+                <span class="friend-arrow" aria-hidden="true">↗</span>
+              </div>
+              <p>{friend.description}</p>
+              <span class="friend-host">{friend.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  )}
 </SiteLayout>
