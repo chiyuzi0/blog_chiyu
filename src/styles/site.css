@@ -567,6 +567,15 @@ time {
 .category-hero.notes h1 { color: var(--rust); }
 .category-hero.recipes h1 { color: var(--ochre); }
 .category-hero.museum h1 { color: var(--cobalt); }
+.category-hero.notes p,
+.category-hero.recipes p,
+.category-hero.museum p {
+  font-family: var(--wenkai);
+  font-size: clamp(1.04rem, 1.6vw, 1.18rem);
+  line-height: 1.95;
+  letter-spacing: .04em;
+  white-space: pre-line;
+}
 .category-hero.about-hero h1 { font-size: clamp(38px, 6.4vw, 74px); word-break: keep-all; }
 .category-hero .cat-scene {
   width: 100%;

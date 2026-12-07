@@ -8,9 +8,9 @@ export const categories = {
     route: '/tech/',
   },
   notes: {
-    title: '闲记',
+    title: '随笔',
     badge: '02 · NOTES',
-    description: '日日深杯酒满，朝朝小圃花开~自歌自舞自徘徊，且喜无拘无碍~',
+    description: '日日深杯酒满，朝朝小圃花开～\n自歌自舞自徘徊，且喜无拘无碍～',
     route: '/notes/',
   },
 } as const;

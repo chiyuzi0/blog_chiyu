@@ -25,7 +25,7 @@ interface Props {
 
 const {
   title,
-  description = "Chiyu 的技术手记、闲记、私厨与博物志。",
+  description = "Chiyu 的技术手记、随笔、食单与博物志。",
   current,
   readingProgress = false,
 } = Astro.props;
@@ -42,7 +42,7 @@ const season = getActiveSeason();
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="description" content={description} />
+    <meta name="description" content={description.replace(/\s+/g, " ")} />
     <meta name="theme-color" content="#efdbb3" />
     <title>{siteTitle}</title>
     <link rel="icon" href={urlFor("/art/star.webp")} type="image/webp" />
@@ -71,8 +71,8 @@ const season = getActiveSeason();
         <nav class="main-nav" aria-label="主导航">
           <a href={urlFor("/")} aria-current={current === "home" ? "page" : undefined}>首页</a>
           <a href={urlFor("/tech/")} aria-current={current === "tech" ? "page" : undefined} data-tech-transition={current === "tech" ? undefined : ""}>技术手记</a>
-          <a href={urlFor("/notes/")} aria-current={current === "notes" ? "page" : undefined}>闲记</a>
-          <a href={urlFor("/recipes/")} aria-current={current === "recipes" ? "page" : undefined}>私厨</a>
+          <a href={urlFor("/notes/")} aria-current={current === "notes" ? "page" : undefined}>随笔</a>
+          <a href={urlFor("/recipes/")} aria-current={current === "recipes" ? "page" : undefined}>食单</a>
           <a href={urlFor("/museum/")} aria-current={current === "museum" ? "page" : undefined}>博物志</a>
         </nav>
       </header>
