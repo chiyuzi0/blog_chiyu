@@ -586,6 +586,7 @@ time {
 .category-hero.notes h1 { color: var(--rust); }
 .category-hero.recipes h1 { color: var(--ochre); }
 .category-hero.museum h1 { color: var(--cobalt); }
+.hero-heading p,
 .category-hero.notes p,
 .category-hero.recipes p,
 .category-hero.museum p {
