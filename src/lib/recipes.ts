@@ -23,11 +23,13 @@ export function getRecipeCategories(recipes: CollectionEntry<'recipes'>[]): stri
 }
 
 export function getRecipeTags(recipes: CollectionEntry<'recipes'>[]): string[] {
-  const seen = new Set<string>();
+  const counts = new Map<string, number>();
   for (const recipe of recipes) {
     for (const tag of recipe.data.tags) {
-      seen.add(tag);
+      counts.set(tag, (counts.get(tag) ?? 0) + 1);
     }
   }
-  return Array.from(seen);
+  return Array.from(counts.entries())
+    .sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0], 'zh-CN'))
+    .map(([tag]) => tag);
 }
