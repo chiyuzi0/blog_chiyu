@@ -90,6 +90,16 @@ const season = getActiveSeason();
         <a href={urlFor("/about/")}>关于这里</a>
       </div>
     </footer>
+    <button
+      type="button"
+      class="back-to-top"
+      data-back-to-top
+      aria-label="回到页面顶部"
+      hidden
+    >
+      <span class="back-to-top-arrow" aria-hidden="true">↑</span>
+      <span>回顶部</span>
+    </button>
     <dialog class="journey" data-cat-journey aria-labelledby="journey-title">
       <div class="journey-bar">
         <h2 id="journey-title">橘猫去开工</h2>

@@ -3,6 +3,7 @@ import SiteLayout from "../layouts/SiteLayout.astro";
 import CatScene from "../components/CatScene.astro";
 import PostList from "../components/PostList.astro";
 import SeasonSlot from "../components/SeasonSlot.astro";
+import FriendSignboard from "../components/FriendSignboard.astro";
 import { getPosts } from "../lib/posts";
 import { getRecipes } from "../lib/recipes";
 import { getMuseumItems } from "../lib/museum";
@@ -47,6 +48,8 @@ const recentMuseum = (await getMuseumItems()).slice(0, 3);
       </a>
     </div>
   </section>
+
+  <FriendSignboard variant="home" id="home-friends" />
 
   <section class="latest" aria-labelledby="latest-title">
     <h2 id="latest-title">最近写的</h2>

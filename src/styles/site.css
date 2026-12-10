@@ -101,6 +101,11 @@ a:focus-visible, button:focus-visible {
   backdrop-filter: blur(10px);
   -webkit-backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--rule);
+  transition: box-shadow 220ms ease, background-color 220ms ease;
+}
+.header-shell.is-scrolled {
+  background: #efdbb3eb;
+  box-shadow: 0 6px 20px #4a311a18;
 }
 
 .site-header {
@@ -152,18 +157,28 @@ a:focus-visible, button:focus-visible {
   color: var(--section-accent);
   background: #f8ebd080;
 }
-.main-nav [aria-current="page"] {
-  color: var(--section-accent);
-}
-.main-nav [aria-current="page"]::after {
+.main-nav a::after {
   content: "";
   position: absolute;
   inset: auto 8px 4px;
   height: 3.5px;
   border-radius: 999px;
   background: var(--section-accent);
-  opacity: .85;
-  transform: rotate(-2deg);
+  opacity: 0;
+  transform: rotate(-2deg) scaleX(0);
+  transform-origin: left center;
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease;
+}
+.main-nav a:hover::after {
+  opacity: .5;
+  transform: rotate(-2deg) scaleX(1);
+}
+.main-nav [aria-current="page"] {
+  color: var(--section-accent);
+}
+.main-nav [aria-current="page"]::after {
+  opacity: .88;
+  transform: rotate(-2deg) scaleX(1);
 }
 
 /* 首页 Hero */
@@ -294,7 +309,7 @@ a:focus-visible, button:focus-visible {
   border-radius: 14px 18px 15px 12px;
   box-shadow: 3px 5px 0 var(--shadow);
   background-color: var(--wash);
-  transition: transform 200ms ease, box-shadow 200ms ease, background-color 200ms ease;
+  transition: transform 260ms cubic-bezier(0.22, 1.28, 0.36, 1), box-shadow 220ms ease, background-color 200ms ease;
 }
 .entry-tech {
   --accent: var(--olive); --outline: #3e523470; --shadow: #3e523426; --wash: #e5e7c196;
@@ -313,8 +328,12 @@ a:focus-visible, button:focus-visible {
   transform: rotate(-1deg) translateY(5px);
 }
 .entry:hover, .entry:focus-visible {
-  transform: translateY(-6px) rotate(0);
-  box-shadow: 5px 8px 0 var(--shadow);
+  transform: perspective(640px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) translateY(-7px) rotate(0deg);
+  box-shadow: 6px 10px 0 var(--shadow);
+}
+.entry:active {
+  transform: translateY(-2px) scale(0.985);
+  box-shadow: 2px 3px 0 var(--shadow);
 }
 .entry-top {
   width: 100%;
@@ -342,9 +361,9 @@ a:focus-visible, button:focus-visible {
   width: 84%;
   height: 92%;
   object-fit: contain;
-  transition: transform 240ms ease;
+  transition: transform 320ms cubic-bezier(0.22, 1.35, 0.36, 1);
 }
-.entry:hover .entry-art img { transform: scale(1.04) translateY(-2px); }
+.entry:hover .entry-art img { transform: scale(1.07) translateY(-4px) rotate(-2deg); }
 .entry-title {
   font: clamp(26px, 3.3vw, 38px)/1.18 var(--brush);
   margin-top: 8px;
@@ -2174,92 +2193,317 @@ time {
   opacity: .72;
 }
 
-/* 友情链接（关于页） */
-.friends-section {
+/* 友情链接：门廊手绘小木牌（首页 & 关于页共用） */
+.friend-signboard {
+  margin-top: clamp(38px, 5.2vw, 60px);
+}
+.friend-signboard.is-about {
   max-width: 740px;
   margin: 44px auto 0;
   padding-top: 26px;
   border-top: 1px dashed var(--rule-strong);
 }
-.friends-head {
+.signboard-header {
   display: flex;
   align-items: baseline;
-  justify-content: space-between;
-  gap: 12px;
+  gap: 12px 14px;
   flex-wrap: wrap;
-  margin-bottom: 18px;
+  margin-bottom: 14px;
 }
-.friends-head h2 {
+.signboard-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 11px;
+  border-radius: 7px 9px 8px 6px;
+  background: linear-gradient(180deg, #d7a167 0%, #c0854a 100%);
+  border: 1.5px solid #582c14;
+  box-shadow: 2px 3px 0 #582c1430;
+  color: #3a1f0e;
+  font: 700 .8rem/1.2 var(--wenkai);
+  transform: rotate(-2deg);
+}
+.signboard-header h2 {
   margin: 0;
   font: clamp(26px, 3.2vw, 34px)/1.2 var(--brush);
-  color: #462b1c;
+  color: #412d1f;
 }
-.friends-head span {
-  font: .88rem/1.4 var(--wenkai);
+.signboard-note {
+  margin: 0;
+  font: .9rem/1.5 var(--wenkai);
   color: var(--muted-ink);
 }
-.friends-grid {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(280px, 100%), 1fr));
-  gap: 16px;
+.signboard-rack {
+  position: relative;
+  padding-top: 10px;
 }
-.friend-card a {
+/* 横向麻绳/木梁挂杆 */
+.signboard-rail {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background:
+    repeating-linear-gradient(
+      90deg,
+      #8b5630 0 10px,
+      #734423 10px 18px
+    );
+  border: 1.5px solid #582c14;
+  box-shadow: 0 2px 0 #582c1424;
+}
+.rail-peg {
+  position: absolute;
+  top: 50%;
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f0ca78 0%, #c18632 70%, #7d4e18 100%);
+  border: 1.5px solid #582c14;
+  transform: translateY(-50%);
+}
+.rail-peg.is-left { left: 10px; }
+.rail-peg.is-right { right: 10px; }
+
+.wood-plaque-list {
+  list-style: none;
+  margin: -3px 0 0;
+  padding: 0 clamp(6px, 2vw, 22px) 6px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px 26px;
+  align-items: flex-start;
+}
+.wood-plaque {
+  position: relative;
+  flex: 0 1 324px;
+  min-width: min(296px, 100%);
   display: flex;
   flex-direction: column;
-  height: 100%;
-  padding: 16px 18px 14px;
+  align-items: center;
+  transform-origin: 50% 0%;
+  transform: rotate(var(--rest-rot, -1.2deg));
+  will-change: transform;
+}
+.plaque-cord {
+  display: block;
+  width: 136px;
+  height: 27px;
+  margin-bottom: -4px;
+  pointer-events: none;
+  position: relative;
+  z-index: 2;
+}
+.wood-plaque-board {
+  position: relative;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 15px 18px 13px;
   text-decoration: none;
-  background: var(--paper-card);
-  border: 1.5px solid #8f422a54;
-  border-radius: 12px 15px 13px 10px;
-  box-shadow: 3px 4px 0 #8f422a1c;
-  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+  color: #3a1f0e;
+  /* 温润杉木板质感 + 细微横木纹 */
+  background:
+    repeating-linear-gradient(
+      180deg,
+      transparent 0 7px,
+      #7c471f12 7px 8px,
+      transparent 8px 17px,
+      #fff2d61c 17px 18px
+    ),
+    linear-gradient(175deg, #e5ba83 0%, #d59e62 52%, #c5894d 100%);
+  border: 2px solid #582c14;
+  border-radius: 10px 13px 11px 9px;
+  box-shadow:
+    inset 0 0 0 3px #f9e2ba4d,
+    inset 0 -3px 0 #7b462036,
+    4px 6px 0 #4d291233;
+  transition: box-shadow 220ms ease, filter 220ms ease, transform 220ms ease;
 }
-.friend-card a:hover,
-.friend-card a:focus-visible {
-  transform: translateY(-4px);
-  box-shadow: 5px 6px 0 #8f422a26;
-  background: #fff6e6;
+.wood-plaque:hover .wood-plaque-board,
+.wood-plaque:focus-within .wood-plaque-board {
+  filter: brightness(1.04);
+  box-shadow:
+    inset 0 0 0 3px #fff1d478,
+    inset 0 -3px 0 #7b46202e,
+    6px 10px 0 #4d29123b;
 }
-.friend-card-top {
+.plaque-nail {
+  position: absolute;
+  top: 8px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, #f4d38a, #9e6725);
+  border: 1px solid #582c14;
+}
+.plaque-nail.is-tl { left: 10px; }
+.plaque-nail.is-tr { right: 10px; }
+
+.plaque-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+  padding-inline: 6px;
 }
-.friend-card strong {
-  font: 700 1.08rem/1.35 var(--wenkai);
-  color: #462b1c;
-  transition: color 140ms ease;
+.plaque-top strong {
+  font: 700 1.15rem/1.3 var(--wenkai);
+  color: #361c0c;
+  text-shadow: 0 1px 0 #f8dfb780;
 }
-.friend-card a:hover strong {
-  color: var(--rust);
+.plaque-visit {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: #fbf0d8cc;
+  border: 1px solid #582c1466;
+  color: #7c351e;
+  font: 600 .76rem/1.3 var(--wenkai);
+  white-space: nowrap;
+  transition: transform 200ms cubic-bezier(0.22, 1.35, 0.36, 1), background-color 180ms ease;
 }
-.friend-arrow {
-  font: 500 .95rem/1 var(--mono);
-  color: var(--rust);
-  opacity: .72;
-  transition: transform 160ms ease, opacity 160ms ease;
+.wood-plaque:hover .plaque-visit,
+.wood-plaque:focus-within .plaque-visit {
+  background: #fff7e6;
+  transform: translate(2px, -1px);
 }
-.friend-card a:hover .friend-arrow {
-  transform: translate(2px, -2px);
-  opacity: 1;
+.plaque-desc {
+  margin: 8px 6px 10px;
+  font: .92rem/1.6 var(--wenkai);
+  color: #4f2d17;
 }
-.friend-card p {
-  margin: 8px 0 12px;
-  font: .93rem/1.65 var(--wenkai);
-  color: var(--soft-ink);
-  flex: 1;
-}
-.friend-host {
-  font: 400 .76rem/1.35 var(--mono);
-  color: var(--muted-ink);
-  padding-top: 9px;
-  border-top: 1px dashed #8f422a2e;
+.plaque-host {
+  margin-inline: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed #582c144a;
+  font: 500 .74rem/1.3 var(--mono);
+  color: #5f381e;
+  opacity: .86;
   overflow-wrap: anywhere;
+}
+
+/* 小木牌悬垂微风轻晃 & 悬浮阻尼钟摆动画 */
+@media (prefers-reduced-motion: no-preference) {
+  .wood-plaque {
+    animation: wood-breeze 5.8s ease-in-out var(--sway-delay, 0s) infinite;
+  }
+  .wood-plaque.is-swinging {
+    animation: wood-pendulum 1.05s cubic-bezier(0.25, 0.46, 0.45, 0.94) 1 both;
+  }
+}
+
+@keyframes wood-breeze {
+  0%, 100% { transform: rotate(calc(var(--rest-rot, -1.2deg) - 0.55deg)); }
+  50% { transform: rotate(calc(var(--rest-rot, -1.2deg) + 0.65deg)); }
+}
+
+@keyframes wood-pendulum {
+  0% { transform: rotate(var(--rest-rot, -1.2deg)); }
+  18% { transform: rotate(calc(var(--rest-rot, -1.2deg) + 4.8deg)); }
+  40% { transform: rotate(calc(var(--rest-rot, -1.2deg) - 3.3deg)); }
+  62% { transform: rotate(calc(var(--rest-rot, -1.2deg) + 1.9deg)); }
+  82% { transform: rotate(calc(var(--rest-rot, -1.2deg) - 0.8deg)); }
+  100% { transform: rotate(var(--rest-rot, -1.2deg)); }
+}
+
+/* --------------------------------------------------------------------------
+   手账组件动效：滚动轻浮入场、大橘猫戳戳气泡、回顶部手绘书签
+   -------------------------------------------------------------------------- */
+html.has-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(14px);
+  transition:
+    opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms),
+    transform 520ms cubic-bezier(0.22, 1, 0.36, 1) var(--reveal-delay, 0ms);
+}
+html.has-reveal [data-reveal].is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* 大橘猫互动戳戳弹跳 & 气泡 */
+.cat-scene.is-interactive {
+  position: relative;
+  cursor: pointer;
+}
+.cat-scene.is-poked .cat-stage {
+  animation: cat-squish 440ms cubic-bezier(0.22, 1.35, 0.36, 1) 1 !important;
+}
+@keyframes cat-squish {
+  0% { transform: scale(1, 1); }
+  28% { transform: scale(1.06, 0.93) translateY(3px); }
+  62% { transform: scale(0.97, 1.04) translateY(-4px); }
+  100% { transform: scale(1, 1); }
+}
+.cat-bubble {
+  position: absolute;
+  left: 50%;
+  top: 12px;
+  transform: translate(-50%, 0);
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: #fdf5e4;
+  border: 1.5px solid #582c14;
+  box-shadow: 2px 3px 0 #582c1428;
+  color: #462b1c;
+  font: 600 .84rem/1.3 var(--wenkai);
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 35;
+  animation: cat-bubble-pop 1.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes cat-bubble-pop {
+  0% { opacity: 0; transform: translate(-50%, 10px) scale(0.84); }
+  16% { opacity: 1; transform: translate(-50%, -2px) scale(1.02); }
+  76% { opacity: 1; transform: translate(-50%, -8px) scale(1); }
+  100% { opacity: 0; transform: translate(-50%, -18px) scale(0.96); }
+}
+
+/* 悬浮回顶部手绘纸签按钮 */
+.back-to-top {
+  position: fixed;
+  right: clamp(14px, 2.5vw, 28px);
+  bottom: clamp(58px, 6.2vw, 74px);
+  z-index: 28;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 8px 13px;
+  border-radius: 10px 12px 10px 11px;
+  border: 1.5px solid #582c1478;
+  background: #faf0dae8;
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  box-shadow: 3px 4px 0 #4a2d1824;
+  color: #462b1c;
+  font: 600 .84rem/1.2 var(--wenkai);
+  cursor: pointer;
+  opacity: 0;
+  transform: translateY(12px) rotate(-1.5deg);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 240ms cubic-bezier(0.22, 1.25, 0.36, 1), background-color 160ms ease, color 160ms ease;
+}
+.back-to-top.is-visible {
+  opacity: 1;
+  transform: translateY(0) rotate(-1.5deg);
+  pointer-events: auto;
+}
+.back-to-top:hover {
+  background: #fff6e4;
+  color: var(--section-accent);
+  transform: translateY(-4px) rotate(0deg);
+}
+.back-to-top:active {
+  transform: translateY(-1px) scale(0.97);
+}
+.back-to-top-arrow {
+  display: inline-block;
+  font: 600 .9rem/1 var(--mono);
+  transition: transform 200ms ease;
+}
+.back-to-top:hover .back-to-top-arrow {
+  transform: translateY(-2px);
 }
 
 /* 页脚与橘猫过场弹窗 */
@@ -2368,7 +2612,8 @@ time {
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .entry, .entry-art img, .wordmark img, .recipe-card a, .kitchen-mini a, .filter-pill, .wake-lock-btn, .adjacent-card, .row-arrow { transition: none; }
+  .entry, .entry-art img, .wordmark img, .recipe-card a, .kitchen-mini a, .filter-pill, .wake-lock-btn, .adjacent-card, .row-arrow, .wood-plaque, .wood-plaque-board, .back-to-top, .main-nav a::after { transition: none; animation: none !important; }
+  html.has-reveal [data-reveal] { opacity: 1; transform: none; transition: none; }
 }
 
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {

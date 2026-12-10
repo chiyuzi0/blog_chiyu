@@ -1,7 +1,7 @@
 ---
 import SiteLayout from "../layouts/SiteLayout.astro";
 import CatScene from "../components/CatScene.astro";
-import { FRIENDS } from "../lib/friends";
+import FriendSignboard from "../components/FriendSignboard.astro";
 ---
 <SiteLayout title="关于这里" current="about">
   <section class="category-hero notes about-hero">
@@ -13,26 +13,5 @@ import { FRIENDS } from "../lib/friends";
     <p>既然来了，请坐，满饮此杯～</p>
   </div>
 
-  {FRIENDS.length > 0 && (
-    <section class="friends-section" id="friends" aria-labelledby="friends-title">
-      <div class="friends-head">
-        <h2 id="friends-title">友情链接</h2>
-        <span>去朋友们那儿串串门</span>
-      </div>
-      <ul class="friends-grid">
-        {FRIENDS.map((friend) => (
-          <li class="friend-card">
-            <a href={friend.url} target="_blank" rel="noopener noreferrer">
-              <div class="friend-card-top">
-                <strong>{friend.name}</strong>
-                <span class="friend-arrow" aria-hidden="true">↗</span>
-              </div>
-              <p>{friend.description}</p>
-              <span class="friend-host">{friend.url.replace(/^https?:\/\//, "").replace(/\/$/, "")}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </section>
-  )}
+  <FriendSignboard variant="about" id="friends" />
 </SiteLayout>
