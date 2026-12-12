@@ -22,7 +22,7 @@ export async function getPosts(category?: Category): Promise<CollectionEntry<'bl
     !data.draft && (category === undefined || data.category === category));
 
   return posts.sort((a, b) =>
-    b.data.date.getTime() - a.data.date.getTime() || a.id.localeCompare(b.id));
+    b.data.date.getTime() - a.data.date.getTime() || b.id.localeCompare(a.id, undefined, { numeric: true }));
 }
 
 export function getPostTags(posts: CollectionEntry<'blog'>[]): string[] {
