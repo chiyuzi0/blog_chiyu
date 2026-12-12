@@ -1,5 +1,5 @@
 ---
-title: "[8]RAG 杂谈（二）：从检索算法的堆叠到 Agentic RAG"
+title: "[8]RAG 杂谈（二）：与其再加一个算法，不如让 Agent 自己去找"
 description: "与其往固定流水线里继续加算法，不如把检索能力封装成工具，交给 Agent 按问题调度；再小的模型负责路由，大模型负责推理，Harness 负责约束。"
 date: "2026-12-11"
 category: tech

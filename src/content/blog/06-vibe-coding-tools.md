@@ -1,5 +1,5 @@
 ---
-title: "[6]锐评主流 vibe coding 工具"
+title: "[6]八款编程 agent 锐评，梦到哪句说哪句"
 description: "八款编程 agent 的使用手感：Claude Code、Codex、Antigravity、Cursor、OpenCode、DeepSeek Harness、ZCode、Kimi CLI。"
 date: "2026-12-04"
 category: tech
