@@ -1,5 +1,5 @@
 ---
-title: "区区？神神！不到一小时，在 Colab 上从 LightGBM 跑到 GPU 上的 GRU 神经网络"
+title: "[10]区区？神神！不到一小时，在 Colab 上从 LightGBM 跑到 GPU 上的 GRU 神经网络"
 description: "零基础用 Google Colab 和微软 Qlib 跑 A 股沪深 300 日线回测的实录：不到一小时排完环境坑，依次跑通静态 LightGBM、半年滚动训练和 T4 GPU 上的 PyTorch GRU 神经网络，最大回撤从 -66.46% 降到 -19.47%。"
 date: "2026-12-12"
 category: tech
