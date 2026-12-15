@@ -1298,6 +1298,320 @@ time {
 }
 .recipe-steps p { margin: 0 0 1em; }
 .recipe-steps strong { color: #5b3218; }
+.recipe-steps h3 {
+  font: 700 1.02rem/1.45 var(--wenkai);
+  color: #5b3218;
+  margin: 1.15em 0 .4em;
+}
+
+/* 老菜谱合集标签与详情页菜目速查 */
+.collection-label {
+  display: inline-flex;
+  align-items: center;
+  padding: 1px 8px;
+  border-radius: 999px;
+  font-size: .74rem;
+  font-weight: 600;
+  color: #5b3218;
+  background: #f2dda9;
+  border: 1px solid #965d1466;
+}
+.collection-index {
+  position: relative;
+  margin: 0 0 34px;
+  padding: 24px 22px 20px;
+  background: #fcf3df;
+  border: 1.5px solid #965d1473;
+  border-radius: 12px 14px 12px 15px;
+  box-shadow: 3px 5px 0 #965d1422;
+}
+.collection-index-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 16px;
+  flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px dashed var(--rule-strong);
+}
+.collection-index-head h2 {
+  margin: 0 10px 0 0;
+  font: 700 clamp(20px, 2.6vw, 24px)/1.25 var(--wenkai);
+  color: var(--ochre);
+  display: inline-block;
+}
+.collection-index-count {
+  font: 500 .82rem/1.3 var(--mono);
+  color: var(--muted-ink);
+}
+.collection-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 220px;
+  max-width: 340px;
+}
+.collection-search-input {
+  width: 100%;
+  padding: 7px 12px;
+  font: inherit;
+  font-size: .88rem;
+  color: var(--ink);
+  background: #fffaf0;
+  border: 1.5px solid #965d1466;
+  border-radius: 999px;
+  outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+.collection-search-input:focus {
+  border-color: var(--ochre);
+  box-shadow: 0 0 0 3px #e5b76244;
+}
+.collection-toc-list {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  max-height: 290px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+}
+.collection-toc-list li { margin: 0; }
+.collection-toc-item {
+  display: inline-block;
+  padding: 4px 11px;
+  border-radius: 8px;
+  font-size: .86rem;
+  line-height: 1.45;
+  color: var(--ink);
+  text-decoration: none;
+  background: #fff9ec;
+  border: 1px solid #965d1447;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease, transform 140ms ease;
+}
+.collection-toc-item:hover,
+.collection-toc-item:focus-visible {
+  background: #f5dfb0;
+  border-color: var(--ochre);
+  color: #5b3218;
+  transform: translateY(-1px);
+}
+.collection-toc-list li.is-body-match .collection-toc-item {
+  border-style: dashed;
+  background: #fdf6e3;
+}
+.collection-search-empty {
+  margin: 14px 0 2px;
+  font-size: .9rem;
+  color: var(--muted-ink);
+  text-align: center;
+}
+.recipe-steps[data-collection-body="true"] h2 {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  scroll-margin-top: 24px;
+}
+.collection-back-link {
+  font: 500 .78rem/1.2 var(--mono);
+  color: var(--muted-ink);
+  text-decoration: none;
+  border: 1px dashed #965d1455;
+  border-radius: 999px;
+  padding: 2px 9px;
+  flex: none;
+  transition: color 140ms ease, background-color 140ms ease;
+}
+.collection-back-link:hover {
+  color: var(--ochre);
+  background: #f7e6bf88;
+}
+
+/* 两级食单书架与分辑目录页 */
+.standalone-board { margin-top: 44px; }
+.series-era {
+  font: 500 .8rem/1.2 var(--mono);
+  color: var(--muted-ink);
+}
+.series-photo-frame {
+  background: #efe3c6;
+}
+.series-photo-frame > img {
+  object-position: center top;
+}
+
+.series-detail-wrap {
+  margin-top: 28px;
+}
+.series-banner {
+  margin: 14px 0 32px;
+  padding: 22px 24px;
+  display: grid;
+  grid-template-columns: 150px minmax(0, 1fr) auto;
+  gap: 20px 24px;
+  align-items: center;
+  background: var(--paper-card);
+  border: 1.5px solid #965d146e;
+  border-radius: 14px 16px 14px 12px;
+  box-shadow: 3px 5px 0 #965d1422;
+}
+.series-banner-cover {
+  position: relative;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #965d1452;
+  background: #f2dda9;
+  aspect-ratio: 3 / 4;
+}
+.series-banner-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+.series-banner-info h1 {
+  margin: 10px 0 6px;
+  font: 700 clamp(24px, 3.2vw, 32px)/1.3 var(--wenkai);
+  color: var(--ink);
+}
+.series-banner-pub {
+  margin: 0 0 8px;
+  font-size: .85rem;
+  color: var(--muted-ink);
+}
+.series-banner-desc {
+  margin: 0 0 12px;
+  color: var(--soft-ink);
+  font-size: .95rem;
+  line-height: 1.72;
+}
+.series-banner-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: .86rem;
+  color: var(--ochre);
+}
+.series-banner-cat {
+  width: 120px;
+}
+
+.book-filter-panel {
+  margin-bottom: 24px;
+}
+.book-search-bar {
+  max-width: 420px;
+}
+.book-filter-row {
+  margin-top: 12px;
+}
+
+.book-dish-grid {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+  gap: 16px;
+}
+.book-dish-card {
+  margin: 0;
+}
+.book-dish-card a {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  padding: 15px 16px 14px;
+  text-decoration: none;
+  background: var(--paper-card);
+  border: 1.5px solid #965d1459;
+  border-radius: 12px 14px 12px 10px;
+  box-shadow: 2px 4px 0 #965d141c;
+  transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease, border-color 180ms ease;
+}
+.book-dish-card a:hover,
+.book-dish-card a:focus-visible {
+  transform: translateY(-3px);
+  box-shadow: 4px 6px 0 #965d1429;
+  background: #fdf6e6;
+  border-color: var(--ochre);
+}
+.book-dish-top {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.book-dish-no {
+  font: 600 .78rem/1.2 var(--mono);
+  color: var(--ochre);
+  background: #f5dfb0;
+  border-radius: 6px;
+  padding: 2px 7px;
+}
+.book-dish-sec {
+  font-size: .75rem;
+  color: var(--muted-ink);
+  margin-left: auto;
+}
+.book-dish-card h3 {
+  margin: 10px 0 6px;
+  font: 700 1.12rem/1.38 var(--wenkai);
+  color: var(--ink);
+  transition: color 150ms ease;
+}
+.book-dish-card a:hover h3 {
+  color: var(--ochre);
+}
+.book-dish-card p {
+  margin: 0 0 12px;
+  flex: 1;
+  font-size: .87rem;
+  line-height: 1.62;
+  color: var(--soft-ink);
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.book-dish-foot {
+  padding-top: 9px;
+  border-top: 1px dashed var(--rule);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font: 500 .78rem/1.2 var(--mono);
+  color: var(--muted-ink);
+}
+.book-dish-go {
+  margin-left: auto;
+  color: var(--ochre);
+}
+
+.recipe-breadcrumb {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 4px;
+}
+.crumb-sep {
+  color: var(--muted-ink);
+  font-size: .85rem;
+}
+.crumb-root {
+  font-size: .86rem;
+  color: var(--muted-ink);
+  text-decoration: none;
+}
+.crumb-root:hover {
+  color: var(--ochre);
+  text-decoration: underline;
+}
 
 /* 防翻车小贴士 */
 .chef-tips {
@@ -2590,7 +2904,11 @@ html.has-reveal [data-reveal].is-revealed {
   .tech-row a { grid-template-columns: 1fr auto; gap: 4px 10px; padding: 16px 6px 16px 10px; }
   .tech-row-main { grid-column: 1 / -1; grid-row: 2; }
   .tech-row-meta { grid-column: 2; grid-row: 1; }
-  .ingredient-slip { padding: 20px 16px 18px; }
+  .ingredient-slip, .collection-index { padding: 20px 16px 18px; }
+  .collection-search-bar { max-width: 100%; }
+  .series-banner { grid-template-columns: 112px minmax(0, 1fr); padding: 16px; }
+  .series-banner-cat { display: none; }
+  .book-dish-grid { grid-template-columns: 1fr; }
   .lightbox-stage { grid-template-columns: 1fr; }
   .lightbox-nav { display: none; }
   .adjacent-nav, .adjacent-links { grid-template-columns: 1fr; }

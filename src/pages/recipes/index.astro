@@ -1,12 +1,17 @@
 ---
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import CatScene from "../../components/CatScene.astro";
-import { getRecipes, getRecipeCategories, getRecipeTags, recipeSection } from "../../lib/recipes";
+import { getRecipes, getSeriesGroups, getStandaloneRecipes, recipeSection } from "../../lib/recipes";
 import { urlFor } from "../../lib/urls";
 
-const recipes = await getRecipes();
-const recipeCategories = getRecipeCategories(recipes);
-const recipeTags = getRecipeTags(recipes);
+const allRecipes = await getRecipes();
+const seriesGroups = getSeriesGroups(allRecipes);
+const standaloneRecipes = getStandaloneRecipes(allRecipes);
+
+const seriesTags = Array.from(
+  new Set(seriesGroups.flatMap((g) => g.meta.tags.filter((t) => t !== "中国名菜谱"))),
+);
+const totalDishesInSeries = seriesGroups.reduce((sum, g) => sum + g.recipes.length, 0);
 ---
 <SiteLayout title={recipeSection.title} description={recipeSection.description} current="recipes">
   <section class="category-hero recipes">
@@ -17,102 +22,137 @@ const recipeTags = getRecipeTags(recipes);
     <CatScene mode="chef" />
   </section>
 
-  <section class="recipe-board" data-recipe-filter-root aria-labelledby="recipe-list-title">
-    <div class="recipe-board-head">
-      <h2 id="recipe-list-title">菜单目录</h2>
-      <span class="recipe-count" data-filter-count>共 {recipes.length} 道菜谱</span>
-    </div>
+  {seriesGroups.length > 0 && (
+    <section class="recipe-board" data-series-shelf aria-labelledby="series-shelf-title">
+      <div class="recipe-board-head">
+        <h2 id="series-shelf-title">《中国名菜谱》分辑书录</h2>
+        <span class="recipe-count" data-series-count>
+          {seriesGroups.length} 辑 · 共收录 {totalDishesInSeries} 道独立菜谱
+        </span>
+      </div>
 
-    {recipes.length > 0 && (
-      <div class="recipe-filters" role="region" aria-label="筛选菜谱">
-        <div class="filter-row" role="group" aria-label="按分类筛选">
-          <span class="filter-label">分类</span>
-          <button class="filter-pill is-category" type="button" data-filter-category="all" aria-pressed="true">全部</button>
-          {recipeCategories.map((cat) => (
-            <button class="filter-pill is-category" type="button" data-filter-category={cat} aria-pressed="false">{cat}</button>
+      <div class="recipe-filters" role="region" aria-label="按菜系筛选分辑">
+        <div class="filter-row" role="group" aria-label="按菜系筛选">
+          <span class="filter-label">菜系</span>
+          <button class="filter-pill is-category" type="button" data-series-tag="all" aria-pressed="true">全部</button>
+          {seriesTags.map((tag) => (
+            <button class="filter-pill is-category" type="button" data-series-tag={tag} aria-pressed="false">{tag}</button>
           ))}
         </div>
-        {recipeTags.length > 0 && (
-          <div class="filter-row" role="group" aria-label="按口味或场景标签筛选">
-            <span class="filter-label">风味</span>
-            {recipeTags.map((tag) => (
-              <button class="filter-pill is-tag" type="button" data-filter-tag={tag} aria-pressed="false">#{tag}</button>
-            ))}
-          </div>
-        )}
       </div>
-    )}
 
-    {recipes.length > 0 ? (
-      <>
-        <ul class="recipe-grid">
-          {recipes.map(({ id, data }, index) => {
-            const date = data.date.toISOString().slice(0, 10);
-            const tiltClass = index % 3 === 0 ? "tilt-left" : index % 3 === 1 ? "tilt-right" : "tilt-soft";
-            return (
-              <li
-                class:list={["recipe-card", tiltClass]}
-                data-recipe-card
-                data-category={data.category}
-                data-tags={data.tags.join("|")}
-              >
-                <a href={urlFor(`/recipes/${id}/`)}>
-                  <div class="recipe-photo-frame">
-                    <span class="washi-tape" aria-hidden="true"></span>
-                    {data.cover ? (
-                      <img src={urlFor(data.cover)} alt={data.coverAlt ?? `${data.title}成品图`} loading="lazy" />
-                    ) : (
-                      <div class="recipe-photo-fallback" aria-hidden="true">
-                        <img src={urlFor("/art/pot.webp")} alt="" width="116" height="109" />
-                        <span>{data.category}</span>
-                      </div>
-                    )}
-                    <span class="recipe-badge-float">{data.difficulty}</span>
+      <ul class="recipe-grid series-grid">
+        {seriesGroups.map(({ meta, recipes, sections }, index) => {
+          const tiltClass = index % 3 === 0 ? "tilt-left" : index % 3 === 1 ? "tilt-right" : "tilt-soft";
+          return (
+            <li
+              class:list={["recipe-card", "series-card", tiltClass]}
+              data-series-card
+              data-tags={meta.tags.join("|")}
+            >
+              <a href={urlFor(`/recipes/book/${meta.id}/`)}>
+                <div class="recipe-photo-frame series-photo-frame">
+                  <span class="washi-tape" aria-hidden="true"></span>
+                  <img src={urlFor(meta.cover)} alt={meta.coverAlt} loading="lazy" />
+                  <span class="recipe-badge-float">共 {recipes.length} 道</span>
+                </div>
+
+                <div class="recipe-card-body">
+                  <div class="recipe-card-top">
+                    <span class="recipe-chip">{meta.region}</span>
+                    <span class="series-era">{meta.era}</span>
+                    {meta.complete && <span class="collection-label">全本收录</span>}
                   </div>
-
-                  <div class="recipe-card-body">
-                    <div class="recipe-card-top">
-                      <span class="recipe-chip">{data.category}</span>
-                      <time datetime={date}>{date.replaceAll("-", ".")}</time>
-                      {data.example && <span class="sample-label">示例</span>}
+                  <h3>{meta.shortTitle}</h3>
+                  <p>{meta.description}</p>
+                  <dl class="recipe-specs">
+                    <div>
+                      <dt>收录菜品</dt>
+                      <dd>{recipes.length} 道</dd>
                     </div>
-                    <h3>{data.title}</h3>
-                    <p>{data.description}</p>
-                    <dl class="recipe-specs">
-                      <div>
-                        <dt>备菜</dt>
-                        <dd>{data.prepTime}</dd>
-                      </div>
-                      <div>
-                        <dt>下锅</dt>
-                        <dd>{data.cookTime}</dd>
-                      </div>
-                      <div>
-                        <dt>份量</dt>
-                        <dd>{data.servings}</dd>
-                      </div>
-                    </dl>
-                    {data.tags.length > 0 && (
-                      <ul class="recipe-tags" aria-label="口味标签">
-                        {data.tags.map((tag) => <li>#{tag}</li>)}
-                      </ul>
-                    )}
-                  </div>
-                </a>
-              </li>
-            );
-          })}
-        </ul>
+                    <div>
+                      <dt>目录分节</dt>
+                      <dd>{sections.length > 0 ? `${sections.length} 个分节` : "整辑目录"}</dd>
+                    </div>
+                    <div>
+                      <dt>进入方式</dt>
+                      <dd>展开目录 →</dd>
+                    </div>
+                  </dl>
+                  <ul class="recipe-tags" aria-label="菜系标签">
+                    {meta.tags.map((tag) => <li>#{tag}</li>)}
+                  </ul>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
 
-        <div class="recipe-empty" data-filter-empty hidden>
-          <p>这个组合下还没有收录菜谱，换个标签试试吧～</p>
-          <button class="plain-button" type="button" data-filter-reset>查看全部菜谱</button>
-        </div>
-      </>
-    ) : (
-      <p class="empty-note">菜谱本刚翻开，第一道收藏正在路上。</p>
-    )}
-  </section>
+  {standaloneRecipes.length > 0 && (
+    <section class="recipe-board standalone-board" aria-labelledby="standalone-list-title">
+      <div class="recipe-board-head">
+        <h2 id="standalone-list-title">私房单菜收集</h2>
+        <span class="recipe-count">共 {standaloneRecipes.length} 道</span>
+      </div>
+
+      <ul class="recipe-grid">
+        {standaloneRecipes.map(({ id, data }, index) => {
+          const date = data.date.toISOString().slice(0, 10);
+          const tiltClass = index % 3 === 0 ? "tilt-left" : index % 3 === 1 ? "tilt-right" : "tilt-soft";
+          return (
+            <li class:list={["recipe-card", tiltClass]}>
+              <a href={urlFor(`/recipes/${id}/`)}>
+                <div class="recipe-photo-frame">
+                  <span class="washi-tape" aria-hidden="true"></span>
+                  {data.cover ? (
+                    <img src={urlFor(data.cover)} alt={data.coverAlt ?? `${data.title}成品图`} loading="lazy" />
+                  ) : (
+                    <div class="recipe-photo-fallback" aria-hidden="true">
+                      <img src={urlFor("/art/pot.webp")} alt="" width="116" height="109" />
+                      <span>{data.category}</span>
+                    </div>
+                  )}
+                  <span class="recipe-badge-float">{data.difficulty}</span>
+                </div>
+
+                <div class="recipe-card-body">
+                  <div class="recipe-card-top">
+                    <span class="recipe-chip">{data.category}</span>
+                    <time datetime={date}>{date.replaceAll("-", ".")}</time>
+                    {data.example && <span class="sample-label">示例</span>}
+                  </div>
+                  <h3>{data.title}</h3>
+                  <p>{data.description}</p>
+                  <dl class="recipe-specs">
+                    <div>
+                      <dt>备菜</dt>
+                      <dd>{data.prepTime}</dd>
+                    </div>
+                    <div>
+                      <dt>下锅</dt>
+                      <dd>{data.cookTime}</dd>
+                    </div>
+                    <div>
+                      <dt>份量</dt>
+                      <dd>{data.servings}</dd>
+                    </div>
+                  </dl>
+                  {data.tags.length > 0 && (
+                    <ul class="recipe-tags" aria-label="口味标签">
+                      {data.tags.map((tag) => <li>#{tag}</li>)}
+                    </ul>
+                  )}
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  )}
 
   <script>
     import "../../scripts/recipe-tools";

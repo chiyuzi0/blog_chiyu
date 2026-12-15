@@ -3,19 +3,49 @@ import { render } from "astro:content";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 import CatScene from "../../components/CatScene.astro";
 import Comments from "../../components/Comments.astro";
-import { getRecipes, recipeSection } from "../../lib/recipes";
+import { getRecipes, getSeriesGroups, getSeriesMeta, getStandaloneRecipes, recipeSection } from "../../lib/recipes";
 import { urlFor } from "../../lib/urls";
 
 export async function getStaticPaths() {
-  const recipes = await getRecipes();
-  return recipes.map((recipe, idx) => ({
-    params: { id: recipe.id },
+  const allRecipes = await getRecipes();
+  const seriesGroups = getSeriesGroups(allRecipes);
+  const standalone = getStandaloneRecipes(allRecipes);
+
+  const paths: Array<{
+    params: { id: string };
     props: {
-      recipe,
-      prevRecipe: idx > 0 ? recipes[idx - 1] : null,
-      nextRecipe: idx < recipes.length - 1 ? recipes[idx + 1] : null,
-    },
-  }));
+      recipe: (typeof allRecipes)[number];
+      prevRecipe: (typeof allRecipes)[number] | null;
+      nextRecipe: (typeof allRecipes)[number] | null;
+    };
+  }> = [];
+
+  for (const group of seriesGroups) {
+    const list = group.recipes;
+    for (let idx = 0; idx < list.length; idx += 1) {
+      paths.push({
+        params: { id: list[idx].id },
+        props: {
+          recipe: list[idx],
+          prevRecipe: idx > 0 ? list[idx - 1] : null,
+          nextRecipe: idx < list.length - 1 ? list[idx + 1] : null,
+        },
+      });
+    }
+  }
+
+  for (let idx = 0; idx < standalone.length; idx += 1) {
+    paths.push({
+      params: { id: standalone[idx].id },
+      props: {
+        recipe: standalone[idx],
+        prevRecipe: idx > 0 ? standalone[idx - 1] : null,
+        nextRecipe: idx < standalone.length - 1 ? standalone[idx + 1] : null,
+      },
+    });
+  }
+
+  return paths;
 }
 
 const { recipe, prevRecipe, nextRecipe } = Astro.props;
@@ -35,8 +65,11 @@ const {
   coverAlt,
   ingredients,
   tips,
+  series,
+  seriesSection,
   example,
 } = recipe.data;
+const seriesMeta = getSeriesMeta(series);
 const dateText = date.toISOString().slice(0, 10);
 const totalIngredients = ingredients.reduce((sum, group) => sum + group.items.length, 0);
 ---
@@ -44,7 +77,17 @@ const totalIngredients = ingredients.reduce((sum, group) => sum + group.items.le
   <article class="reading recipe-reading">
     <header class="reading-heading">
       <div>
-        <a class="return-link recipes" href={urlFor(recipeSection.route)}>← {recipeSection.title}</a>
+        <nav class="recipe-breadcrumb" aria-label="食单层级导航">
+          {seriesMeta ? (
+            <>
+              <a class="return-link recipes" href={urlFor(`/recipes/book/${seriesMeta.id}/`)}>← {seriesMeta.shortTitle}</a>
+              <span class="crumb-sep" aria-hidden="true">/</span>
+              <a class="crumb-root" href={urlFor(recipeSection.route)}>{recipeSection.title}</a>
+            </>
+          ) : (
+            <a class="return-link recipes" href={urlFor(recipeSection.route)}>← {recipeSection.title}</a>
+          )}
+        </nav>
         <h1>{title}</h1>
       </div>
       <CatScene mode="chef" />
@@ -52,6 +95,7 @@ const totalIngredients = ingredients.reduce((sum, group) => sum + group.items.le
 
     <div class="reading-meta">
       <span class="recipe-chip">{category}</span>
+      {seriesSection && <span class="collection-label">{seriesSection}</span>}
       <time datetime={dateText}>{dateText.replaceAll("-", ".")}</time>
       {example && <span class="sample-label">示例</span>}
       {tags.length > 0 && <ul aria-label="标签">{tags.map((tag) => <li>{tag}</li>)}</ul>}
@@ -114,7 +158,7 @@ const totalIngredients = ingredients.reduce((sum, group) => sum + group.items.le
               <ul>
                 {group.items.map((item, itemIndex) => {
                   const key = `${groupIndex}-${itemIndex}`;
-                  const inputId = `ing-${recipe.id}-${key}`;
+                  const inputId = `ing-${recipe.id.replaceAll("/", "-")}-${key}`;
                   return (
                     <li>
                       <label class="ingredient-item" for={inputId}>

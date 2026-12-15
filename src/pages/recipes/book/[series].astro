@@ -1,0 +1,140 @@
+---
+import SiteLayout from "../../../layouts/SiteLayout.astro";
+import CatScene from "../../../components/CatScene.astro";
+import { getRecipes, getSeriesGroups, recipeSection } from "../../../lib/recipes";
+import { urlFor } from "../../../lib/urls";
+
+export async function getStaticPaths() {
+  const allRecipes = await getRecipes();
+  const groups = getSeriesGroups(allRecipes);
+  return groups.map((group) => ({
+    params: { series: group.meta.id },
+    props: { group },
+  }));
+}
+
+const { group } = Astro.props;
+const { meta, recipes, sections, categories } = group;
+---
+<SiteLayout title={`${meta.shortTitle} · ${recipeSection.title}`} description={meta.description} current="recipes">
+  <div class="series-detail-wrap">
+    <a class="return-link recipes" href={urlFor(recipeSection.route)}>← 返回食单书录</a>
+
+    <section class="series-banner" aria-labelledby="series-book-title">
+      <div class="series-banner-cover">
+        <span class="washi-tape" aria-hidden="true"></span>
+        <img src={urlFor(meta.cover)} alt={meta.coverAlt} />
+      </div>
+      <div class="series-banner-info">
+        <div class="recipe-card-top">
+          <span class="recipe-chip">{meta.region}</span>
+          <span class="series-era">{meta.era}</span>
+          {meta.complete && <span class="collection-label">全本收录</span>}
+        </div>
+        <h1 id="series-book-title">{meta.title}</h1>
+        <p class="series-banner-pub">{meta.publisher}</p>
+        <p class="series-banner-desc">{meta.description}</p>
+        <div class="series-banner-stats">
+          <span>共收录 <strong>{recipes.length}</strong> 道独立菜谱</span>
+          {sections.length > 0 && <span>· {sections.length} 个原书分节</span>}
+        </div>
+      </div>
+      <div class="series-banner-cat">
+        <CatScene mode="chef" />
+      </div>
+    </section>
+
+    <section class="recipe-board" data-book-directory aria-labelledby="book-dishes-title">
+      <div class="recipe-board-head">
+        <h2 id="book-dishes-title">本辑食单目录</h2>
+        <span class="recipe-count" data-book-count>共 {recipes.length} 道菜谱</span>
+      </div>
+
+      <div class="collection-index book-filter-panel">
+        <span class="washi-tape slip-tape" aria-hidden="true"></span>
+        <div class="collection-index-head">
+          <div class="collection-search-bar book-search-bar">
+            <input
+              type="search"
+              class="collection-search-input"
+              placeholder="在本辑中搜菜名、原料或做法（简繁通用）…"
+              aria-label="在本辑菜谱中搜索"
+              autocomplete="off"
+              data-book-search
+            />
+            <button type="button" class="slip-clear-btn" data-book-clear hidden>清空</button>
+          </div>
+          <span class="collection-index-count" data-book-match-note>点任意菜目进入独立菜谱页</span>
+        </div>
+
+        {sections.length > 1 && (
+          <div class="filter-row book-filter-row" role="group" aria-label="按原书分节筛选">
+            <span class="filter-label">分节</span>
+            <button class="filter-pill is-category" type="button" data-book-section="all" aria-pressed="true">全部</button>
+            {sections.map((sec) => (
+              <button class="filter-pill is-category" type="button" data-book-section={sec} aria-pressed="false">{sec}</button>
+            ))}
+          </div>
+        )}
+
+        {categories.length > 1 && (
+          <div class="filter-row book-filter-row" role="group" aria-label="按菜品分类筛选">
+            <span class="filter-label">分类</span>
+            <button class="filter-pill is-tag" type="button" data-book-category="all" aria-pressed="true">全部</button>
+            {categories.map((cat) => (
+              <button class="filter-pill is-tag" type="button" data-book-category={cat} aria-pressed="false">{cat}</button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      <ol class="book-dish-grid">
+        {recipes.map(({ id, data }, idx) => {
+          const orderNum = data.seriesOrder ?? idx + 1;
+          const ingCount = data.ingredients.reduce((s, g) => s + g.items.length, 0);
+          const searchBlob = [
+            data.title,
+            data.description,
+            data.seriesSection ?? "",
+            data.category,
+            ...data.tags,
+            ...data.ingredients.flatMap((g) => g.items),
+          ].join(" ");
+          return (
+            <li
+              class="book-dish-card"
+              data-book-dish
+              data-section={data.seriesSection ?? ""}
+              data-category={data.category}
+              data-search={searchBlob}
+            >
+              <a href={urlFor(`/recipes/${id}/`)}>
+                <div class="book-dish-top">
+                  <span class="book-dish-no">{String(orderNum).padStart(2, "0")}</span>
+                  <span class="recipe-chip">{data.category}</span>
+                  {data.seriesSection && <span class="book-dish-sec">{data.seriesSection}</span>}
+                </div>
+                <h3>{data.title.replace(/^\[老菜谱收集\]/, "")}</h3>
+                <p>{data.description}</p>
+                <div class="book-dish-foot">
+                  <span>{ingCount > 0 ? `备料 ${ingCount} 项` : data.prepTime}</span>
+                  <span>{data.difficulty}</span>
+                  <span class="book-dish-go">看做法 →</span>
+                </div>
+              </a>
+            </li>
+          );
+        })}
+      </ol>
+
+      <div class="recipe-empty" data-book-empty hidden>
+        <p>本辑里没有搜到符合条件的菜谱，换个关键词或重置筛选试试～</p>
+        <button class="plain-button" type="button" data-book-reset>查看本辑全部菜谱</button>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    import "../../../scripts/recipe-tools";
+  </script>
+</SiteLayout>
