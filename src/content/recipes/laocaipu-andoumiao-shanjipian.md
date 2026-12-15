@@ -38,7 +38,7 @@ tips:
   - "鸡片下锅要马上用勺拨开铺满锅底，一分钟变色就捞，再多炒就老。"
   - "豆苗和笋片只炒一分钟，卤汁稠了再倒鸡片回锅，兜两下就起，豆苗才不会发黄。"
 series: "vol08"
-seriesSection: "江苏名菜"
+seriesSection: "扬州名菜"
 seriesOrder: 20
 ---
 

@@ -37,7 +37,7 @@ tips:
   - "最后那勺葱姜油是点睛，葱姜炸出香味就捞掉不要，只把油倒进砂锅。"
   - "原书说这道菜清明节后吃最好，有「小暑里黄鳝赛人参」的说法。"
 series: "vol08"
-seriesSection: "江苏名菜"
+seriesSection: "南京名菜"
 seriesOrder: 5
 ---
 

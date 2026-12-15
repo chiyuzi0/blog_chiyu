@@ -41,7 +41,7 @@ tips:
   - "葱白炸到金黄就捞，油温要够，油面起烟再下葱，炸出来的葱才叫金葱。"
   - "拆骨时别拆破鸭皮，皮朝下扣进肫肝那碗，蒸出来翻碗才好看。"
 series: "vol08"
-seriesSection: "江苏名菜"
+seriesSection: "扬州名菜"
 seriesOrder: 21
 ---
 

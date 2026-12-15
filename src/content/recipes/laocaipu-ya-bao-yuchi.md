@@ -35,7 +35,7 @@ tips:
   - "砂锅底下必须垫竹篾，不然鸭容易贴底焦。"
   - "鸭焖好以后换一只干净砂锅，只倒汤进去再炖十五分钟，味道更清。"
 series: "vol08"
-seriesSection: "江苏名菜"
+seriesSection: "南京名菜"
 seriesOrder: 6
 ---
 

@@ -32,7 +32,7 @@ tips:
   - "最后要用沸汤把海蜇冲洗一遍再放碗里，不然带着泡水腥气。"
   - "火腿片切八片、每片二寸长六寸宽，是原书份量，家常可以随意。"
 series: "vol08"
-seriesSection: "江苏名菜"
+seriesSection: "扬州名菜"
 seriesOrder: 19
 ---
 
