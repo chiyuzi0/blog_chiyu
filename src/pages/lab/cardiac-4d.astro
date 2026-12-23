@@ -5,8 +5,8 @@ import { urlFor } from "../../lib/urls";
 ---
 
 <SiteLayout
-  title="4D 心脏世界模型交互展厅"
-  description="基于第三课微分同胚 4D 心脏世界模型导出的可交互 3D 跳动心脏，支持 360° 旋转、暂停拖帧与 NOR/MINF/DCM 反事实病理切换。"
+  title="4D 心脏数字孪生 · 交互实验室"
+  description="基于 BodyParts3D 全心解剖模型与第三课微分同胚 4D 心脏世界模型实时驱动的 3D 跳动心脏，支持透视心肌、应变热力图与 NOR/MINF/DCM 反事实切换。"
   current="tech"
 >
   <article class="reading technical-type">
@@ -15,21 +15,25 @@ import { urlFor } from "../../lib/urls";
         <a class="return-link tech" href={urlFor("/tech/12-cardiac-world-model-4d/")}>
           ← 返回 [12] 4D 心脏世界模型三课演进实录
         </a>
-        <h1>4D 心脏世界模型 · 交互实验室</h1>
+        <h1>4D 心脏数字孪生 · 交互实验室</h1>
       </div>
     </header>
 
     <div class="prose">
       <p>
-        这里展示的是微分同胚 4D 心脏世界模型对陌生健康心脏（<code>patient077</code>）的首次正式 3D
-        跳动推演：以舒张末期（ED）光滑 3D 网格为基础，由速度场逆向积分得到的前向微分同胚位移场实时驱动顶点形变。
+        ACDC 原始短轴核磁只扫描了心脏下半截的双心室；为了让模型预测的泵血跳动更直观，这里采用医疗数字孪生常见的
+        <strong>解剖全心模板驱动（Template-Guided Digital Twin）</strong>方案——用包含左右心室、左右心房、主动脉弓、肺动脉干、上腔静脉与左右冠状动脉的
+        11 部件全心 3D 解剖模型作为外壳，由第三课微分同胚 4D 世界模型对陌生健康心脏（<code>patient077</code>）预测出的真实容积曲线与径向应变实时驱动。
       </p>
 
-      <Cardiac4DViewer src={urlFor("/models/cardio-4d-patient077.json")} />
+      <Cardiac4DViewer
+        glbSrc={urlFor("/models/anatomical-heart.glb")}
+        driverSrc={urlFor("/models/cardio-4d-driver.json")}
+      />
 
       <p>
-        操作提示：左键拖拽旋转视角、滚轮缩放、右键平移；下方可切换 <strong>NOR（正常）</strong>、
-        <strong>MINF（心梗）</strong>、<strong>DCM（扩心病）</strong> 三种病理条件，也可以单独隐藏心肌外壳，直接观察左室血池的收缩排空幅度。
+        操作提示：左键拖拽 360° 旋转、滚轮缩放；点击 <strong>透视心肌</strong> 可半透明切开外层心室壁直视内部鲜红左心室排空；开启
+        <strong>应变热力图</strong> 后切换 <strong>NOR / MINF / DCM</strong>，可以直接对比健康强劲收缩、心梗前下壁蓝区无运动与扩心病整体无力的形变差异。
       </p>
     </div>
   </article>

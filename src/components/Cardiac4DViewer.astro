@@ -2,31 +2,39 @@
 import { urlFor } from "../lib/urls";
 
 interface Props {
-  src?: string;
+  glbSrc?: string;
+  driverSrc?: string;
   caption?: string;
 }
 
 const {
-  src = urlFor("/models/cardio-4d-patient077.json"),
-  caption = "鼠标拖拽可 360° 旋转视角、滚轮缩放；支持实时切换正常（NOR）、心梗（MINF）与扩心病（DCM）反事实跳动。",
+  glbSrc = urlFor("/models/anatomical-heart.glb"),
+  driverSrc = urlFor("/models/cardio-4d-driver.json"),
+  caption = "解剖全心模板来源：BodyParts3D (CC-BY-SA 2.1 JP) / organui/heart-3d (MIT)；由第三课微分同胚 4D 心脏世界模型预测的真实容积与径向应变实时驱动。",
 } = Astro.props;
 ---
 
-<figure class="c4d-card" data-c4d-viewer data-model-src={src}>
+<figure class="c4d-card" data-c4d-viewer data-glb-src={glbSrc} data-driver-src={driverSrc}>
   <div class="c4d-stage" data-c4d-stage>
     <div class="c4d-hud" aria-live="polite">
-      <strong data-c4d-hud-title>4D 心脏世界模型</strong>
-      <span data-c4d-hud-meta>正在加载 4D 网格数据…</span>
+      <div class="c4d-hud-text">
+        <strong data-c4d-hud-title>4D 心脏数字孪生</strong>
+        <span data-c4d-hud-meta>正在加载全心解剖模型…</span>
+      </div>
+      <svg class="c4d-spark" viewBox="0 0 132 34" aria-hidden="true">
+        <path data-c4d-spark-path d="" fill="none" stroke="#f87171" stroke-width="1.8" stroke-linecap="round" />
+        <circle data-c4d-spark-dot cx="4" cy="4" r="3" fill="#ffffff" stroke="#ef4444" stroke-width="1.5" />
+      </svg>
     </div>
-    <div class="c4d-status" data-c4d-status>正在加载 4D 心脏模型…</div>
+    <div class="c4d-status" data-c4d-status>正在加载 4D 全心解剖模型（2.5 MB）…</div>
   </div>
 
   <div class="c4d-controls">
     <div class="c4d-row">
       <div class="c4d-group" role="group" aria-label="病理条件切换">
-        <button type="button" class="c4d-pill" data-c4d-mode="NOR" aria-pressed="true">NOR 正常</button>
-        <button type="button" class="c4d-pill" data-c4d-mode="MINF" aria-pressed="false">MINF 心梗</button>
-        <button type="button" class="c4d-pill" data-c4d-mode="DCM" aria-pressed="false">DCM 扩心病</button>
+        <button type="button" class="c4d-pill" data-c4d-mode="NOR" aria-pressed="true">NOR 正常 (59.1%)</button>
+        <button type="button" class="c4d-pill" data-c4d-mode="MINF" aria-pressed="false">MINF 心梗 (37.8%)</button>
+        <button type="button" class="c4d-pill" data-c4d-mode="DCM" aria-pressed="false">DCM 扩心病 (23.5%)</button>
       </div>
 
       <div class="c4d-group" role="group" aria-label="播放控制">
@@ -42,10 +50,10 @@ const {
         <input type="range" min="0" max="24" step="1" value="0" data-c4d-scrubber />
       </label>
 
-      <div class="c4d-group" role="group" aria-label="解剖结构显隐">
-        <button type="button" class="c4d-chip is-lv" data-c4d-organ="lv" aria-pressed="true">左室血池</button>
-        <button type="button" class="c4d-chip is-myo" data-c4d-organ="myo" aria-pressed="true">心肌外壳</button>
-        <button type="button" class="c4d-chip is-rv" data-c4d-organ="rv" aria-pressed="true">右室</button>
+      <div class="c4d-group" role="group" aria-label="解剖视觉模式">
+        <button type="button" class="c4d-chip is-xray" data-c4d-xray aria-pressed="false">透视心肌</button>
+        <button type="button" class="c4d-chip is-heat" data-c4d-heat aria-pressed="false">应变热力图</button>
+        <button type="button" class="c4d-chip is-coro" data-c4d-coronary aria-pressed="true">冠脉血管</button>
       </div>
     </div>
   </div>
@@ -62,17 +70,17 @@ const {
     margin: 1.75rem 0;
     border-radius: 14px;
     overflow: hidden;
-    border: 1px solid rgba(15, 20, 25, 0.12);
-    background: #141a21;
+    border: 1px solid rgba(15, 20, 25, 0.14);
+    background: #0c1117;
     color: #e7edf3;
-    box-shadow: 0 12px 30px rgba(15, 20, 25, 0.14);
+    box-shadow: 0 14px 34px rgba(15, 20, 25, 0.18);
   }
   .c4d-stage {
     position: relative;
     width: 100%;
     aspect-ratio: 16 / 10;
-    min-height: 340px;
-    background: #0f1419;
+    min-height: 380px;
+    background: radial-gradient(circle at 50% 45%, #18212c 0%, #0c1117 75%);
     cursor: grab;
   }
   .c4d-stage:active {
@@ -82,26 +90,42 @@ const {
     position: absolute;
     top: 12px;
     left: 14px;
+    right: 14px;
     z-index: 2;
     pointer-events: none;
     display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .c4d-hud-text {
+    display: flex;
     flex-direction: column;
     gap: 2px;
-    background: rgba(15, 20, 25, 0.65);
-    backdrop-filter: blur(6px);
+    background: rgba(12, 17, 23, 0.7);
+    backdrop-filter: blur(8px);
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: 9px;
     border: 1px solid rgba(255, 255, 255, 0.08);
     font-size: 0.82rem;
     line-height: 1.4;
   }
-  .c4d-hud strong {
+  .c4d-hud-text strong {
     color: #ffffff;
     font-weight: 600;
   }
-  .c4d-hud span {
+  .c4d-hud-text span {
     color: #a9bacb;
     font-variant-numeric: tabular-nums;
+  }
+  .c4d-spark {
+    width: 132px;
+    height: 34px;
+    background: rgba(12, 17, 23, 0.7);
+    backdrop-filter: blur(8px);
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
   }
   .c4d-status {
     position: absolute;
@@ -120,7 +144,7 @@ const {
     flex-direction: column;
     gap: 10px;
     padding: 12px 14px;
-    background: #171e26;
+    background: #141b23;
     border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
   .c4d-row {
@@ -154,20 +178,20 @@ const {
     border-color: #5ca67e;
     color: #ffffff;
   }
-  .c4d-chip[aria-pressed="false"] {
-    opacity: 0.42;
+  .c4d-chip[aria-pressed="true"].is-xray {
+    border-color: #60a5fa;
+    background: rgba(96, 165, 250, 0.25);
+    color: #ffffff;
   }
-  .c4d-chip.is-lv[aria-pressed="true"] {
-    border-color: #e63946;
-    background: rgba(230, 57, 70, 0.25);
+  .c4d-chip[aria-pressed="true"].is-heat {
+    border-color: #f97316;
+    background: rgba(249, 115, 22, 0.28);
+    color: #ffffff;
   }
-  .c4d-chip.is-myo[aria-pressed="true"] {
-    border-color: #f29ca3;
-    background: rgba(242, 156, 163, 0.22);
-  }
-  .c4d-chip.is-rv[aria-pressed="true"] {
-    border-color: #4ea8de;
-    background: rgba(78, 168, 222, 0.22);
+  .c4d-chip[aria-pressed="true"].is-coro {
+    border-color: #ef4444;
+    background: rgba(239, 68, 68, 0.24);
+    color: #ffffff;
   }
   .c4d-scrubber-wrap {
     display: flex;
@@ -184,9 +208,9 @@ const {
   .c4d-caption {
     margin: 0;
     padding: 9px 14px;
-    font-size: 0.8rem;
-    color: #93a6b8;
-    background: #12171d;
+    font-size: 0.78rem;
+    color: #8fa3b7;
+    background: #0f141a;
     border-top: 1px solid rgba(255, 255, 255, 0.06);
   }
 </style>
