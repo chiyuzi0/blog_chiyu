@@ -1,0 +1,192 @@
+---
+import { urlFor } from "../lib/urls";
+
+interface Props {
+  src?: string;
+  caption?: string;
+}
+
+const {
+  src = urlFor("/models/cardio-4d-patient077.json"),
+  caption = "鼠标拖拽可 360° 旋转视角、滚轮缩放；支持实时切换正常（NOR）、心梗（MINF）与扩心病（DCM）反事实跳动。",
+} = Astro.props;
+---
+
+<figure class="c4d-card" data-c4d-viewer data-model-src={src}>
+  <div class="c4d-stage" data-c4d-stage>
+    <div class="c4d-hud" aria-live="polite">
+      <strong data-c4d-hud-title>4D 心脏世界模型</strong>
+      <span data-c4d-hud-meta>正在加载 4D 网格数据…</span>
+    </div>
+    <div class="c4d-status" data-c4d-status>正在加载 4D 心脏模型…</div>
+  </div>
+
+  <div class="c4d-controls">
+    <div class="c4d-row">
+      <div class="c4d-group" role="group" aria-label="病理条件切换">
+        <button type="button" class="c4d-pill" data-c4d-mode="NOR" aria-pressed="true">NOR 正常</button>
+        <button type="button" class="c4d-pill" data-c4d-mode="MINF" aria-pressed="false">MINF 心梗</button>
+        <button type="button" class="c4d-pill" data-c4d-mode="DCM" aria-pressed="false">DCM 扩心病</button>
+      </div>
+
+      <div class="c4d-group" role="group" aria-label="播放控制">
+        <button type="button" class="c4d-btn" data-c4d-play>暂停</button>
+        <button type="button" class="c4d-btn" data-c4d-speed>1×</button>
+        <button type="button" class="c4d-btn" data-c4d-spin aria-pressed="true">自转</button>
+      </div>
+    </div>
+
+    <div class="c4d-row c4d-row-sub">
+      <label class="c4d-scrubber-wrap">
+        <span>心动相位</span>
+        <input type="range" min="0" max="24" step="1" value="0" data-c4d-scrubber />
+      </label>
+
+      <div class="c4d-group" role="group" aria-label="解剖结构显隐">
+        <button type="button" class="c4d-chip is-lv" data-c4d-organ="lv" aria-pressed="true">左室血池</button>
+        <button type="button" class="c4d-chip is-myo" data-c4d-organ="myo" aria-pressed="true">心肌外壳</button>
+        <button type="button" class="c4d-chip is-rv" data-c4d-organ="rv" aria-pressed="true">右室</button>
+      </div>
+    </div>
+  </div>
+
+  {caption && <figcaption class="c4d-caption">{caption}</figcaption>}
+</figure>
+
+<script>
+  import "../scripts/cardiac-4d-viewer";
+</script>
+
+<style>
+  .c4d-card {
+    margin: 1.75rem 0;
+    border-radius: 14px;
+    overflow: hidden;
+    border: 1px solid rgba(15, 20, 25, 0.12);
+    background: #141a21;
+    color: #e7edf3;
+    box-shadow: 0 12px 30px rgba(15, 20, 25, 0.14);
+  }
+  .c4d-stage {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    min-height: 340px;
+    background: #0f1419;
+    cursor: grab;
+  }
+  .c4d-stage:active {
+    cursor: grabbing;
+  }
+  .c4d-hud {
+    position: absolute;
+    top: 12px;
+    left: 14px;
+    z-index: 2;
+    pointer-events: none;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    background: rgba(15, 20, 25, 0.65);
+    backdrop-filter: blur(6px);
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-size: 0.82rem;
+    line-height: 1.4;
+  }
+  .c4d-hud strong {
+    color: #ffffff;
+    font-weight: 600;
+  }
+  .c4d-hud span {
+    color: #a9bacb;
+    font-variant-numeric: tabular-nums;
+  }
+  .c4d-status {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1.5rem;
+    text-align: center;
+    color: #9cb0c4;
+    font-size: 0.9rem;
+    z-index: 1;
+  }
+  .c4d-controls {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 12px 14px;
+    background: #171e26;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+  }
+  .c4d-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .c4d-group {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .c4d-pill,
+  .c4d-btn,
+  .c4d-chip {
+    appearance: none;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.06);
+    color: #dce6f0;
+    font-size: 0.8rem;
+    padding: 5px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+  }
+  .c4d-pill[aria-pressed="true"],
+  .c4d-btn[aria-pressed="true"] {
+    background: #3d7a5a;
+    border-color: #5ca67e;
+    color: #ffffff;
+  }
+  .c4d-chip[aria-pressed="false"] {
+    opacity: 0.42;
+  }
+  .c4d-chip.is-lv[aria-pressed="true"] {
+    border-color: #e63946;
+    background: rgba(230, 57, 70, 0.25);
+  }
+  .c4d-chip.is-myo[aria-pressed="true"] {
+    border-color: #f29ca3;
+    background: rgba(242, 156, 163, 0.22);
+  }
+  .c4d-chip.is-rv[aria-pressed="true"] {
+    border-color: #4ea8de;
+    background: rgba(78, 168, 222, 0.22);
+  }
+  .c4d-scrubber-wrap {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex: 1 1 200px;
+    font-size: 0.8rem;
+    color: #a9bacb;
+  }
+  .c4d-scrubber-wrap input[type="range"] {
+    flex: 1;
+    accent-color: #5ca67e;
+  }
+  .c4d-caption {
+    margin: 0;
+    padding: 9px 14px;
+    font-size: 0.8rem;
+    color: #93a6b8;
+    background: #12171d;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+  }
+</style>

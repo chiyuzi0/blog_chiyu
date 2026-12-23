@@ -1,0 +1,36 @@
+---
+import SiteLayout from "../../layouts/SiteLayout.astro";
+import Cardiac4DViewer from "../../components/Cardiac4DViewer.astro";
+import { urlFor } from "../../lib/urls";
+---
+
+<SiteLayout
+  title="4D 心脏世界模型交互展厅"
+  description="基于第三课微分同胚 4D 心脏世界模型导出的可交互 3D 跳动心脏，支持 360° 旋转、暂停拖帧与 NOR/MINF/DCM 反事实病理切换。"
+  current="tech"
+>
+  <article class="reading technical-type">
+    <header class="reading-heading">
+      <div>
+        <a class="return-link tech" href={urlFor("/tech/12-cardiac-world-model-4d/")}>
+          ← 返回 [12] 4D 心脏世界模型三课演进实录
+        </a>
+        <h1>4D 心脏世界模型 · 交互实验室</h1>
+      </div>
+    </header>
+
+    <div class="prose">
+      <p>
+        这里展示的是微分同胚 4D 心脏世界模型对陌生健康心脏（<code>patient077</code>）的首次正式 3D
+        跳动推演：以舒张末期（ED）光滑 3D 网格为基础，由速度场逆向积分得到的前向微分同胚位移场实时驱动顶点形变。
+      </p>
+
+      <Cardiac4DViewer src={urlFor("/models/cardio-4d-patient077.json")} />
+
+      <p>
+        操作提示：左键拖拽旋转视角、滚轮缩放、右键平移；下方可切换 <strong>NOR（正常）</strong>、
+        <strong>MINF（心梗）</strong>、<strong>DCM（扩心病）</strong> 三种病理条件，也可以单独隐藏心肌外壳，直接观察左室血池的收缩排空幅度。
+      </p>
+    </div>
+  </article>
+</SiteLayout>
