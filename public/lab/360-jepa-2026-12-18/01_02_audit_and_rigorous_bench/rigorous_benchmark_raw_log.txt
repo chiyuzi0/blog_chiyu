@@ -1,0 +1,191 @@
+[colab] Uploaded 'C:\Users\TANG\.gemini\antigravity\brain\129ed00b-6352-42e8-8d9d-43c63492538b\scratch\run_rigorous_benchmark.sh' to '/content/run_rigorous_benchmark.sh'
+[colab] Uploaded 'C:\Users\TANG\.gemini\antigravity\brain\129ed00b-6352-42e8-8d9d-43c63492538b\scratch\rigorous_benchmark.py' to '/content/rigorous_benchmark.py'
+=== 0. GPU & SYSTEM ===
+name, memory.total [MiB], compute_cap
+NVIDIA L4, 23034 MiB, 8.9
+PyTorch: 2.14.1+cu130 CUDA: 13.0 BF16: True
+=== 1. CLONE REPOS ===
+Cloning into '/content/360-JEPA'...
+Cloning into '/content/360-JEPA/external/vjepa2'...
+Note: switching to '204698b45b3712590f06245fbfba32d3be539812'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 204698b Fix figure (#143)
+=== 2. INSTALL DEPENDENCIES (transformers==4.57.0) ===
+WARNING: The candidate selected for download or install is a yanked version: 'transformers' candidate (version 4.57.0 at https://files.pythonhosted.org/packages/e5/2b/4d2708ac1ff5cd708b6548f4c5812d0ae40d1c28591c4c1c762b6dbdef2d/transformers-4.57.0-py3-none-any.whl (from https://pypi.org/simple/transformers/) (requires-python:>=3.9.0))
+Reason for being yanked: Error in the setup causing installation issues
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+diffusers 0.43.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.33.1 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+=== 3. DOWNLOAD WEIGHTS (Original DINOv3-L + 360-JEPA-C/P + Meta V-JEPA 2.1-L) ===
+Downloaded 360-jepa-c-dinov3-l.pth in 4.6s
+Downloaded 360-jepa-p-dinov3-l.pth in 3.0s
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]
+Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:00,  2.91it/s]
+Fetching 3 files:  67%|██████▋   | 2/3 [00:02<00:01,  1.69s/it]
+Fetching 3 files: 100%|██████████| 3/3 [00:02<00:00,  1.01it/s]
+Downloaded Original DINOv3-L -> /content/360-JEPA/weights/dinov3-vitl16-pretrain-lvd1689m in 3.2s
+total 7.1G
+-rw-r--r-- 1 root root 1.2G Dec 18 12:33 360-jepa-c-dinov3-l.pth
+-rw-r--r-- 1 root root 1.2G Dec 18 12:33 360-jepa-p-dinov3-l.pth
+drwxr-xr-x 3 root root 4.0K Dec 18 12:33 dinov3-vitl16-pretrain-lvd1689m
+-rw-r--r-- 1 root root 4.8G Dec 18 12:33 vjepa2_1_vitl_dist_vitG_384.pt
+=== 4. PREPARE EXTERNAL DATASET (Poly Haven CC0: 64 Train + 64 Held-out Test) ===
+  Downloaded 32/128 panoramas (6.2s)
+  Downloaded 64/128 panoramas (11.7s)
+  Downloaded 96/128 panoramas (16.3s)
+  Downloaded 128/128 panoramas (21.0s)
+External dataset meta: {
+  "source": "Poly Haven CC0 360\u00b0 Panoramas (strictly external, non-demo)",
+  "n_train_unique": 64,
+  "n_test_heldout": 64,
+  "train_indoor": 32,
+  "test_indoor": 33,
+  "dino_c_steps": 16,
+  "dino_p_smoke_steps": 4
+}
+=== 5. PART 1-3: LAYERWISE DISPLACEMENT, CENTERED MULTI-ANGLE/BAND AUDIT, ZERO-SHOT DENSE MATCHING, LINEAR PROBE & INFERENCE BENCHMARK ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797597284.214751    1168 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797597284.287537    1168 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797597287.450874    1168 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797597287.451565    1168 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+=== PART 1: LAYERWISE PARAMETER DISPLACEMENT VS ORIGINAL DINOv3-L ===
+[360-JEPA-C_vs_DINOv3] total_l2=24.1710, total_rel_l2=1.326%
+  embed=1.73%, L0=0.57%, L11=2.04%, L23=0.94%, norm=0.28%
+[360-JEPA-P_vs_DINOv3] total_l2=23.3435, total_rel_l2=1.281%
+  embed=1.86%, L0=0.71%, L11=2.00%, L23=0.85%, norm=0.25%
+[360-JEPA-C_vs_P] total_l2=19.3714, total_rel_l2=1.065%
+  embed=1.80%, L0=0.66%, L11=1.51%, L23=0.81%, norm=0.18%
+
+--- Evaluating [Original DINOv3-L] on 64 external held-out panoramas ---
+  [ 15deg] centered_cos(all=0.877±0.018, eq=0.891, seam=0.823, polar=0.812) | DenseMatch@15° Top1=92.4%, Top5=99.6%, MeanAngErr=8.4°
+  [ 45deg] centered_cos(all=0.740±0.040, eq=0.780, seam=0.693, polar=0.615) | DenseMatch@15° Top1=42.0%, Top5=64.8%, MeanAngErr=21.6°
+  [ 90deg] centered_cos(all=0.590±0.066, eq=0.615, seam=0.559, polar=0.486) | DenseMatch@15° Top1=23.0%, Top5=43.6%, MeanAngErr=44.0°
+  [180deg] centered_cos(all=0.444±0.084, eq=0.454, seam=0.431, polar=0.359) | DenseMatch@15° Top1=9.5%, Top5=23.8%, MeanAngErr=78.3°
+  [Linear Probe (5 attrs)] Upright mAP=98.25% -> 45°=98.38% -> 90°=97.98% | Indoor Acc: 95.31% -> 95.31%
+
+--- Evaluating [360-JEPA-C (DINOv3-L)] on 64 external held-out panoramas ---
+  [ 15deg] centered_cos(all=0.954±0.006, eq=0.954, seam=0.899, polar=0.947) | DenseMatch@15° Top1=98.5%, Top5=100.0%, MeanAngErr=5.3°
+  [ 45deg] centered_cos(all=0.898±0.009, eq=0.905, seam=0.821, polar=0.871) | DenseMatch@15° Top1=76.5%, Top5=87.8%, MeanAngErr=11.8°
+  [ 90deg] centered_cos(all=0.812±0.026, eq=0.824, seam=0.742, polar=0.762) | DenseMatch@15° Top1=59.4%, Top5=80.0%, MeanAngErr=25.9°
+  [180deg] centered_cos(all=0.698±0.061, eq=0.702, seam=0.643, polar=0.671) | DenseMatch@15° Top1=33.1%, Top5=63.6%, MeanAngErr=58.3°
+  [Linear Probe (5 attrs)] Upright mAP=99.15% -> 45°=99.29% -> 90°=98.86% | Indoor Acc: 92.19% -> 92.19%
+
+--- Evaluating [360-JEPA-P (DINOv3-L)] on 64 external held-out panoramas ---
+  [ 15deg] centered_cos(all=0.940±0.006, eq=0.943, seam=0.878, polar=0.921) | DenseMatch@15° Top1=98.0%, Top5=99.9%, MeanAngErr=5.7°
+  [ 45deg] centered_cos(all=0.871±0.011, eq=0.885, seam=0.788, polar=0.826) | DenseMatch@15° Top1=71.9%, Top5=85.8%, MeanAngErr=13.0°
+  [ 90deg] centered_cos(all=0.771±0.028, eq=0.785, seam=0.699, polar=0.715) | DenseMatch@15° Top1=51.8%, Top5=74.7%, MeanAngErr=29.1°
+  [180deg] centered_cos(all=0.655±0.048, eq=0.656, seam=0.604, polar=0.629) | DenseMatch@15° Top1=28.8%, Top5=58.0%, MeanAngErr=60.0°
+  [Linear Probe (5 attrs)] Upright mAP=99.20% -> 45°=99.15% -> 90°=99.14% | Indoor Acc: 93.75% -> 93.75%
+
+--- Evaluating [Random-Init DINOv3-L] on 64 external held-out panoramas ---
+  [ 15deg] centered_cos(all=0.904±0.070, eq=0.887, seam=0.884, polar=0.932) | DenseMatch@15° Top1=55.5%, Top5=77.3%, MeanAngErr=27.4°
+  [ 45deg] centered_cos(all=0.878±0.087, eq=0.865, seam=0.868, polar=0.903) | DenseMatch@15° Top1=29.8%, Top5=57.8%, MeanAngErr=39.7°
+  [ 90deg] centered_cos(all=0.832±0.105, eq=0.834, seam=0.795, polar=0.830) | DenseMatch@15° Top1=21.4%, Top5=46.3%, MeanAngErr=52.3°
+  [180deg] centered_cos(all=0.763±0.145, eq=0.773, seam=0.771, polar=0.738) | DenseMatch@15° Top1=13.5%, Top5=34.1%, MeanAngErr=63.9°
+  [Linear Probe (5 attrs)] Upright mAP=77.58% -> 45°=78.15% -> 90°=78.09% | Indoor Acc: 75.0% -> 76.56%
+
+=== PURE FORWARD INFERENCE LATENCY BENCHMARK (EXCL. MODEL LOAD & WARMUP) ===
+  [fp32 BS= 1] 52.68 ms/image (19.0 images/s)
+  [fp32 BS= 8] 48.61 ms/image (20.6 images/s)
+  [fp32 BS=16] 50.40 ms/image (19.8 images/s)
+  [bf16 BS= 1] 24.40 ms/image (41.0 images/s)
+  [bf16 BS= 8] 14.72 ms/image (67.9 images/s)
+  [bf16 BS=16] 16.23 ms/image (61.6 images/s)
+=== 6. PART 4A: REAL EXTERNAL DATA TRAINING WITH OFFICIAL train.py (configs/dino_c.yaml: 16 steps = 512 presentations) ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797597406.036738    1767 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797597406.107805    1767 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797597409.463678    1767 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797597409.464209    1767 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+/usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/content/360-JEPA/train.py:96: FutureWarning: `broadcast_buffers` is deprecated. Use `forward_sync_buffers` instead. IMPORTANT: unlike `broadcast_buffers=False`, `forward_sync_buffers=False` still syncs buffers at init. If you rely on buffers NOT being synced at init (e.g. rank-local buffers), keep using `broadcast_buffers=False` until `init_sync_buffers` is available.
+  enc = DDP(
+/content/360-JEPA/train.py:103: FutureWarning: `broadcast_buffers` is deprecated. Use `forward_sync_buffers` instead. IMPORTANT: unlike `broadcast_buffers=False`, `forward_sync_buffers=False` still syncs buffers at init. If you rely on buffers NOT being synced at init (e.g. rank-local buffers), keep using `broadcast_buffers=False` until `init_sync_buffers` is available.
+  pred = DDP(
+/usr/lib/python3.13/contextlib.py:109: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+{'step': 1, 'seconds': 4.7787146449999796, 'from_step': 0, 'loss': 1.1400238275527954, 'grad': 0.2798677682876587, 'gpus': 1, 'peak_allocated_mib': 7216.48583984375}
+{'step': 16, 'seconds': 45.640891410999984, 'from_step': 0, 'loss': 1.03220796585083, 'grad': 0.10380247235298157, 'gpus': 1, 'peak_allocated_mib': 8536.0595703125}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+=== 7. PART 4B: REAL -P BRANCH TRAINING SMOKE WITH OFFICIAL train.py (configs/dino_p.yaml: 4 steps = 128 presentations) ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797597473.925913    2130 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797597474.000150    2130 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797597477.357502    2130 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797597477.358232    2130 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+/usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/content/360-JEPA/train.py:96: FutureWarning: `broadcast_buffers` is deprecated. Use `forward_sync_buffers` instead. IMPORTANT: unlike `broadcast_buffers=False`, `forward_sync_buffers=False` still syncs buffers at init. If you rely on buffers NOT being synced at init (e.g. rank-local buffers), keep using `broadcast_buffers=False` until `init_sync_buffers` is available.
+  enc = DDP(
+/content/360-JEPA/train.py:103: FutureWarning: `broadcast_buffers` is deprecated. Use `forward_sync_buffers` instead. IMPORTANT: unlike `broadcast_buffers=False`, `forward_sync_buffers=False` still syncs buffers at init. If you rely on buffers NOT being synced at init (e.g. rank-local buffers), keep using `broadcast_buffers=False` until `init_sync_buffers` is available.
+  pred = DDP(
+/usr/lib/python3.13/contextlib.py:109: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+{'step': 1, 'seconds': 4.770892853999953, 'from_step': 0, 'loss': 13.583297729492188, 'grad': 1.016005277633667, 'gpus': 1, 'peak_allocated_mib': 7596.83349609375}
+{'step': 4, 'seconds': 13.491405506999968, 'from_step': 0, 'loss': 13.527329444885254, 'grad': 0.22811342775821686, 'gpus': 1, 'peak_allocated_mib': 9281.6533203125}
+/usr/local/lib/python3.13/dist-packages/torch/distributed/c10d_logger.py:83: UserWarning: barrier(): using the device under current context. You can specify `device_id` in `init_process_group` to mute this warning.
+  return func(*args, **kwargs)
+=== 8. PART 4C: EVAL NEWLY TRAINED ext_dino_c + PURE TRAINING THROUGHPUT BENCHMARK (-C & -P) + PLOTS & FINAL REPORT ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797597507.396308    2331 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797597507.469284    2331 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797597510.556794    2331 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797597510.557355    2331 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+
+--- Evaluating [Ext-Trained 360-JEPA-C (PolyHaven 16-step)] on 64 external held-out panoramas ---
+/usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/usr/lib/python3.13/contextlib.py:109: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+  [ 15deg] centered_cos(all=0.880±0.016, eq=0.893, seam=0.821, polar=0.813) | DenseMatch@15° Top1=92.9%, Top5=99.7%, MeanAngErr=8.3°
+  [ 45deg] centered_cos(all=0.743±0.033, eq=0.783, seam=0.692, polar=0.614) | DenseMatch@15° Top1=41.6%, Top5=64.3%, MeanAngErr=21.6°
+  [ 90deg] centered_cos(all=0.596±0.058, eq=0.621, seam=0.569, polar=0.492) | DenseMatch@15° Top1=22.2%, Top5=42.6%, MeanAngErr=44.8°
+  [180deg] centered_cos(all=0.458±0.079, eq=0.467, seam=0.431, polar=0.373) | DenseMatch@15° Top1=9.2%, Top5=23.1%, MeanAngErr=79.1°
+  [Linear Probe (5 attrs)] Upright mAP=99.06% -> 45°=98.85% -> 90°=98.24% | Indoor Acc: 95.31% -> 95.31%
+
+=== PURE TRAINING THROUGHPUT BENCHMARK (-C & -P, BF16, PRELOADED REAL BATCHES) ===
+  [360-JEPA-C (continuous_l1)] 9.11 samples/s (439.0 ms/microbatch-4), peak_vram=8589.1 MiB
+  [360-JEPA-P (patch_ce, 8192 proto)] 8.60 samples/s (464.9 ms/microbatch-4), peak_vram=9277.4 MiB
+
+FINAL MARKDOWN REPORT WRITTEN!
+=== 9. CHECK OUTPUTS ===
+total 472K
+-rw-r--r-- 1 root root 5.5K Dec 18 12:39 360-JEPA_严谨基准与外部数据训练报告.md
+-rw-r--r-- 1 root root  28K Dec 18 12:36 eval_baselines.json
+-rw-r--r-- 1 root root  617 Dec 18 12:36 inference_latency.json
+-rw-r--r-- 1 root root 6.3K Dec 18 12:34 layerwise_displacement.json
+-rw-r--r-- 1 root root 153K Dec 18 12:34 layerwise_weight_displacement.png
+-rw-r--r-- 1 root root  41K Dec 18 12:39 rigorous_benchmark_summary.json
+-rw-r--r-- 1 root root 224K Dec 18 12:39 rigorous_comparison_charts.png
+RIGOROUS BENCHMARK COMPLETE!
+
+[EXIT_CODE]=0

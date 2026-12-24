@@ -1,0 +1,1463 @@
+{
+  "dataset_meta": {
+    "source": "Poly Haven CC0 360\u00b0 Panoramas (strictly external, non-demo)",
+    "n_train_unique": 64,
+    "n_test_heldout": 64,
+    "train_indoor": 32,
+    "test_indoor": 33,
+    "dino_c_steps": 16,
+    "dino_p_smoke_steps": 4
+  },
+  "layerwise_displacement_summary": {
+    "360-JEPA-C_vs_DINOv3": {
+      "total_l2": 24.171,
+      "total_rel_l2": 0.01326
+    },
+    "360-JEPA-P_vs_DINOv3": {
+      "total_l2": 23.3435,
+      "total_rel_l2": 0.012806
+    },
+    "360-JEPA-C_vs_P": {
+      "total_l2": 19.3714,
+      "total_rel_l2": 0.010648
+    }
+  },
+  "evaluations": {
+    "Original DINOv3-L": {
+      "label": "Original DINOv3-L",
+      "n_test": 64,
+      "chan_std": 0.2276,
+      "eff_rank": 142.7,
+      "raw_anisotropy_cos": 0.1913,
+      "centered_anisotropy_cos": 0.0007,
+      "angles": {
+        "15deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.8775,
+              "centered_cos_std": 0.0185,
+              "raw_cos_mean": 0.9003,
+              "centered_margin_mean": 0.6446
+            },
+            "equator": {
+              "centered_cos_mean": 0.8907,
+              "centered_cos_std": 0.0211,
+              "raw_cos_mean": 0.9063,
+              "centered_margin_mean": 0.6681
+            },
+            "seam": {
+              "centered_cos_mean": 0.8228,
+              "centered_cos_std": 0.0203,
+              "raw_cos_mean": 0.8599,
+              "centered_margin_mean": 0.6084
+            },
+            "polar": {
+              "centered_cos_mean": 0.8123,
+              "centered_cos_std": 0.0237,
+              "raw_cos_mean": 0.8592,
+              "centered_margin_mean": 0.5977
+            }
+          },
+          "dense_match_acc15_top1": 92.42,
+          "dense_match_acc15_top1_std": 4.12,
+          "dense_match_acc15_top5": 99.63,
+          "dense_match_mean_ang_err_deg": 8.37,
+          "dense_match_band_ang_err_deg": {
+            "all": 8.37,
+            "equator": 7.92,
+            "seam": 10.71,
+            "polar": 9.33
+          }
+        },
+        "45deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.7404,
+              "centered_cos_std": 0.0398,
+              "raw_cos_mean": 0.7883,
+              "centered_margin_mean": 0.4928
+            },
+            "equator": {
+              "centered_cos_mean": 0.78,
+              "centered_cos_std": 0.0453,
+              "raw_cos_mean": 0.8137,
+              "centered_margin_mean": 0.5303
+            },
+            "seam": {
+              "centered_cos_mean": 0.6929,
+              "centered_cos_std": 0.0373,
+              "raw_cos_mean": 0.7532,
+              "centered_margin_mean": 0.4645
+            },
+            "polar": {
+              "centered_cos_mean": 0.6147,
+              "centered_cos_std": 0.0366,
+              "raw_cos_mean": 0.7043,
+              "centered_margin_mean": 0.4077
+            }
+          },
+          "dense_match_acc15_top1": 41.96,
+          "dense_match_acc15_top1_std": 8.67,
+          "dense_match_acc15_top5": 64.77,
+          "dense_match_mean_ang_err_deg": 21.55,
+          "dense_match_band_ang_err_deg": {
+            "all": 21.55,
+            "equator": 17.64,
+            "seam": 28.08,
+            "polar": 26.8
+          }
+        },
+        "90deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.5895,
+              "centered_cos_std": 0.0662,
+              "raw_cos_mean": 0.6582,
+              "centered_margin_mean": 0.3416
+            },
+            "equator": {
+              "centered_cos_mean": 0.6145,
+              "centered_cos_std": 0.0714,
+              "raw_cos_mean": 0.6769,
+              "centered_margin_mean": 0.3613
+            },
+            "seam": {
+              "centered_cos_mean": 0.5594,
+              "centered_cos_std": 0.0738,
+              "raw_cos_mean": 0.6305,
+              "centered_margin_mean": 0.3222
+            },
+            "polar": {
+              "centered_cos_mean": 0.4856,
+              "centered_cos_std": 0.061,
+              "raw_cos_mean": 0.5817,
+              "centered_margin_mean": 0.2887
+            }
+          },
+          "dense_match_acc15_top1": 23.0,
+          "dense_match_acc15_top1_std": 8.48,
+          "dense_match_acc15_top5": 43.56,
+          "dense_match_mean_ang_err_deg": 44.03,
+          "dense_match_band_ang_err_deg": {
+            "all": 44.03,
+            "equator": 40.47,
+            "seam": 56.22,
+            "polar": 50.54
+          }
+        },
+        "180deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.4442,
+              "centered_cos_std": 0.0835,
+              "raw_cos_mean": 0.5323,
+              "centered_margin_mean": 0.2178
+            },
+            "equator": {
+              "centered_cos_mean": 0.4537,
+              "centered_cos_std": 0.0852,
+              "raw_cos_mean": 0.5419,
+              "centered_margin_mean": 0.2181
+            },
+            "seam": {
+              "centered_cos_mean": 0.4313,
+              "centered_cos_std": 0.1129,
+              "raw_cos_mean": 0.5143,
+              "centered_margin_mean": 0.2157
+            },
+            "polar": {
+              "centered_cos_mean": 0.3587,
+              "centered_cos_std": 0.0852,
+              "raw_cos_mean": 0.4571,
+              "centered_margin_mean": 0.1765
+            }
+          },
+          "dense_match_acc15_top1": 9.48,
+          "dense_match_acc15_top1_std": 5.74,
+          "dense_match_acc15_top5": 23.83,
+          "dense_match_mean_ang_err_deg": 78.26,
+          "dense_match_band_ang_err_deg": {
+            "all": 78.26,
+            "equator": 77.2,
+            "seam": 83.9,
+            "polar": 81.61
+          }
+        }
+      },
+      "linear_probe": {
+        "summary": {
+          "upright": {
+            "mAP": 98.25,
+            "mean_acc": 96.25,
+            "indoor_acc": 95.31
+          },
+          "rot_45deg": {
+            "mAP": 98.38,
+            "mean_acc": 96.25,
+            "indoor_acc": 95.31
+          },
+          "rot_90deg": {
+            "mAP": 97.98,
+            "mean_acc": 95.0,
+            "indoor_acc": 95.31
+          }
+        },
+        "per_category": {
+          "indoor": {
+            "upright": {
+              "acc": 95.31,
+              "f1": 95.52,
+              "ap": 99.46
+            },
+            "rot_45deg": {
+              "acc": 95.31,
+              "f1": 95.52,
+              "ap": 99.66
+            },
+            "rot_90deg": {
+              "acc": 95.31,
+              "f1": 95.52,
+              "ap": 99.67
+            }
+          },
+          "outdoor": {
+            "upright": {
+              "acc": 98.44,
+              "f1": 98.41,
+              "ap": 100.0
+            },
+            "rot_45deg": {
+              "acc": 98.44,
+              "f1": 98.41,
+              "ap": 100.0
+            },
+            "rot_90deg": {
+              "acc": 98.44,
+              "f1": 98.41,
+              "ap": 100.0
+            }
+          },
+          "urban": {
+            "upright": {
+              "acc": 95.31,
+              "f1": 96.7,
+              "ap": 99.61
+            },
+            "rot_45deg": {
+              "acc": 95.31,
+              "f1": 96.63,
+              "ap": 99.7
+            },
+            "rot_90deg": {
+              "acc": 93.75,
+              "f1": 95.56,
+              "ap": 99.52
+            }
+          },
+          "nature": {
+            "upright": {
+              "acc": 93.75,
+              "f1": 90.91,
+              "ap": 95.91
+            },
+            "rot_45deg": {
+              "acc": 93.75,
+              "f1": 90.91,
+              "ap": 96.27
+            },
+            "rot_90deg": {
+              "acc": 93.75,
+              "f1": 90.91,
+              "ap": 96.01
+            }
+          },
+          "skies": {
+            "upright": {
+              "acc": 98.44,
+              "f1": 94.74,
+              "ap": 96.27
+            },
+            "rot_45deg": {
+              "acc": 98.44,
+              "f1": 94.74,
+              "ap": 96.27
+            },
+            "rot_90deg": {
+              "acc": 93.75,
+              "f1": 81.82,
+              "ap": 94.68
+            }
+          }
+        }
+      }
+    },
+    "360-JEPA-C (DINOv3-L)": {
+      "label": "360-JEPA-C (DINOv3-L)",
+      "n_test": 64,
+      "chan_std": 0.3757,
+      "eff_rank": 73.75,
+      "raw_anisotropy_cos": 0.3762,
+      "centered_anisotropy_cos": 0.0005,
+      "angles": {
+        "15deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.9538,
+              "centered_cos_std": 0.0058,
+              "raw_cos_mean": 0.9712,
+              "centered_margin_mean": 0.785
+            },
+            "equator": {
+              "centered_cos_mean": 0.9539,
+              "centered_cos_std": 0.0062,
+              "raw_cos_mean": 0.9706,
+              "centered_margin_mean": 0.8064
+            },
+            "seam": {
+              "centered_cos_mean": 0.8992,
+              "centered_cos_std": 0.0103,
+              "raw_cos_mean": 0.9374,
+              "centered_margin_mean": 0.745
+            },
+            "polar": {
+              "centered_cos_mean": 0.9467,
+              "centered_cos_std": 0.0071,
+              "raw_cos_mean": 0.9676,
+              "centered_margin_mean": 0.7589
+            }
+          },
+          "dense_match_acc15_top1": 98.51,
+          "dense_match_acc15_top1_std": 0.93,
+          "dense_match_acc15_top5": 99.95,
+          "dense_match_mean_ang_err_deg": 5.35,
+          "dense_match_band_ang_err_deg": {
+            "all": 5.35,
+            "equator": 5.03,
+            "seam": 8.23,
+            "polar": 6.08
+          }
+        },
+        "45deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.8976,
+              "centered_cos_std": 0.0092,
+              "raw_cos_mean": 0.9372,
+              "centered_margin_mean": 0.7109
+            },
+            "equator": {
+              "centered_cos_mean": 0.9051,
+              "centered_cos_std": 0.0097,
+              "raw_cos_mean": 0.9411,
+              "centered_margin_mean": 0.7303
+            },
+            "seam": {
+              "centered_cos_mean": 0.8212,
+              "centered_cos_std": 0.0169,
+              "raw_cos_mean": 0.8904,
+              "centered_margin_mean": 0.6519
+            },
+            "polar": {
+              "centered_cos_mean": 0.871,
+              "centered_cos_std": 0.0134,
+              "raw_cos_mean": 0.9222,
+              "centered_margin_mean": 0.6854
+            }
+          },
+          "dense_match_acc15_top1": 76.49,
+          "dense_match_acc15_top1_std": 6.21,
+          "dense_match_acc15_top5": 87.85,
+          "dense_match_mean_ang_err_deg": 11.78,
+          "dense_match_band_ang_err_deg": {
+            "all": 11.78,
+            "equator": 9.95,
+            "seam": 20.55,
+            "polar": 15.04
+          }
+        },
+        "90deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.8122,
+              "centered_cos_std": 0.0264,
+              "raw_cos_mean": 0.8846,
+              "centered_margin_mean": 0.614
+            },
+            "equator": {
+              "centered_cos_mean": 0.8236,
+              "centered_cos_std": 0.0266,
+              "raw_cos_mean": 0.892,
+              "centered_margin_mean": 0.6437
+            },
+            "seam": {
+              "centered_cos_mean": 0.7423,
+              "centered_cos_std": 0.0307,
+              "raw_cos_mean": 0.8404,
+              "centered_margin_mean": 0.5442
+            },
+            "polar": {
+              "centered_cos_mean": 0.7617,
+              "centered_cos_std": 0.0285,
+              "raw_cos_mean": 0.8536,
+              "centered_margin_mean": 0.5555
+            }
+          },
+          "dense_match_acc15_top1": 59.36,
+          "dense_match_acc15_top1_std": 10.54,
+          "dense_match_acc15_top5": 80.01,
+          "dense_match_mean_ang_err_deg": 25.94,
+          "dense_match_band_ang_err_deg": {
+            "all": 25.94,
+            "equator": 23.41,
+            "seam": 43.52,
+            "polar": 30.25
+          }
+        },
+        "180deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.6984,
+              "centered_cos_std": 0.0613,
+              "raw_cos_mean": 0.8145,
+              "centered_margin_mean": 0.5016
+            },
+            "equator": {
+              "centered_cos_mean": 0.7024,
+              "centered_cos_std": 0.0649,
+              "raw_cos_mean": 0.8189,
+              "centered_margin_mean": 0.5296
+            },
+            "seam": {
+              "centered_cos_mean": 0.6427,
+              "centered_cos_std": 0.0965,
+              "raw_cos_mean": 0.779,
+              "centered_margin_mean": 0.4862
+            },
+            "polar": {
+              "centered_cos_mean": 0.6709,
+              "centered_cos_std": 0.054,
+              "raw_cos_mean": 0.7915,
+              "centered_margin_mean": 0.4386
+            }
+          },
+          "dense_match_acc15_top1": 33.11,
+          "dense_match_acc15_top1_std": 14.1,
+          "dense_match_acc15_top5": 63.59,
+          "dense_match_mean_ang_err_deg": 58.33,
+          "dense_match_band_ang_err_deg": {
+            "all": 58.33,
+            "equator": 61.16,
+            "seam": 67.23,
+            "polar": 54.5
+          }
+        }
+      },
+      "linear_probe": {
+        "summary": {
+          "upright": {
+            "mAP": 99.15,
+            "mean_acc": 95.0,
+            "indoor_acc": 92.19
+          },
+          "rot_45deg": {
+            "mAP": 99.29,
+            "mean_acc": 95.31,
+            "indoor_acc": 92.19
+          },
+          "rot_90deg": {
+            "mAP": 98.86,
+            "mean_acc": 95.31,
+            "indoor_acc": 92.19
+          }
+        },
+        "per_category": {
+          "indoor": {
+            "upright": {
+              "acc": 92.19,
+              "f1": 92.75,
+              "ap": 99.47
+            },
+            "rot_45deg": {
+              "acc": 92.19,
+              "f1": 92.75,
+              "ap": 99.47
+            },
+            "rot_90deg": {
+              "acc": 92.19,
+              "f1": 92.75,
+              "ap": 99.47
+            }
+          },
+          "outdoor": {
+            "upright": {
+              "acc": 96.88,
+              "f1": 96.77,
+              "ap": 100.0
+            },
+            "rot_45deg": {
+              "acc": 96.88,
+              "f1": 96.77,
+              "ap": 100.0
+            },
+            "rot_90deg": {
+              "acc": 98.44,
+              "f1": 98.41,
+              "ap": 100.0
+            }
+          },
+          "urban": {
+            "upright": {
+              "acc": 93.75,
+              "f1": 95.65,
+              "ap": 99.63
+            },
+            "rot_45deg": {
+              "acc": 95.31,
+              "f1": 96.77,
+              "ap": 99.62
+            },
+            "rot_90deg": {
+              "acc": 93.75,
+              "f1": 95.65,
+              "ap": 99.62
+            }
+          },
+          "nature": {
+            "upright": {
+              "acc": 93.75,
+              "f1": 90.91,
+              "ap": 97.74
+            },
+            "rot_45deg": {
+              "acc": 93.75,
+              "f1": 90.91,
+              "ap": 97.38
+            },
+            "rot_90deg": {
+              "acc": 93.75,
+              "f1": 90.91,
+              "ap": 97.55
+            }
+          },
+          "skies": {
+            "upright": {
+              "acc": 98.44,
+              "f1": 94.74,
+              "ap": 98.89
+            },
+            "rot_45deg": {
+              "acc": 98.44,
+              "f1": 94.74,
+              "ap": 100.0
+            },
+            "rot_90deg": {
+              "acc": 98.44,
+              "f1": 94.74,
+              "ap": 97.65
+            }
+          }
+        }
+      }
+    },
+    "360-JEPA-P (DINOv3-L)": {
+      "label": "360-JEPA-P (DINOv3-L)",
+      "n_test": 64,
+      "chan_std": 0.4188,
+      "eff_rank": 96.42,
+      "raw_anisotropy_cos": 0.2674,
+      "centered_anisotropy_cos": 0.0014,
+      "angles": {
+        "15deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.9402,
+              "centered_cos_std": 0.0063,
+              "raw_cos_mean": 0.9561,
+              "centered_margin_mean": 0.7534
+            },
+            "equator": {
+              "centered_cos_mean": 0.9432,
+              "centered_cos_std": 0.0066,
+              "raw_cos_mean": 0.9574,
+              "centered_margin_mean": 0.7776
+            },
+            "seam": {
+              "centered_cos_mean": 0.878,
+              "centered_cos_std": 0.0116,
+              "raw_cos_mean": 0.9114,
+              "centered_margin_mean": 0.7103
+            },
+            "polar": {
+              "centered_cos_mean": 0.9212,
+              "centered_cos_std": 0.0087,
+              "raw_cos_mean": 0.9436,
+              "centered_margin_mean": 0.7191
+            }
+          },
+          "dense_match_acc15_top1": 98.03,
+          "dense_match_acc15_top1_std": 1.37,
+          "dense_match_acc15_top5": 99.93,
+          "dense_match_mean_ang_err_deg": 5.74,
+          "dense_match_band_ang_err_deg": {
+            "all": 5.74,
+            "equator": 5.42,
+            "seam": 8.59,
+            "polar": 6.55
+          }
+        },
+        "45deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.8705,
+              "centered_cos_std": 0.0114,
+              "raw_cos_mean": 0.9059,
+              "centered_margin_mean": 0.6655
+            },
+            "equator": {
+              "centered_cos_mean": 0.8848,
+              "centered_cos_std": 0.012,
+              "raw_cos_mean": 0.9153,
+              "centered_margin_mean": 0.69
+            },
+            "seam": {
+              "centered_cos_mean": 0.7881,
+              "centered_cos_std": 0.0213,
+              "raw_cos_mean": 0.8467,
+              "centered_margin_mean": 0.6053
+            },
+            "polar": {
+              "centered_cos_mean": 0.8259,
+              "centered_cos_std": 0.0169,
+              "raw_cos_mean": 0.8753,
+              "centered_margin_mean": 0.6231
+            }
+          },
+          "dense_match_acc15_top1": 71.87,
+          "dense_match_acc15_top1_std": 6.15,
+          "dense_match_acc15_top5": 85.77,
+          "dense_match_mean_ang_err_deg": 13.01,
+          "dense_match_band_ang_err_deg": {
+            "all": 13.01,
+            "equator": 10.58,
+            "seam": 21.8,
+            "polar": 17.05
+          }
+        },
+        "90deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.771,
+              "centered_cos_std": 0.0284,
+              "raw_cos_mean": 0.8322,
+              "centered_margin_mean": 0.5588
+            },
+            "equator": {
+              "centered_cos_mean": 0.7849,
+              "centered_cos_std": 0.0286,
+              "raw_cos_mean": 0.8433,
+              "centered_margin_mean": 0.5874
+            },
+            "seam": {
+              "centered_cos_mean": 0.6993,
+              "centered_cos_std": 0.0387,
+              "raw_cos_mean": 0.7775,
+              "centered_margin_mean": 0.4926
+            },
+            "polar": {
+              "centered_cos_mean": 0.7152,
+              "centered_cos_std": 0.0318,
+              "raw_cos_mean": 0.7911,
+              "centered_margin_mean": 0.4979
+            }
+          },
+          "dense_match_acc15_top1": 51.83,
+          "dense_match_acc15_top1_std": 9.65,
+          "dense_match_acc15_top5": 74.69,
+          "dense_match_mean_ang_err_deg": 29.07,
+          "dense_match_band_ang_err_deg": {
+            "all": 29.07,
+            "equator": 25.6,
+            "seam": 46.23,
+            "polar": 35.04
+          }
+        },
+        "180deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.6554,
+              "centered_cos_std": 0.048,
+              "raw_cos_mean": 0.746,
+              "centered_margin_mean": 0.4473
+            },
+            "equator": {
+              "centered_cos_mean": 0.6557,
+              "centered_cos_std": 0.0471,
+              "raw_cos_mean": 0.7488,
+              "centered_margin_mean": 0.467
+            },
+            "seam": {
+              "centered_cos_mean": 0.6036,
+              "centered_cos_std": 0.0801,
+              "raw_cos_mean": 0.7041,
+              "centered_margin_mean": 0.4309
+            },
+            "polar": {
+              "centered_cos_mean": 0.6292,
+              "centered_cos_std": 0.0533,
+              "raw_cos_mean": 0.719,
+              "centered_margin_mean": 0.3941
+            }
+          },
+          "dense_match_acc15_top1": 28.76,
+          "dense_match_acc15_top1_std": 12.85,
+          "dense_match_acc15_top5": 58.01,
+          "dense_match_mean_ang_err_deg": 59.98,
+          "dense_match_band_ang_err_deg": {
+            "all": 59.98,
+            "equator": 62.54,
+            "seam": 69.33,
+            "polar": 56.66
+          }
+        }
+      },
+      "linear_probe": {
+        "summary": {
+          "upright": {
+            "mAP": 99.2,
+            "mean_acc": 96.25,
+            "indoor_acc": 93.75
+          },
+          "rot_45deg": {
+            "mAP": 99.15,
+            "mean_acc": 95.94,
+            "indoor_acc": 93.75
+          },
+          "rot_90deg": {
+            "mAP": 99.14,
+            "mean_acc": 95.94,
+            "indoor_acc": 93.75
+          }
+        },
+        "per_category": {
+          "indoor": {
+            "upright": {
+              "acc": 93.75,
+              "f1": 94.12,
+              "ap": 99.6
+            },
+            "rot_45deg": {
+              "acc": 93.75,
+              "f1": 94.12,
+              "ap": 99.53
+            },
+            "rot_90deg": {
+              "acc": 93.75,
+              "f1": 94.12,
+              "ap": 99.6
+            }
+          },
+          "outdoor": {
+            "upright": {
+              "acc": 98.44,
+              "f1": 98.41,
+              "ap": 100.0
+            },
+            "rot_45deg": {
+              "acc": 98.44,
+              "f1": 98.41,
+              "ap": 100.0
+            },
+            "rot_90deg": {
+              "acc": 98.44,
+              "f1": 98.41,
+              "ap": 100.0
+            }
+          },
+          "urban": {
+            "upright": {
+              "acc": 95.31,
+              "f1": 96.7,
+              "ap": 99.73
+            },
+            "rot_45deg": {
+              "acc": 95.31,
+              "f1": 96.7,
+              "ap": 99.63
+            },
+            "rot_90deg": {
+              "acc": 95.31,
+              "f1": 96.7,
+              "ap": 99.77
+            }
+          },
+          "nature": {
+            "upright": {
+              "acc": 95.31,
+              "f1": 93.33,
+              "ap": 97.8
+            },
+            "rot_45deg": {
+              "acc": 95.31,
+              "f1": 93.33,
+              "ap": 97.71
+            },
+            "rot_90deg": {
+              "acc": 95.31,
+              "f1": 93.33,
+              "ap": 97.46
+            }
+          },
+          "skies": {
+            "upright": {
+              "acc": 98.44,
+              "f1": 94.74,
+              "ap": 98.89
+            },
+            "rot_45deg": {
+              "acc": 96.88,
+              "f1": 88.89,
+              "ap": 98.89
+            },
+            "rot_90deg": {
+              "acc": 96.88,
+              "f1": 88.89,
+              "ap": 98.89
+            }
+          }
+        }
+      }
+    },
+    "Random-Init DINOv3-L": {
+      "label": "Random-Init DINOv3-L",
+      "n_test": 64,
+      "chan_std": 0.7571,
+      "eff_rank": 21.87,
+      "raw_anisotropy_cos": 0.3905,
+      "centered_anisotropy_cos": 0.0011,
+      "angles": {
+        "15deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.904,
+              "centered_cos_std": 0.0696,
+              "raw_cos_mean": 0.9457,
+              "centered_margin_mean": 0.4305
+            },
+            "equator": {
+              "centered_cos_mean": 0.8867,
+              "centered_cos_std": 0.0741,
+              "raw_cos_mean": 0.9355,
+              "centered_margin_mean": 0.4314
+            },
+            "seam": {
+              "centered_cos_mean": 0.8839,
+              "centered_cos_std": 0.0902,
+              "raw_cos_mean": 0.9351,
+              "centered_margin_mean": 0.401
+            },
+            "polar": {
+              "centered_cos_mean": 0.9324,
+              "centered_cos_std": 0.0796,
+              "raw_cos_mean": 0.9624,
+              "centered_margin_mean": 0.4289
+            }
+          },
+          "dense_match_acc15_top1": 55.54,
+          "dense_match_acc15_top1_std": 12.29,
+          "dense_match_acc15_top5": 77.27,
+          "dense_match_mean_ang_err_deg": 27.38,
+          "dense_match_band_ang_err_deg": {
+            "all": 27.38,
+            "equator": 36.98,
+            "seam": 33.51,
+            "polar": 18.71
+          }
+        },
+        "45deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.878,
+              "centered_cos_std": 0.0866,
+              "raw_cos_mean": 0.9311,
+              "centered_margin_mean": 0.4041
+            },
+            "equator": {
+              "centered_cos_mean": 0.8651,
+              "centered_cos_std": 0.0895,
+              "raw_cos_mean": 0.9233,
+              "centered_margin_mean": 0.4064
+            },
+            "seam": {
+              "centered_cos_mean": 0.8676,
+              "centered_cos_std": 0.1002,
+              "raw_cos_mean": 0.9247,
+              "centered_margin_mean": 0.3928
+            },
+            "polar": {
+              "centered_cos_mean": 0.9033,
+              "centered_cos_std": 0.0955,
+              "raw_cos_mean": 0.9461,
+              "centered_margin_mean": 0.409
+            }
+          },
+          "dense_match_acc15_top1": 29.8,
+          "dense_match_acc15_top1_std": 8.64,
+          "dense_match_acc15_top5": 57.83,
+          "dense_match_mean_ang_err_deg": 39.71,
+          "dense_match_band_ang_err_deg": {
+            "all": 39.71,
+            "equator": 46.32,
+            "seam": 44.99,
+            "polar": 33.71
+          }
+        },
+        "90deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.8315,
+              "centered_cos_std": 0.1055,
+              "raw_cos_mean": 0.9036,
+              "centered_margin_mean": 0.3828
+            },
+            "equator": {
+              "centered_cos_mean": 0.8338,
+              "centered_cos_std": 0.104,
+              "raw_cos_mean": 0.9045,
+              "centered_margin_mean": 0.3997
+            },
+            "seam": {
+              "centered_cos_mean": 0.7954,
+              "centered_cos_std": 0.1261,
+              "raw_cos_mean": 0.8831,
+              "centered_margin_mean": 0.3479
+            },
+            "polar": {
+              "centered_cos_mean": 0.8301,
+              "centered_cos_std": 0.1164,
+              "raw_cos_mean": 0.9039,
+              "centered_margin_mean": 0.3723
+            }
+          },
+          "dense_match_acc15_top1": 21.44,
+          "dense_match_acc15_top1_std": 7.42,
+          "dense_match_acc15_top5": 46.34,
+          "dense_match_mean_ang_err_deg": 52.31,
+          "dense_match_band_ang_err_deg": {
+            "all": 52.31,
+            "equator": 50.97,
+            "seam": 63.33,
+            "polar": 54.21
+          }
+        },
+        "180deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.7633,
+              "centered_cos_std": 0.1448,
+              "raw_cos_mean": 0.8611,
+              "centered_margin_mean": 0.3658
+            },
+            "equator": {
+              "centered_cos_mean": 0.7731,
+              "centered_cos_std": 0.1476,
+              "raw_cos_mean": 0.8669,
+              "centered_margin_mean": 0.3952
+            },
+            "seam": {
+              "centered_cos_mean": 0.7714,
+              "centered_cos_std": 0.1555,
+              "raw_cos_mean": 0.8661,
+              "centered_margin_mean": 0.4027
+            },
+            "polar": {
+              "centered_cos_mean": 0.7379,
+              "centered_cos_std": 0.1367,
+              "raw_cos_mean": 0.8465,
+              "centered_margin_mean": 0.3241
+            }
+          },
+          "dense_match_acc15_top1": 13.5,
+          "dense_match_acc15_top1_std": 5.83,
+          "dense_match_acc15_top5": 34.07,
+          "dense_match_mean_ang_err_deg": 63.91,
+          "dense_match_band_ang_err_deg": {
+            "all": 63.91,
+            "equator": 60.85,
+            "seam": 62.5,
+            "polar": 67.11
+          }
+        }
+      },
+      "linear_probe": {
+        "summary": {
+          "upright": {
+            "mAP": 77.58,
+            "mean_acc": 77.5,
+            "indoor_acc": 75.0
+          },
+          "rot_45deg": {
+            "mAP": 78.15,
+            "mean_acc": 78.13,
+            "indoor_acc": 81.25
+          },
+          "rot_90deg": {
+            "mAP": 78.09,
+            "mean_acc": 76.56,
+            "indoor_acc": 76.56
+          }
+        },
+        "per_category": {
+          "indoor": {
+            "upright": {
+              "acc": 75.0,
+              "f1": 76.47,
+              "ap": 89.63
+            },
+            "rot_45deg": {
+              "acc": 81.25,
+              "f1": 82.35,
+              "ap": 86.7
+            },
+            "rot_90deg": {
+              "acc": 76.56,
+              "f1": 78.26,
+              "ap": 85.28
+            }
+          },
+          "outdoor": {
+            "upright": {
+              "acc": 81.25,
+              "f1": 80.65,
+              "ap": 89.41
+            },
+            "rot_45deg": {
+              "acc": 81.25,
+              "f1": 81.25,
+              "ap": 89.06
+            },
+            "rot_90deg": {
+              "acc": 78.12,
+              "f1": 78.12,
+              "ap": 86.88
+            }
+          },
+          "urban": {
+            "upright": {
+              "acc": 73.44,
+              "f1": 81.72,
+              "ap": 92.59
+            },
+            "rot_45deg": {
+              "acc": 73.44,
+              "f1": 81.72,
+              "ap": 91.06
+            },
+            "rot_90deg": {
+              "acc": 70.31,
+              "f1": 79.12,
+              "ap": 91.05
+            }
+          },
+          "nature": {
+            "upright": {
+              "acc": 68.75,
+              "f1": 52.38,
+              "ap": 59.36
+            },
+            "rot_45deg": {
+              "acc": 67.19,
+              "f1": 48.78,
+              "ap": 63.78
+            },
+            "rot_90deg": {
+              "acc": 68.75,
+              "f1": 54.55,
+              "ap": 64.2
+            }
+          },
+          "skies": {
+            "upright": {
+              "acc": 89.06,
+              "f1": 58.82,
+              "ap": 56.9
+            },
+            "rot_45deg": {
+              "acc": 87.5,
+              "f1": 50.0,
+              "ap": 60.14
+            },
+            "rot_90deg": {
+              "acc": 89.06,
+              "f1": 53.33,
+              "ap": 63.05
+            }
+          }
+        }
+      }
+    },
+    "Ext-Trained 360-JEPA-C (PolyHaven 16-step)": {
+      "label": "Ext-Trained 360-JEPA-C (PolyHaven 16-step)",
+      "n_test": 64,
+      "chan_std": 0.2258,
+      "eff_rank": 136.85,
+      "raw_anisotropy_cos": 0.2013,
+      "centered_anisotropy_cos": 0.0008,
+      "angles": {
+        "15deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.88,
+              "centered_cos_std": 0.0159,
+              "raw_cos_mean": 0.904,
+              "centered_margin_mean": 0.6532
+            },
+            "equator": {
+              "centered_cos_mean": 0.8934,
+              "centered_cos_std": 0.0191,
+              "raw_cos_mean": 0.9101,
+              "centered_margin_mean": 0.6767
+            },
+            "seam": {
+              "centered_cos_mean": 0.8211,
+              "centered_cos_std": 0.019,
+              "raw_cos_mean": 0.8608,
+              "centered_margin_mean": 0.6144
+            },
+            "polar": {
+              "centered_cos_mean": 0.8133,
+              "centered_cos_std": 0.0207,
+              "raw_cos_mean": 0.8623,
+              "centered_margin_mean": 0.6037
+            }
+          },
+          "dense_match_acc15_top1": 92.86,
+          "dense_match_acc15_top1_std": 4.16,
+          "dense_match_acc15_top5": 99.65,
+          "dense_match_mean_ang_err_deg": 8.26,
+          "dense_match_band_ang_err_deg": {
+            "all": 8.26,
+            "equator": 7.72,
+            "seam": 10.65,
+            "polar": 9.34
+          }
+        },
+        "45deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.7427,
+              "centered_cos_std": 0.0334,
+              "raw_cos_mean": 0.7955,
+              "centered_margin_mean": 0.4994
+            },
+            "equator": {
+              "centered_cos_mean": 0.783,
+              "centered_cos_std": 0.039,
+              "raw_cos_mean": 0.8208,
+              "centered_margin_mean": 0.5382
+            },
+            "seam": {
+              "centered_cos_mean": 0.6923,
+              "centered_cos_std": 0.0318,
+              "raw_cos_mean": 0.7586,
+              "centered_margin_mean": 0.4683
+            },
+            "polar": {
+              "centered_cos_mean": 0.6141,
+              "centered_cos_std": 0.0317,
+              "raw_cos_mean": 0.711,
+              "centered_margin_mean": 0.41
+            }
+          },
+          "dense_match_acc15_top1": 41.63,
+          "dense_match_acc15_top1_std": 8.45,
+          "dense_match_acc15_top5": 64.28,
+          "dense_match_mean_ang_err_deg": 21.61,
+          "dense_match_band_ang_err_deg": {
+            "all": 21.61,
+            "equator": 17.44,
+            "seam": 28.24,
+            "polar": 27.12
+          }
+        },
+        "90deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.5958,
+              "centered_cos_std": 0.0577,
+              "raw_cos_mean": 0.6739,
+              "centered_margin_mean": 0.3477
+            },
+            "equator": {
+              "centered_cos_mean": 0.6212,
+              "centered_cos_std": 0.0629,
+              "raw_cos_mean": 0.6923,
+              "centered_margin_mean": 0.3684
+            },
+            "seam": {
+              "centered_cos_mean": 0.5694,
+              "centered_cos_std": 0.066,
+              "raw_cos_mean": 0.6502,
+              "centered_margin_mean": 0.3315
+            },
+            "polar": {
+              "centered_cos_mean": 0.492,
+              "centered_cos_std": 0.0537,
+              "raw_cos_mean": 0.6001,
+              "centered_margin_mean": 0.2931
+            }
+          },
+          "dense_match_acc15_top1": 22.24,
+          "dense_match_acc15_top1_std": 8.46,
+          "dense_match_acc15_top5": 42.61,
+          "dense_match_mean_ang_err_deg": 44.83,
+          "dense_match_band_ang_err_deg": {
+            "all": 44.83,
+            "equator": 41.43,
+            "seam": 56.46,
+            "polar": 51.06
+          }
+        },
+        "180deg": {
+          "bands": {
+            "all": {
+              "centered_cos_mean": 0.4578,
+              "centered_cos_std": 0.0788,
+              "raw_cos_mean": 0.5583,
+              "centered_margin_mean": 0.2281
+            },
+            "equator": {
+              "centered_cos_mean": 0.4668,
+              "centered_cos_std": 0.081,
+              "raw_cos_mean": 0.5672,
+              "centered_margin_mean": 0.2296
+            },
+            "seam": {
+              "centered_cos_mean": 0.4312,
+              "centered_cos_std": 0.1143,
+              "raw_cos_mean": 0.5297,
+              "centered_margin_mean": 0.2123
+            },
+            "polar": {
+              "centered_cos_mean": 0.3726,
+              "centered_cos_std": 0.0795,
+              "raw_cos_mean": 0.4863,
+              "centered_margin_mean": 0.1819
+            }
+          },
+          "dense_match_acc15_top1": 9.16,
+          "dense_match_acc15_top1_std": 5.66,
+          "dense_match_acc15_top5": 23.11,
+          "dense_match_mean_ang_err_deg": 79.08,
+          "dense_match_band_ang_err_deg": {
+            "all": 79.08,
+            "equator": 78.11,
+            "seam": 85.05,
+            "polar": 82.03
+          }
+        }
+      },
+      "linear_probe": {
+        "summary": {
+          "upright": {
+            "mAP": 99.06,
+            "mean_acc": 96.25,
+            "indoor_acc": 95.31
+          },
+          "rot_45deg": {
+            "mAP": 98.85,
+            "mean_acc": 96.88,
+            "indoor_acc": 95.31
+          },
+          "rot_90deg": {
+            "mAP": 98.24,
+            "mean_acc": 95.94,
+            "indoor_acc": 95.31
+          }
+        },
+        "per_category": {
+          "indoor": {
+            "upright": {
+              "acc": 95.31,
+              "f1": 95.52,
+              "ap": 99.56
+            },
+            "rot_45deg": {
+              "acc": 95.31,
+              "f1": 95.52,
+              "ap": 99.75
+            },
+            "rot_90deg": {
+              "acc": 95.31,
+              "f1": 95.52,
+              "ap": 99.67
+            }
+          },
+          "outdoor": {
+            "upright": {
+              "acc": 98.44,
+              "f1": 98.41,
+              "ap": 100.0
+            },
+            "rot_45deg": {
+              "acc": 100.0,
+              "f1": 100.0,
+              "ap": 100.0
+            },
+            "rot_90deg": {
+              "acc": 98.44,
+              "f1": 98.41,
+              "ap": 100.0
+            }
+          },
+          "urban": {
+            "upright": {
+              "acc": 95.31,
+              "f1": 96.7,
+              "ap": 99.69
+            },
+            "rot_45deg": {
+              "acc": 96.88,
+              "f1": 97.78,
+              "ap": 99.69
+            },
+            "rot_90deg": {
+              "acc": 95.31,
+              "f1": 96.7,
+              "ap": 99.64
+            }
+          },
+          "nature": {
+            "upright": {
+              "acc": 93.75,
+              "f1": 90.91,
+              "ap": 96.03
+            },
+            "rot_45deg": {
+              "acc": 93.75,
+              "f1": 90.91,
+              "ap": 95.93
+            },
+            "rot_90deg": {
+              "acc": 93.75,
+              "f1": 90.91,
+              "ap": 95.62
+            }
+          },
+          "skies": {
+            "upright": {
+              "acc": 98.44,
+              "f1": 94.74,
+              "ap": 100.0
+            },
+            "rot_45deg": {
+              "acc": 98.44,
+              "f1": 94.74,
+              "ap": 98.89
+            },
+            "rot_90deg": {
+              "acc": 96.88,
+              "f1": 90.0,
+              "ap": 96.27
+            }
+          }
+        }
+      }
+    }
+  },
+  "pure_inference_benchmark": {
+    "fp32_bs1": {
+      "ms_per_image": 52.68,
+      "images_per_sec": 19.0,
+      "ms_per_batch": 52.68
+    },
+    "fp32_bs8": {
+      "ms_per_image": 48.61,
+      "images_per_sec": 20.6,
+      "ms_per_batch": 388.89
+    },
+    "fp32_bs16": {
+      "ms_per_image": 50.4,
+      "images_per_sec": 19.8,
+      "ms_per_batch": 806.37
+    },
+    "bf16_bs1": {
+      "ms_per_image": 24.4,
+      "images_per_sec": 41.0,
+      "ms_per_batch": 24.4
+    },
+    "bf16_bs8": {
+      "ms_per_image": 14.72,
+      "images_per_sec": 67.9,
+      "ms_per_batch": 117.78
+    },
+    "bf16_bs16": {
+      "ms_per_image": 16.23,
+      "images_per_sec": 61.6,
+      "ms_per_batch": 259.68
+    }
+  },
+  "pure_training_throughput": {
+    "360-JEPA-C (continuous_l1)": {
+      "microbatch_size": 4,
+      "encoder_lr": 2e-05,
+      "predictor_lr": 0.0001,
+      "predictor_init": "official Meta vjepa2_1_vitl_dist_vitG_384.pt",
+      "batch_rotation": "distinct rotating batches across 16 real external images",
+      "samples_per_sec": 9.11,
+      "ms_per_microbatch4": 439.0,
+      "peak_vram_mib": 8589.1
+    },
+    "360-JEPA-P (patch_ce, 8192 proto)": {
+      "microbatch_size": 4,
+      "encoder_lr": 2e-05,
+      "predictor_lr": 0.0001,
+      "predictor_init": "official Meta vjepa2_1_vitl_dist_vitG_384.pt",
+      "batch_rotation": "distinct rotating batches across 16 real external images",
+      "samples_per_sec": 8.6,
+      "ms_per_microbatch4": 464.9,
+      "peak_vram_mib": 9277.4
+    }
+  },
+  "official_train_py_runs": {
+    "ext_dino_c_16steps": [
+      {
+        "step": 1,
+        "seconds": 4.7787146449999796,
+        "from_step": 0,
+        "loss": 1.1400238275527954,
+        "grad": 0.2798677682876587,
+        "gpus": 1,
+        "peak_allocated_mib": 7216.48583984375
+      },
+      {
+        "step": 16,
+        "seconds": 45.640891410999984,
+        "from_step": 0,
+        "loss": 1.03220796585083,
+        "grad": 0.10380247235298157,
+        "gpus": 1,
+        "peak_allocated_mib": 8536.0595703125
+      }
+    ],
+    "ext_dino_p_smoke_4steps": [
+      {
+        "step": 1,
+        "seconds": 4.770892853999953,
+        "from_step": 0,
+        "loss": 13.583297729492188,
+        "grad": 1.016005277633667,
+        "gpus": 1,
+        "peak_allocated_mib": 7596.83349609375
+      },
+      {
+        "step": 4,
+        "seconds": 13.491405506999968,
+        "from_step": 0,
+        "loss": 13.527329444885254,
+        "grad": 0.22811342775821686,
+        "gpus": 1,
+        "peak_allocated_mib": 9281.6533203125
+      }
+    ]
+  }
+}

@@ -1,0 +1,4 @@
+model,n_attrs,train_0deg_mAP,test_0deg_mAP,test_45deg_mAP,test_90deg_mAP,drop_0_to_45,drop_0_to_90
+Original DINOv3-L,4,99.99,82.09,82.2,80.26,0.11,-1.83
+360-JEPA-C,4,99.61,84.7,84.06,84.6,-0.64,-0.1
+360-JEPA-P,4,99.73,83.68,82.99,83.04,-0.68,-0.64

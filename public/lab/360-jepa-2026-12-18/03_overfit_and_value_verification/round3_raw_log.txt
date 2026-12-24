@@ -1,0 +1,136 @@
+[colab] Uploaded 'C:\Users\TANG\.gemini\antigravity\brain\129ed00b-6352-42e8-8d9d-43c63492538b\scratch\run_verify_round3.sh' to '/content/run_verify_round3.sh'
+[colab] Uploaded 'C:\Users\TANG\.gemini\antigravity\brain\129ed00b-6352-42e8-8d9d-43c63492538b\scratch\verify_overfit_and_value.py' to '/content/verify_overfit_and_value.py'
+=== 0. GPU & SYSTEM ===
+name, memory.total [MiB], compute_cap
+NVIDIA L4, 23034 MiB, 8.9
+PyTorch: 2.14.1+cu130 CUDA: 13.0 BF16: True
+=== 1. CLONE REPOS ===
+Cloning into '/content/360-JEPA'...
+Cloning into '/content/360-JEPA/external/vjepa2'...
+Note: switching to '204698b45b3712590f06245fbfba32d3be539812'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 204698b Fix figure (#143)
+=== 2. INSTALL DEPENDENCIES (transformers==4.57.0) ===
+WARNING: The candidate selected for download or install is a yanked version: 'transformers' candidate (version 4.57.0 at https://files.pythonhosted.org/packages/e5/2b/4d2708ac1ff5cd708b6548f4c5812d0ae40d1c28591c4c1c762b6dbdef2d/transformers-4.57.0-py3-none-any.whl (from https://pypi.org/simple/transformers/) (requires-python:>=3.9.0))
+Reason for being yanked: Error in the setup causing installation issues
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+diffusers 0.43.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.33.1 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+=== 3. RESTORE SAME 3 NON-GATED WEIGHTS + META V-JEPA 2.1 PREDICTOR ===
+Downloaded 360-jepa-c-dinov3-l.pth in 4.5s
+Downloaded 360-jepa-p-dinov3-l.pth in 3.3s
+
+Fetching 3 files:   0%|          | 0/3 [00:00<?, ?it/s]
+Fetching 3 files:  33%|███▎      | 1/3 [00:00<00:00,  3.52it/s]
+Fetching 3 files:  67%|██████▋   | 2/3 [00:03<00:01,  1.80s/it]
+Fetching 3 files: 100%|██████████| 3/3 [00:03<00:00,  1.05s/it]
+Downloaded Original DINOv3-L in 3.4s
+total 7.1G
+-rw-r--r-- 1 root root 1.2G Dec 18 12:48 360-jepa-c-dinov3-l.pth
+-rw-r--r-- 1 root root 1.2G Dec 18 12:48 360-jepa-p-dinov3-l.pth
+drwxr-xr-x 3 root root 4.0K Dec 18 12:48 dinov3-vitl16-pretrain-lvd1689m
+-rw-r--r-- 1 root root 4.8G Dec 18 12:48 vjepa2_1_vitl_dist_vitG_384.pt
+=== 4. RUN FULL ROUND-3 OVERFIT & VALUE VERIFICATION ===
+  Restored 32/128 panoramas (5.9s)
+  Restored 64/128 panoramas (11.7s)
+  Restored 96/128 panoramas (15.7s)
+  Restored 128/128 panoramas (20.0s)
+
+=== 1.1 MIRROR BASELINE KEY ALIGNMENT & LAYER DISPLACEMENT ===
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797598161.996978    1082 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797598162.066189    1082 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797598165.112522    1082 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797598165.113087    1082 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[360-JEPA-C] keys=415/415, missing=0, unexpected=0, shape_mismatch=0, max/median=1.226x
+  Top-5 layers: [('layer.12', '2.1087%'), ('layer.10', '2.0855%'), ('layer.9', '2.0616%'), ('layer.8', '2.0481%'), ('layer.11', '2.043%')]
+  Top-5 tensors: [('body.layer.8.attention.q_proj.bias', '6752658635377.884%'), ('body.layer.6.attention.q_proj.bias', '6691828370094.299%'), ('body.layer.3.attention.q_proj.bias', '6563661992549.896%'), ('body.layer.23.attention.q_proj.bias', '6298265606164.933%'), ('body.layer.9.attention.q_proj.bias', '6211859360337.258%')]
+[360-JEPA-P] keys=415/415, missing=0, unexpected=0, shape_mismatch=0, max/median=1.158x
+  Top-5 layers: [('layer.12', '2.0499%'), ('layer.10', '2.0388%'), ('layer.9', '2.0156%'), ('layer.8', '2.0031%'), ('layer.11', '1.9963%')]
+  Top-5 tensors: [('body.layer.3.attention.q_proj.bias', '6495749950408.936%'), ('body.layer.6.attention.q_proj.bias', '6417863070964.813%'), ('body.layer.8.attention.q_proj.bias', '6320255994796.753%'), ('body.layer.9.attention.q_proj.bias', '5871839076280.594%'), ('body.layer.23.attention.q_proj.bias', '5786622315645.218%')]
+
+=== 1.2 DATA HYGIENE & CROSS-SPLIT LEAKAGE CHECK ===
+Exposure/sRGB stats: {"n_total": 128, "source_pipeline": "Poly Haven official Tonemapped JPG (uniformly pre-tonemapped 8-bit sRGB; NOT raw linear HDR/EXR)", "orig_modes": ["RGB"], "icc_profile_count": 70, "luma_mean_avg_std": [118.06, 18.34], "luma_contrast_avg_std": [51.23, 13.05], "overexposed_pct_mean_max": [3.0, 27.79], "underexposed_pct_mean_max": [1.78, 72.29]}
+Top-5 most similar Train-vs-Test pairs:
+  {'train_id': 'qwantani_morning_puresky', 'test_id': 'qwantani_mid_morning_puresky', 'dinov3_cos': 0.9835, 'rgb_hist_cos': 0.9779, 'same_prefix': True, 'train_indoor': False, 'test_indoor': False}
+  {'train_id': 'white_studio_04', 'test_id': 'white_studio_03', 'dinov3_cos': 0.9792, 'rgb_hist_cos': 0.7068, 'same_prefix': True, 'train_indoor': True, 'test_indoor': True}
+  {'train_id': 'studio_small_03', 'test_id': 'studio_small_04', 'dinov3_cos': 0.9583, 'rgb_hist_cos': 0.7808, 'same_prefix': True, 'train_indoor': True, 'test_indoor': True}
+  {'train_id': 'wooden_studio_07', 'test_id': 'wooden_studio_11', 'dinov3_cos': 0.9581, 'rgb_hist_cos': 0.613, 'same_prefix': True, 'train_indoor': True, 'test_indoor': True}
+  {'train_id': 'white_studio_04', 'test_id': 'studio_kontrast_04', 'dinov3_cos': 0.9561, 'rgb_hist_cos': 0.8965, 'same_prefix': False, 'train_indoor': True, 'test_indoor': True}
+Same-prefix pairs found: 20 -> [{'train_id': 'qwantani_morning_puresky', 'test_id': 'qwantani_mid_morning_puresky', 'dinov3_cos': 0.9835, 'rgb_hist_cos': 0.9779, 'same_prefix': True, 'train_indoor': False, 'test_indoor': False}, {'train_id': 'white_studio_04', 'test_id': 'white_studio_03', 'dinov3_cos': 0.9792, 'rgb_hist_cos': 0.7068, 'same_prefix': True, 'train_indoor': True, 'test_indoor': True}, {'train_id': 'studio_small_03', 'test_id': 'studio_small_04', 'dinov3_cos': 0.9583, 'rgb_hist_cos': 0.7808, 'same_prefix': True, 'train_indoor': True, 'test_indoor': True}, {'train_id': 'wooden_studio_07', 'test_id': 'wooden_studio_11', 'dinov3_cos': 0.9581, 'rgb_hist_cos': 0.613, 'same_prefix': True, 'train_indoor': True, 'test_indoor': True}, {'train_id': 'satara_night_no_lamps', 'test_id': 'satara_night', 'dinov3_cos': 0.9352, 'rgb_hist_cos': 0.9966, 'same_prefix': True, 'train_indoor': False, 'test_indoor': False}]
+
+=== 1.3 EXT-TRAINED OVERFIT CURVES (-C step 0/4/8/16, -P step 0/1/2/4) ===
+/usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/usr/lib/python3.13/contextlib.py:109: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+  [Branch-C step= 0] loss(tr=1.1440, te=1.1448) | cos90(tr=0.5868, te=0.5792) | top1@15(tr=22.7%, te=20.9%)
+  [Branch-C step= 4] loss(tr=1.1030, te=1.1050) | cos90(tr=0.5601, te=0.5526) | top1@15(tr=21.6%, te=19.7%)
+  [Branch-C step= 8] loss(tr=1.0733, te=1.0770) | cos90(tr=0.5450, te=0.5375) | top1@15(tr=21.1%, te=19.2%)
+  [Branch-C step=16] loss(tr=1.0329, te=1.0382) | cos90(tr=0.5699, te=0.5605) | top1@15(tr=21.6%, te=19.3%)
+  [Branch-P step= 0] loss(tr=13.5635, te=13.5645) | cos90(tr=0.5868, te=0.5792) | top1@15(tr=22.7%, te=20.9%)
+  [Branch-P step= 1] loss(tr=13.5066, te=13.5105) | cos90(tr=0.5800, te=0.5719) | top1@15(tr=22.3%, te=20.6%)
+  [Branch-P step= 2] loss(tr=13.5046, te=13.5093) | cos90(tr=0.5702, te=0.5623) | top1@15(tr=21.9%, te=20.1%)
+  [Branch-P step= 4] loss(tr=13.5206, te=13.5256) | cos90(tr=0.5562, te=0.5484) | top1@15(tr=21.2%, te=19.4%)
+
+=== SECTION 2: 4 CORE VERIFICATION TESTS (Orig DINOv3-L vs 360-JEPA-C vs 360-JEPA-P) ===
+Built 128 standard 90° FOV perspective planar crops (256x256)
+Held-out 64 test split: indoor=34, outdoor=30
+
+>>> Running all 4 core tests for [Original DINOv3-L] ...
+  [2.1 Planar] {'model': 'Original DINOv3-L', 'planar_128_centered_cos_mean': 0.8629, 'planar_128_centered_cos_std': 0.0325, 'planar_128_margin_mean': 0.4943, 'planar_128_margin_std': 0.0829, 'planar_128_top1_pct': 81.49, 'planar_128_top1_std': 6.5, 'planar_128_top5_pct': 98.21, 'upright0_self_margin_mean': 0.7734, 'upright_5deg_margin_mean': 0.6842, 'upright_5deg_top1_pct': 95.49, 'upright_5deg_top5_pct': 99.74}
+  [2.3A Cross-Image 32K Retrieval] {'model': 'Original DINOv3-L', 'same_img_pos_raw_cos': 0.5892, 'same_img_pos_cen_cos': 0.5072, 'same_img_neg_raw_cos': 0.3204, 'same_img_neg_cen_cos': 0.1797, 'cross_img_neg_raw_cos': 0.1661, 'cross_img_neg_cen_cos': -0.0033, 'cross_gallery_32k_img_id_top1_pct': 80.5, 'cross_gallery_32k_exact_top1_pct': 19.49, 'cross_gallery_32k_exact_top5_pct': 38.14}
+  [2.3B Patch-Level Cross-Rot Probe] {'model': 'Original DINOv3-L', 'n_attrs': 4, 'train_0deg_mAP': 99.99, 'test_0deg_mAP': 82.09, 'test_45deg_mAP': 82.2, 'test_90deg_mAP': 80.26, 'drop_0_to_45': 0.11, 'drop_0_to_90': -1.83}
+  [2.3C Patch |lat| Regression] {'model': 'Original DINOv3-L', 'ridge_alpha': 31.622776601683793, 'train_0deg_MAE': 2.11, 'train_0deg_RMSE': 2.75, 'train_0deg_R2': 0.9887, 'test_0deg_MAE': 3.76, 'test_0deg_RMSE': 5.03, 'test_0deg_R2': 0.9619, 'test_45deg_MAE': 15.32, 'test_45deg_RMSE': 18.05, 'test_45deg_R2': 0.3366, 'test_90deg_MAE': 26.69, 'test_90deg_RMSE': 31.86, 'test_90deg_R2': -1.5069}
+
+>>> Running all 4 core tests for [360-JEPA-C] ...
+  [2.1 Planar] {'model': '360-JEPA-C', 'planar_128_centered_cos_mean': 0.9173, 'planar_128_centered_cos_std': 0.0234, 'planar_128_margin_mean': 0.6432, 'planar_128_margin_std': 0.0766, 'planar_128_top1_pct': 91.49, 'planar_128_top1_std': 3.82, 'planar_128_top5_pct': 99.41, 'upright0_self_margin_mean': 0.8306, 'upright_5deg_margin_mean': 0.802, 'upright_5deg_top1_pct': 99.07, 'upright_5deg_top5_pct': 99.99}
+  [2.3A Cross-Image 32K Retrieval] {'model': '360-JEPA-C', 'same_img_pos_raw_cos': 0.851, 'same_img_pos_cen_cos': 0.7627, 'same_img_neg_raw_cos': 0.4587, 'same_img_neg_cen_cos': 0.1392, 'cross_img_neg_raw_cos': 0.3692, 'cross_img_neg_cen_cos': -0.0025, 'cross_gallery_32k_img_id_top1_pct': 90.57, 'cross_gallery_32k_exact_top1_pct': 53.79, 'cross_gallery_32k_exact_top5_pct': 73.93}
+  [2.3B Patch-Level Cross-Rot Probe] {'model': '360-JEPA-C', 'n_attrs': 4, 'train_0deg_mAP': 99.61, 'test_0deg_mAP': 84.7, 'test_45deg_mAP': 84.06, 'test_90deg_mAP': 84.6, 'drop_0_to_45': -0.64, 'drop_0_to_90': -0.1}
+  [2.3C Patch |lat| Regression] {'model': '360-JEPA-C', 'ridge_alpha': 31.622776601683793, 'train_0deg_MAE': 1.43, 'train_0deg_RMSE': 1.87, 'train_0deg_R2': 0.9947, 'test_0deg_MAE': 2.37, 'test_0deg_RMSE': 3.19, 'test_0deg_R2': 0.9847, 'test_45deg_MAE': 12.14, 'test_45deg_RMSE': 14.77, 'test_45deg_R2': 0.556, 'test_90deg_MAE': 21.07, 'test_90deg_RMSE': 25.63, 'test_90deg_R2': -0.6218}
+
+>>> Running all 4 core tests for [360-JEPA-P] ...
+  [2.1 Planar] {'model': '360-JEPA-P', 'planar_128_centered_cos_mean': 0.9005, 'planar_128_centered_cos_std': 0.023, 'planar_128_margin_mean': 0.6198, 'planar_128_margin_std': 0.0725, 'planar_128_top1_pct': 90.45, 'planar_128_top1_std': 3.83, 'planar_128_top5_pct': 99.32, 'upright0_self_margin_mean': 0.8134, 'upright_5deg_margin_mean': 0.7702, 'upright_5deg_top1_pct': 98.69, 'upright_5deg_top5_pct': 99.98}
+  [2.3A Cross-Image 32K Retrieval] {'model': '360-JEPA-P', 'same_img_pos_raw_cos': 0.7908, 'same_img_pos_cen_cos': 0.7187, 'same_img_neg_raw_cos': 0.3727, 'same_img_neg_cen_cos': 0.1556, 'cross_img_neg_raw_cos': 0.254, 'cross_img_neg_cen_cos': -0.0031, 'cross_gallery_32k_img_id_top1_pct': 91.24, 'cross_gallery_32k_exact_top1_pct': 46.86, 'cross_gallery_32k_exact_top5_pct': 69.0}
+  [2.3B Patch-Level Cross-Rot Probe] {'model': '360-JEPA-P', 'n_attrs': 4, 'train_0deg_mAP': 99.73, 'test_0deg_mAP': 83.68, 'test_45deg_mAP': 82.99, 'test_90deg_mAP': 83.04, 'drop_0_to_45': -0.68, 'drop_0_to_90': -0.64}
+  [2.3C Patch |lat| Regression] {'model': '360-JEPA-P', 'ridge_alpha': 31.622776601683793, 'train_0deg_MAE': 1.63, 'train_0deg_RMSE': 2.12, 'train_0deg_R2': 0.9932, 'test_0deg_MAE': 2.81, 'test_0deg_RMSE': 3.74, 'test_0deg_R2': 0.979, 'test_45deg_MAE': 13.37, 'test_45deg_RMSE': 16.18, 'test_45deg_R2': 0.4671, 'test_90deg_MAE': 23.81, 'test_90deg_RMSE': 28.78, 'test_90deg_R2': -1.0445}
+
+ALL ROUND-3 CHECKS & REPORT COMPLETE!
+=== 5. OUTPUT FILES & ZIP PACKAGE ===
+total 692K
+-rw-r--r-- 1 root root  11K Dec 18 12:53 360-JEPA_补充核验报告.md
+-rw-r--r-- 1 root root 1.8K Dec 18 12:49 check_1_1_layer_displacement.csv
+-rw-r--r-- 1 root root 1.4K Dec 18 12:49 check_1_2_top20_cross_split_pairs.csv
+-rw-r--r-- 1 root root  636 Dec 18 12:51 check_1_3_overfit_curves.csv
+-rw-r--r-- 1 root root 253K Dec 18 12:51 check_1_3_overfit_curves.png
+-rw-r--r-- 1 root root 291K Dec 18 12:53 round3_core_verification_charts.png
+-rw-r--r-- 1 root root  19K Dec 18 12:53 round3_full_summary.json
+-rw-r--r-- 1 root root 3.1K Dec 18 12:53 run_verify_round3.sh
+-rw-r--r-- 1 root root  517 Dec 18 12:53 test_2_1_planar_antiforgetting.csv
+-rw-r--r-- 1 root root 6.2K Dec 18 12:53 test_2_2_indoor_vs_outdoor.csv
+-rw-r--r-- 1 root root  457 Dec 18 12:53 test_2_3a_cross_image_retrieval.csv
+-rw-r--r-- 1 root root  252 Dec 18 12:53 test_2_3b_patch_linear_probe.csv
+-rw-r--r-- 1 root root  513 Dec 18 12:53 test_2_3c_patch_lat_regression.csv
+-rw-r--r-- 1 root root  69K Dec 18 12:53 verify_overfit_and_value.py
+Packed /content/round3_deliverables.zip successfully!
+ROUND 3 COMPLETE!
+
+[EXIT_CODE]=0

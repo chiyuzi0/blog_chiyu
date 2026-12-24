@@ -1,0 +1,4 @@
+model,planar_128_centered_cos_mean,planar_128_centered_cos_std,planar_128_margin_mean,planar_128_margin_std,planar_128_top1_pct,planar_128_top1_std,planar_128_top5_pct,upright0_self_margin_mean,upright_5deg_margin_mean,upright_5deg_top1_pct,upright_5deg_top5_pct
+Original DINOv3-L,0.8629,0.0325,0.4943,0.0829,81.49,6.5,98.21,0.7734,0.6842,95.49,99.74
+360-JEPA-C,0.9173,0.0234,0.6432,0.0766,91.49,3.82,99.41,0.8306,0.802,99.07,99.99
+360-JEPA-P,0.9005,0.023,0.6198,0.0725,90.45,3.83,99.32,0.8134,0.7702,98.69,99.98

@@ -1,0 +1,128 @@
+﻿================ PHASE 1: SETUP, WEIGHTS DOWNLOAD & UNIT TESTS (task-147) ================
+=== 1. GPU & ENVIRONMENT ===
+name, memory.total [MiB], compute_cap
+NVIDIA L4, 23034 MiB, 8.9
+PyTorch: 2.14.1+cu130 CUDA: 13.0 BF16 supported: True
+=== 2. CLONE REPOS ===
+Cloning into '/content/360-JEPA'...
+Cloning into '/content/360-JEPA/external/vjepa2'...
+Note: switching to '204698b45b3712590f06245fbfba32d3be539812'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
+HEAD is now at 204698b Fix figure (#143)
+=== 3. INSTALL DEPENDENCIES ===
+transformers 5.24.1
+timm 1.0.32
+einops 0.8.2
+huggingface_hub 1.33.0
+scipy 1.16.3
+yaml 6.0.5
+DINOv3ViTModel already available!
+=== 4. DOWNLOAD OFFICIAL WEIGHTS (Sofilyzia/360-JEPA) ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Downloaded 360-jepa-c-dinov3-l.pth -> /content/360-JEPA/weights/360-jepa-c-dinov3-l.pth (1.21 GB) in 16.1s
+Downloaded 360-jepa-p-dinov3-l.pth -> /content/360-JEPA/weights/360-jepa-p-dinov3-l.pth (1.21 GB) in 8.6s
+=== 5. OFFICIAL UNIT TESTS ===
+....
+----------------------------------------------------------------------
+Ran 4 tests in 1.307s
+
+OK
+{'Holo360D': 35437, 'sun360': 24632, 'structured3d': 18000, 'matterport3d': 6931}
+=== 6. RUN FULL AUDIT & GPU EXPERIMENTS ===
+
+============================================================
+PART A: OFFICIAL CHECKPOINT INSPECTION (Sofilyzia/360-JEPA)
+============================================================
+[360-JEPA-C] file=360-jepa-c-dinov3-l.pth, keys=415, params=303.13M, dtypes=['torch.float32'], non_finite=0
+  sample keys: ['body.embeddings.cls_token', 'body.embeddings.mask_token', 'body.embeddings.register_tokens', 'body.embeddings.patch_embeddings.weight', 'body.embeddings.patch_embeddings.bias', 'body.layer.0.norm1.weight', '...', 'body.layer.23.layer_scale2.lambda1', 'body.norm.weight', 'body.norm.bias']
+[360-JEPA-P] file=360-jepa-p-dinov3-l.pth, keys=415, params=303.13M, dtypes=['torch.float32'], non_finite=0
+  sample keys: ['body.embeddings.cls_token', 'body.embeddings.mask_token', 'body.embeddings.register_tokens', 'body.embeddings.patch_embeddings.weight', 'body.embeddings.patch_embeddings.bias', 'body.layer.0.norm1.weight', '...', 'body.layer.23.layer_scale2.lambda1', 'body.norm.weight', 'body.norm.bias']
+[Diff C vs P] total_l2=19.3699, mean_rel_l2=0.068743, max_rel_l2=1.308662
+
+============================================================
+PART B: OFFICIAL extract.py END-TO-END INFERENCE
+============================================================
+Sample image: docs/assets/explorer-dit360/000/rgb.webp, size=(1024, 512), ratio=2.00
+Traceback (most recent call last):
+  File "/content/audit_360_jepa.py", line 288, in <module>
+    test_official_extract()
+    ~~~~~~~~~~~~~~~~~~~~~^^
+  File "/content/audit_360_jepa.py", line 85, in test_official_extract
+    res = subprocess.run(cmd, capture_output=True, text=True, check=True)
+  File "/usr/lib/python3.13/subprocess.py", line 578, in run
+    raise CalledProcessError(retcode, process.args,
+                             output=stdout, stderr=stderr)
+subprocess.CalledProcessError: Command '['/usr/bin/python3', '/content/360-JEPA/extract.py', '--config', '/content/360-JEPA/configs/dino_c.yaml', '--checkpoint', '/content/360-JEPA/weights/360-jepa-c-dinov3-l.pth', '--image', '/content/360-JEPA/docs/assets/explorer-dit360/000/rgb.webp', '--output', '/content/360-JEPA/outputs/feat_c.pt']' returned non-zero exit status 1.
+
+[EXIT_CODE]=1
+
+
+================ PHASE 2: FULL GPU AUDIT WITH transformers==4.57.0 (task-155) ================
+>>> Installing transformers==4.57.0 per requirements.txt ...
+WARNING: The candidate selected for download or install is a yanked version: 'transformers' candidate (version 4.57.0 at https://files.pythonhosted.org/packages/e5/2b/4d2708ac1ff5cd708b6548f4c5812d0ae40d1c28591c4c1c762b6dbdef2d/transformers-4.57.0-py3-none-any.whl (from https://pypi.org/simple/transformers/) (requires-python:>=3.9.0))
+Reason for being yanked: Error in the setup causing installation issues
+ERROR: pip's dependency resolver does not currently take into account all the packages that are installed. This behaviour is the source of the following dependency conflicts.
+diffusers 0.43.0 requires huggingface-hub<3.0,>=1.32.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio 6.33.1 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+gradio-client 2.7.2 requires huggingface-hub<3.0,>=1.16.0, but you have huggingface-hub 0.36.2 which is incompatible.
+>>> Running audit_360_jepa.py ...
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797596200.075177    1744 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797596200.134322    1744 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F AVX512_VNNI FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1797596203.355012    1744 port.cc:153] oneDNN custom operations are on. You may see slightly different numerical results due to floating-point round-off errors from different computation orders. To turn them off, set the environment variable `TF_ENABLE_ONEDNN_OPTS=0`.
+I0000 00:00:1797596203.355587    1744 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+/usr/local/lib/python3.13/dist-packages/timm/models/layers/__init__.py:49: FutureWarning: Importing from timm.models.layers is deprecated, please import via timm.layers
+  warnings.warn(f"Importing from {__name__} is deprecated, please import via timm.layers", FutureWarning)
+/usr/lib/python3.13/contextlib.py:109: FutureWarning: `torch.backends.cuda.sdp_kernel()` is deprecated. In the future, this context manager will be removed. Please see `torch.nn.attention.sdpa_kernel()` for the new context manager, with updated signature.
+  self.gen = func(*args, **kwds)
+
+============================================================
+PART A: OFFICIAL CHECKPOINT INSPECTION (Sofilyzia/360-JEPA)
+============================================================
+[360-JEPA-C] file=360-jepa-c-dinov3-l.pth, keys=415, params=303.13M, dtypes=['torch.float32'], non_finite=0
+  sample keys: ['body.embeddings.cls_token', 'body.embeddings.mask_token', 'body.embeddings.register_tokens', 'body.embeddings.patch_embeddings.weight', 'body.embeddings.patch_embeddings.bias', 'body.layer.0.norm1.weight', '...', 'body.layer.23.layer_scale2.lambda1', 'body.norm.weight', 'body.norm.bias']
+[360-JEPA-P] file=360-jepa-p-dinov3-l.pth, keys=415, params=303.13M, dtypes=['torch.float32'], non_finite=0
+  sample keys: ['body.embeddings.cls_token', 'body.embeddings.mask_token', 'body.embeddings.register_tokens', 'body.embeddings.patch_embeddings.weight', 'body.embeddings.patch_embeddings.bias', 'body.layer.0.norm1.weight', '...', 'body.layer.23.layer_scale2.lambda1', 'body.norm.weight', 'body.norm.bias']
+[Diff C vs P] total_l2=19.3699, mean_rel_l2=0.068743, max_rel_l2=1.308662
+
+============================================================
+PART B: OFFICIAL extract.py END-TO-END INFERENCE
+============================================================
+Sample image: docs/assets/explorer-dit360/000/rgb.webp, size=(1024, 512), ratio=2.00
+extract.py (weights/360-jepa-c-dinov3-l.pth): /content/360-JEPA/outputs/feat_c.pt (16, 32, 1024) in 19.91s | mean=-0.0007, std=0.5154, min=-4.152, max=5.309
+extract.py (weights/360-jepa-p-dinov3-l.pth): /content/360-JEPA/outputs/feat_p.pt (16, 32, 1024) in 17.95s | mean=0.0000, std=0.5304, min=-4.634, max=5.420
+
+============================================================
+PART C: 360-DEGREE ROTATION ALIGNMENT & ANTI-COLLAPSE AUDIT
+============================================================
+[Random-Init DINOv3-L  ] aligned_cos=0.7989 | unaligned_cos=0.5299 | shuffled_cos=0.5339 | margin(aligned-shuffled)=0.2649 | chan_std=0.6914 | eff_rank=24.3/1024
+[360-JEPA-C (DINOv3-L) ] aligned_cos=0.9086 | unaligned_cos=0.5695 | shuffled_cos=0.4655 | margin(aligned-shuffled)=0.4431 | chan_std=0.3707 | eff_rank=45.9/1024
+[360-JEPA-P (DINOv3-L) ] aligned_cos=0.8649 | unaligned_cos=0.4895 | shuffled_cos=0.3664 | margin(aligned-shuffled)=0.4985 | chan_std=0.4115 | eff_rank=53.1/1024
+
+============================================================
+PART D: REAL JEPA TRAINING LOOP VERIFICATION (V-JEPA 2.1 PREDICTOR + EMA + BF16)
+============================================================
+Student params: 303.13M | V-JEPA 2.1 Predictor params: 22.48M
+Step 1: loss=1.2079 (masked=0.8086, visible=0.7987) | grad_norm=19.0609 | student_vis_shape=(4, 256, 1024) | pred_shapes=((4, 256, 1024), (4, 256, 1024)) | teacher_has_grad=False
+Step 2: loss=1.1330 (masked=0.7512, visible=0.7636) | grad_norm=6.4179 | student_vis_shape=(4, 256, 1024) | pred_shapes=((4, 256, 1024), (4, 256, 1024)) | teacher_has_grad=False
+Step 3: loss=1.0761 (masked=0.7082, visible=0.7359) | grad_norm=2.0960 | student_vis_shape=(4, 256, 1024) | pred_shapes=((4, 256, 1024), (4, 256, 1024)) | teacher_has_grad=False
+After 3 steps: student_delta=1.174571e-03, teacher_ema_delta=1.021522e-05, peak_vram=7417.7 MiB
+ALL JEPA TRAINING INVARIANTS VERIFIED SUCCESSFULLY!
+

@@ -1,0 +1,4 @@
+model,same_img_pos_raw_cos,same_img_pos_cen_cos,same_img_neg_raw_cos,same_img_neg_cen_cos,cross_img_neg_raw_cos,cross_img_neg_cen_cos,cross_gallery_32k_img_id_top1_pct,cross_gallery_32k_exact_top1_pct,cross_gallery_32k_exact_top5_pct
+Original DINOv3-L,0.5892,0.5072,0.3204,0.1797,0.1661,-0.0033,80.5,19.49,38.14
+360-JEPA-C,0.851,0.7627,0.4587,0.1392,0.3692,-0.0025,90.57,53.79,73.93
+360-JEPA-P,0.7908,0.7187,0.3727,0.1556,0.254,-0.0031,91.24,46.86,69.0
