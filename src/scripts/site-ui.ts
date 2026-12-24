@@ -5,6 +5,7 @@
 // 4. 首页四栏目卡片纸面微倾
 // 5. 友链小木牌阻尼钟摆晃动
 // 6. 大橘猫轻戳弹跳与小气泡彩蛋
+// 7. 全站正文数据表格自适应包裹与横向滚动提示
 
 function prefersReducedMotion(): boolean {
   return window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -197,9 +198,115 @@ function initCatPoke() {
   });
 }
 
+function initResponsiveTables() {
+  const tables = Array.from(document.querySelectorAll<HTMLTableElement>('.prose table'));
+  if (tables.length === 0) return;
+
+  type TableState = {
+    block: HTMLElement;
+    wrap: HTMLElement;
+    bar: HTMLElement | null;
+  };
+
+  const states: TableState[] = [];
+
+  for (const table of tables) {
+    if (table.closest('.table-block')) continue;
+
+    const firstRow = table.tHead?.rows[0] ?? table.rows[0];
+    const cols = firstRow ? firstRow.cells.length : 0;
+    const isWide = cols >= 6;
+
+    // 统计各列最大字符长度，辅助区分短指标列与长说明列
+    const maxColLen = new Array<number>(cols).fill(0);
+    for (const row of Array.from(table.rows)) {
+      Array.from(row.cells).forEach((cell, idx) => {
+        const len = (cell.textContent ?? '').trim().length;
+        if (idx < cols && len > maxColLen[idx]) maxColLen[idx] = len;
+      });
+    }
+
+    const bodyRows = table.tBodies.length
+      ? Array.from(table.tBodies).flatMap((tb) => Array.from(tb.rows))
+      : Array.from(table.rows).slice(table.tHead ? 0 : 1);
+
+    for (const row of bodyRows) {
+      Array.from(row.cells).forEach((cell, idx) => {
+        const text = (cell.textContent ?? '').trim();
+        if (isWide) {
+          if (text.length > 36) cell.classList.add('cell-wrap');
+        } else {
+          const shortLimit = idx === 0 ? 22 : 14;
+          if (idx < cols && maxColLen[idx] <= shortLimit) {
+            cell.classList.add('cell-nowrap');
+          } else if (text.length > 24) {
+            cell.classList.add('cell-prose');
+          }
+        }
+      });
+    }
+
+    const block = document.createElement('div');
+    block.className = isWide ? 'table-block is-wide' : 'table-block';
+    block.dataset.cols = String(cols);
+
+    const wrap = document.createElement('div');
+    wrap.className = 'table-wrap';
+    wrap.tabIndex = 0;
+
+    table.parentNode?.insertBefore(block, table);
+    wrap.appendChild(table);
+    block.appendChild(wrap);
+
+    states.push({ block, wrap, bar: null });
+  }
+
+  function sync(item: TableState) {
+    const { block, wrap } = item;
+    const maxScroll = wrap.scrollWidth - wrap.clientWidth;
+    const scrollable = maxScroll > 4;
+    block.classList.toggle('is-scrollable', scrollable);
+
+    if (scrollable) {
+      if (!item.bar) {
+        const cols = block.dataset.cols;
+        const bar = document.createElement('div');
+        bar.className = 'table-scroll-bar';
+        bar.innerHTML = `<span>${cols ? `共 ${cols} 列数据表` : '宽数据表'}</span><span>← 左右滑动查看完整内容 →</span>`;
+        block.insertBefore(bar, wrap);
+        item.bar = bar;
+      }
+      item.bar.hidden = false;
+      block.classList.toggle('is-at-start', wrap.scrollLeft <= 2);
+      block.classList.toggle('is-at-end', wrap.scrollLeft >= maxScroll - 2);
+    } else {
+      if (item.bar) item.bar.hidden = true;
+      block.classList.add('is-at-start', 'is-at-end');
+    }
+  }
+
+  for (const item of states) {
+    item.wrap.addEventListener('scroll', () => sync(item), { passive: true });
+    sync(item);
+  }
+
+  let resizeTimer: number | undefined;
+  window.addEventListener(
+    'resize',
+    () => {
+      window.clearTimeout(resizeTimer);
+      resizeTimer = window.setTimeout(() => {
+        for (const item of states) sync(item);
+      }, 100);
+    },
+    { passive: true },
+  );
+}
+
 initReadingProgress();
 initScrollChrome();
 initScrollReveal();
 initCardTilt();
 initWoodPlaques();
 initCatPoke();
+initResponsiveTables();

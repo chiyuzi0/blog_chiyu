@@ -683,6 +683,11 @@ time {
   color: #543825;
   margin: 1.45em 0 .45em;
 }
+.prose h4 {
+  font: 700 1.03rem/1.45 var(--wenkai);
+  color: #5f422e;
+  margin: 1.25em 0 .4em;
+}
 .prose p { margin: 0 0 1.15em; }
 .prose a {
   color: var(--section-accent);
@@ -732,6 +737,160 @@ time {
   margin: 2em 0;
 }
 
+/* 正文数据表格：暖纸卡片边框 + 宽表自适应横向滚动 + 防竖排折字 */
+.prose > table {
+  display: block;
+  max-width: 100%;
+  overflow-x: auto;
+  margin: 1.35em 0 1.5em;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: #faf3e4d9;
+}
+.prose .table-block {
+  position: relative;
+  margin: 1.35em 0 1.5em;
+  border: 1px solid var(--rule-strong);
+  border-radius: 10px;
+  background: #faf3e4d9;
+  box-shadow: 2px 3px 0 #35281e12;
+  overflow: hidden;
+}
+.prose .table-block::before,
+.prose .table-block::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 24px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 160ms ease;
+  z-index: 2;
+}
+.prose .table-block::before {
+  left: 0;
+  background: linear-gradient(90deg, #e7d4aecc, transparent);
+}
+.prose .table-block::after {
+  right: 0;
+  background: linear-gradient(270deg, #e7d4aecc, transparent);
+}
+.prose .table-block.is-scrollable:not(.is-at-start)::before { opacity: 1; }
+.prose .table-block.is-scrollable:not(.is-at-end)::after { opacity: 1; }
+
+.prose .table-scroll-bar {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 5px 12px;
+  border-bottom: 1px dashed var(--rule);
+  background: #f3e4c5;
+  font: 400 .75rem/1.35 var(--mono);
+  color: var(--muted-ink);
+}
+.prose .table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #9d7f5c80 transparent;
+}
+.prose .table-wrap:focus-visible {
+  outline: 2px dashed var(--section-accent);
+  outline-offset: -2px;
+}
+.prose .table-wrap::-webkit-scrollbar { height: 7px; }
+.prose .table-wrap::-webkit-scrollbar-track { background: #ead7b255; }
+.prose .table-wrap::-webkit-scrollbar-thumb {
+  background: #9d7f5c73;
+  border-radius: 999px;
+}
+.prose .table-wrap::-webkit-scrollbar-thumb:hover { background: #846a51a6; }
+
+.prose table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+  font-family: var(--body);
+  font-size: .88rem;
+  line-height: 1.55;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: normal;
+  word-break: normal;
+}
+.prose thead th {
+  padding: 10px 13px;
+  background: #8c633617;
+  border-bottom: 1.5px solid var(--rule-strong);
+  font-family: var(--technical-heading);
+  font-weight: 600;
+  font-size: .83rem;
+  line-height: 1.4;
+  color: #3f2b1c;
+  text-align: left;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+.technical-type .prose thead th {
+  background: #3e523414;
+  color: #2f3b27;
+}
+.prose tbody td {
+  padding: 9px 13px;
+  border-bottom: 1px solid #7453372e;
+  vertical-align: top;
+  overflow-wrap: break-word;
+  word-break: normal;
+}
+.prose tbody tr:last-child td { border-bottom: 0; }
+.prose tbody tr:nth-child(even) td { background: #8c633608; }
+.prose tbody tr:hover td { background: #8c633614; }
+.technical-type .prose tbody tr:nth-child(even) td { background: #3e523407; }
+.technical-type .prose tbody tr:hover td { background: #3e523412; }
+
+.prose tbody td.cell-nowrap { white-space: nowrap; }
+.prose tbody td.cell-prose { min-width: 14em; }
+
+/* 宽数据表（>= 6 列）：默认单元格单行清晰对齐，仅长说明列允许换行 */
+.prose .table-block.is-wide table {
+  width: max-content;
+  min-width: 100%;
+}
+.prose .table-block.is-wide tbody td {
+  white-space: nowrap;
+  vertical-align: middle;
+}
+.prose .table-block.is-wide tbody td.cell-wrap {
+  white-space: normal;
+  min-width: 16em;
+  max-width: 28em;
+  vertical-align: top;
+}
+
+.prose td :not(pre) > code,
+.prose th :not(pre) > code {
+  font-size: .84em;
+  padding: 1px 4px;
+  white-space: nowrap;
+}
+.prose td a {
+  overflow-wrap: anywhere;
+}
+.prose .table-block.is-wide td a {
+  overflow-wrap: normal;
+}
+@media (max-width: 640px) {
+  .prose table { font-size: .83rem; }
+  .prose thead th { padding: 8px 10px; font-size: .79rem; }
+  .prose tbody td { padding: 7px 10px; }
+  .prose .table-scroll-bar { font-size: .7rem; padding: 4px 10px; }
+}
+
 /* 碎碎念：温和日常、带点手账松弛感（霞鹜文楷正文 + 柔和段落留白） */
 .category-posts.notes .post-summary h3 {
   font: 600 1.1rem/1.55 var(--wenkai);
@@ -771,6 +930,7 @@ time {
 }
 .technical-type .prose h2,
 .technical-type .prose h3,
+.technical-type .prose h4,
 .technical-type .comments h2 {
   font-family: var(--technical-heading);
   font-weight: 600;
@@ -780,6 +940,7 @@ time {
   font-size: 1.32rem;
 }
 .technical-type .prose h3 { font-size: 1.14rem; }
+.technical-type .prose h4 { font-size: 1.01rem; }
 
 /* 极简相邻文章链接（技术手记 & 碎碎念） */
 .adjacent-links {
